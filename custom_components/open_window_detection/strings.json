@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Detect an open window from temperature sensors using the Rijal et al. (2018) adaptive-comfort algorithm. Optionally add a window contact sensor to enable comparison and machine learning.",
+        "data": {
+          "name": "Name",
+          "indoor_sensor": "Indoor temperature sensor",
+          "outdoor_sensor": "Outdoor temperature sensor",
+          "humidity_sensor": "Humidity sensor (optional)",
+          "window_sensor": "Window contact sensor (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_entity": "The window sensor must be a binary sensor entity."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "predictor": "Predictor",
+          "threshold_open": "Probability threshold to switch to open",
+          "threshold_close": "Probability threshold to switch to closed",
+          "scan_interval": "Periodic refresh interval (seconds)",
+          "min_event_interval": "Minimum interval between event-driven updates (seconds)",
+          "storage_dir": "History storage directory (default: open_window_detection under the config directory)",
+          "retention_days": "Retention in days (0: keep forever)",
+          "ml_enabled": "Enable machine learning",
+          "ml_min_samples": "Minimum labelled samples before training",
+          "ml_retrain_hours": "Retrain interval (hours)"
+        }
+      }
+    },
+    "error": {
+      "thresholds": "The open threshold must be greater than the close threshold.",
+      "retention": "Retention must be 0 (keep forever) or a positive number of days."
+    }
+  },
+  "services": {
+    "lovelace_config": {
+      "name": "Lovelace comparison graph",
+      "description": "Returns the Lovelace YAML comparing the measured window, the algorithm and the ML predictions.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Config entry",
+          "description": "The config entry to generate the graph for. Optional when a single entry exists."
+        }
+      }
+    },
+    "export_csv": {
+      "name": "Export history to CSV",
+      "description": "Writes the full stored history to a CSV file under the Home Assistant config directory.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Config entry",
+          "description": "The config entry to export."
+        },
+        "path": {
+          "name": "Path",
+          "description": "File path, absolute or relative to the config directory."
+        }
+      }
+    },
+    "delete_data": {
+      "name": "Delete stored data",
+      "description": "Deletes all samples and models of one config entry. This cannot be undone.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Config entry",
+          "description": "The config entry whose data is deleted."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Must be true for the deletion to run."
+        }
+      }
+    },
+    "retrain_ml": {
+      "name": "Retrain the machine-learning model",
+      "description": "Trains the model now from the stored labelled history.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Config entry",
+          "description": "The config entry to retrain."
+        }
+      }
+    }
+  }
+}
