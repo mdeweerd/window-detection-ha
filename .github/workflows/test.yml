@@ -183,6 +183,8 @@ jobs:
             echo '```'
             tail -n 80 /tmp/ha-behaviour-install.log 2>/dev/null || true
             tail -n 80 /tmp/ha-behaviour.log 2>/dev/null || true
+            echo '--- OWD-DIAG lines ---'
+            grep -n "OWD-DIAG" /tmp/ha-behaviour.log 2>/dev/null || true
             echo '```'
             echo ''
             echo '</details>'
