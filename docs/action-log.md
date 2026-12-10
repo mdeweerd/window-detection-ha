@@ -402,3 +402,17 @@ tests (6 flow, 6 entity, 9 service).
   and there is no integration-side hook to redirect errors raised
   inside core helper code that only mention the integration in the
   message text - removing the error itself is the fix.
+
+- Session 7 (issue triage, #16): the bug report of issue #16
+  (Error setting up entry for open_window_detection,
+  sqlite3.ProgrammingError from storage.get_meta) reproduces the
+  threading contract violation: the store connection was created on
+  an executor thread with the sqlite default check_same_thread=True
+  and then used from other executor threads and the event loop.
+  Fix: storage.py opens with check_same_thread=False and every
+  HistoryStore method is serialized through a reentrant lock
+  (decorator _locked). Regression tests in tests/test_storage.py:
+  cross-thread round trip and 8-thread concurrent writes. Issue
+  #15 (services.yaml) is fixed by PR #18 but has no regression test
+  yet; that test follows in the next work item so the issue can be
+  closed against it.

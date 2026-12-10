@@ -12,6 +12,8 @@ from __future__ import annotations
 import csv
 import json
 import sqlite3
+import threading
+from functools import wraps
 from pathlib import Path
 from typing import Optional
 
@@ -53,13 +55,30 @@ CREATE TABLE IF NOT EXISTS models (
 
 
 def open_database(path: Path) -> sqlite3.Connection:
-    """Open (or create) the history database with WAL journaling."""
+    """Open (or create) the history database with WAL journaling.
+
+    check_same_thread=False is required because the store is created
+    on an executor thread and then shared with other executor threads
+    and the event loop (issue #16); every HistoryStore method
+    serializes access through the store lock, so the connection is
+    never used by two threads at once.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(path))
+    conn = sqlite3.connect(str(path), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA synchronous=NORMAL")
     return conn
+
+
+def _locked(method):
+    """Serialize a HistoryStore method (reentrant: the store lock
+    is an RLock, so locked methods may call each other)."""
+    @wraps(method)
+    def wrapper(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return wrapper
 
 
 class HistoryStore:
@@ -67,11 +86,13 @@ class HistoryStore:
 
     def __init__(self, path: Path) -> None:
         self.path = Path(path)
+        self._lock = threading.RLock()
         self.conn = open_database(self.path)
         self._migrate()
 
     # -- schema ----------------------------------------------------
 
+    @_locked
     def _migrate(self) -> None:
         version = self._read_version()
         if version < 1:
@@ -83,6 +104,7 @@ class HistoryStore:
         self.set_meta("schema_version", str(version))
         self.conn.commit()
 
+    @_locked
     def _read_version(self) -> int:
         try:
             row = self.conn.execute(
@@ -94,6 +116,7 @@ class HistoryStore:
 
     # -- meta / running mean ---------------------------------------
 
+    @_locked
     def set_meta(self, key: str, value: str) -> None:
         self.conn.execute(
             "INSERT INTO meta(key, value) VALUES(?, ?) "
@@ -101,20 +124,24 @@ class HistoryStore:
             (key, value))
         self.conn.commit()
 
+    @_locked
     def get_meta(self, key: str) -> Optional[str]:
         row = self.conn.execute(
             "SELECT value FROM meta WHERE key=?", (key,)).fetchone()
         return row["value"] if row else None
 
+    @_locked
     def set_json(self, key: str, value: dict) -> None:
         self.set_meta(key, json.dumps(value))
 
+    @_locked
     def get_json(self, key: str) -> Optional[dict]:
         raw = self.get_meta(key)
         return json.loads(raw) if raw else None
 
     # -- samples ---------------------------------------------------
 
+    @_locked
     def add_sample(self, sample: Sample) -> None:
         """Insert one sample; the unique ts replaces, never duplicates
         (FR-5 AC5.5)."""
@@ -134,6 +161,7 @@ class HistoryStore:
              _as_int(sample.ml_open), _as_int(sample.ref_open)))
         self.conn.commit()
 
+    @_locked
     def samples(self, since: Optional[int] = None) -> list:
         """All samples (optionally from ``since`` on), ts ascending."""
         query = "SELECT * FROM samples"
@@ -145,11 +173,13 @@ class HistoryStore:
         return [_row_to_sample(r) for r in
                 self.conn.execute(query, params)]
 
+    @_locked
     def last_sample(self) -> Optional[Sample]:
         row = self.conn.execute(
             "SELECT * FROM samples ORDER BY ts DESC LIMIT 1").fetchone()
         return _row_to_sample(row) if row else None
 
+    @_locked
     def sample_count(self) -> int:
         row = self.conn.execute("SELECT COUNT(*) AS n FROM samples"
                                 ).fetchone()
@@ -157,6 +187,7 @@ class HistoryStore:
 
     # -- retention (only with an explicit positive retention) -------
 
+    @_locked
     def prune(self, retention_days: int, now: int) -> int:
         """Delete samples strictly older than ``retention_days``.
 
@@ -174,6 +205,7 @@ class HistoryStore:
 
     # -- models ----------------------------------------------------
 
+    @_locked
     def save_model(self, features: list, weights: dict, train_rows: int,
                    metrics: dict, created: str) -> None:
         """Store a model snapshot and make it the active one."""
@@ -185,6 +217,7 @@ class HistoryStore:
              int(train_rows), json.dumps(metrics)))
         self.conn.commit()
 
+    @_locked
     def active_model(self) -> Optional[dict]:
         row = self.conn.execute(
             "SELECT * FROM models WHERE is_active=1"
@@ -200,6 +233,7 @@ class HistoryStore:
             "metrics": json.loads(row["metrics"]),
         }
 
+    @_locked
     def model_count(self) -> int:
         row = self.conn.execute(
             "SELECT COUNT(*) AS n FROM models").fetchone()
@@ -207,6 +241,7 @@ class HistoryStore:
 
     # -- export / delete -------------------------------------------
 
+    @_locked
     def export_csv(self, target: Path) -> int:
         """Write the full sample history to ``target`` (FR-5 AC5.4).
 
@@ -230,6 +265,7 @@ class HistoryStore:
                 count += 1
         return count
 
+    @_locked
     def delete_all_data(self) -> int:
         """Explicit deletion (delete_data service): samples and models.
 
@@ -241,6 +277,7 @@ class HistoryStore:
         self.conn.commit()
         return samples
 
+    @_locked
     def close(self) -> None:
         self.conn.close()
 

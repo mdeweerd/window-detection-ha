@@ -47,3 +47,12 @@ Session 5 review pass (test case audit, building on phase 10):
   against independent values, refusal paths, migration, retention,
   replay; no regression found in the audit, only the runtime-layer
   gaps above.
+
+Session 7 (issue triage, #15 and #16):
+
+- [x] T8: Issue #16 (sqlite3.ProgrammingError on setup): the store
+  connection is created on an executor thread and then used from
+  other executor threads and the event loop. storage.py now opens
+  the connection with check_same_thread=False and serializes every
+  method through an RLock; regression tests cover a cross-thread
+  read/write round trip and 8 concurrent writer threads.
