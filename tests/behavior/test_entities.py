@@ -85,9 +85,12 @@ def _seed(hass: HomeAssistant, indoor: str = "25.0") -> None:
     hass.states.async_set(INDOOR, indoor)
 
 
-async def _setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
+async def _setup(hass: HomeAssistant, entry: MockConfigEntry,
+                  caplog) -> None:
     entry.add_to_hass(hass)
-    assert await hass.config_entries.async_setup(entry.entry_id)
+    assert await hass.config_entries.async_setup(entry.entry_id), (
+        f"entry setup failed; state={entry.state}; "
+        f"recent log:\n{caplog.text[-1500:]}")
     await hass.async_block_till_done()
 
 
@@ -111,7 +114,7 @@ async def test_setup_creates_entities(hass: HomeAssistant) -> None:
     """AC6.2: setup forwards to both platforms and the first source
     change produces the four algorithm entities with states."""
     entry = _entry("entities")
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
     _seed(hass)
     await hass.async_block_till_done()
 
@@ -136,7 +139,7 @@ async def test_window_sensor_adds_comparison_entities(
     """AC6.2 with a window sensor: the ML entities exist and report
     why machine learning is unavailable."""
     entry = _entry("comparison", window=True)
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
     _seed(hass)
     hass.states.async_set(WINDOW, "off")
     await hass.async_block_till_done()
@@ -167,7 +170,7 @@ async def test_startup_restores_last_sample(hass: HomeAssistant) -> None:
 
     entry = _entry("restore")
     _seed(hass)
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
 
     assert hass.states.get(BINARY).state == "on"
     assert hass.states.get(PROBABILITY).state == "90.0"
@@ -189,7 +192,7 @@ async def test_event_throttle_and_periodic_refresh(
     entry = _entry(
         "throttle",
         **{CONF_SCAN_INTERVAL: 5, CONF_MIN_EVENT_INTERVAL: 60})
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
     _seed(hass)
     await hass.async_block_till_done()
     coordinator = _coordinator(hass, entry)
@@ -213,7 +216,7 @@ async def test_invalid_source_keeps_previous_state(
     """AC7.3: an unparsable indoor reading produces no new sample and
     the entities keep their previous state."""
     entry = _entry("invalid", **{CONF_SCAN_INTERVAL: 5})
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
     _seed(hass)
     await hass.async_block_till_done()
     coordinator = _coordinator(hass, entry)
@@ -234,7 +237,7 @@ async def test_options_applied_after_reload(hass: HomeAssistant) -> None:
     """Options take effect after a reload: switching the predictor
     to indoor changes the published probability."""
     entry = _entry("options", **{CONF_SCAN_INTERVAL: 5})
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
     _seed(hass)
     await hass.async_block_till_done()
     assert hass.states.get(PROBABILITY).state == "99.99"
@@ -258,7 +261,7 @@ async def test_options_applied_after_reload(hass: HomeAssistant) -> None:
 async def test_unload_removes_entities(hass: HomeAssistant) -> None:
     """AC6.5: unloading the entry removes the entities."""
     entry = _entry("unload")
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
     _seed(hass)
     await hass.async_block_till_done()
     assert hass.states.get(BINARY) is not None

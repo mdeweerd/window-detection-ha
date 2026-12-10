@@ -55,10 +55,13 @@ def _entry(name: str, window: bool = False) -> MockConfigEntry:
     )
 
 
-async def _setup(hass: HomeAssistant, entry: MockConfigEntry) -> None:
+async def _setup(hass: HomeAssistant, entry: MockConfigEntry,
+                  caplog) -> None:
     """Set up the entry and produce exactly one stored sample."""
     entry.add_to_hass(hass)
-    assert await hass.config_entries.async_setup(entry.entry_id)
+    assert await hass.config_entries.async_setup(entry.entry_id), (
+        f"entry setup failed; state={entry.state}; "
+        f"recent log:\n{caplog.text[-1500:]}")
     await hass.async_block_till_done()
     hass.states.async_set(OUTDOOR, "12.0")
     hass.states.async_set(INDOOR, "25.0")
@@ -84,7 +87,7 @@ async def test_lovelace_config_lists_entities(hass: HomeAssistant) -> None:
     registry entity ids; omitting the entry id auto-selects the only
     configured entry."""
     entry = _entry("lovelace")
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
 
     response = await _call(hass, "lovelace_config", {})
     assert set(YAML_ENTITIES) <= set(response["yaml"].split())
@@ -95,7 +98,7 @@ async def test_lovelace_config_lists_entities(hass: HomeAssistant) -> None:
 async def test_lovelace_config_unknown_entry(hass: HomeAssistant) -> None:
     """An unknown config_entry_id is refused."""
     entry = _entry("lovelace_unknown")
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
 
     with pytest.raises(HomeAssistantError):
         await _call(hass, "lovelace_config", {"config_entry_id": "nope"})
@@ -107,7 +110,7 @@ async def test_export_csv(hass: HomeAssistant) -> None:
     """AC7.2: a relative path lands under the config directory and the
     response reports the row count."""
     entry = _entry("export")
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
 
     response = await _call(
         hass, "export_csv", {"path": "owd_svc_export.csv"})
@@ -128,7 +131,7 @@ async def test_export_csv_refuses_paths_outside_config(
     """NFR-4: absolute and traversing paths outside the config
     directory are refused."""
     entry = _entry("export_refuse")
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
 
     with pytest.raises(HomeAssistantError):
         await _call(hass, "export_csv", {"path": "/tmp/owd_escape.csv"})
@@ -145,7 +148,7 @@ async def test_delete_data_requires_confirm(hass: HomeAssistant) -> None:
     """AC7.2/AC5.4: delete_data without confirm is refused; with
     confirm the history is wiped."""
     entry = _entry("delete")
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
     coordinator = _coordinator(hass, entry)
     assert coordinator.store.sample_count() == 1
 
@@ -165,7 +168,7 @@ async def test_retrain_ml_without_window_sensor(hass: HomeAssistant) -> None:
     """retrain_ml answers (not trained) when no window sensor is
     configured; the service is callable without a response."""
     entry = _entry("retrain")
-    await _setup(hass, entry)
+    await _setup(hass, entry, caplog)
 
     await hass.services.async_call(
         DOMAIN, "retrain_ml", {}, blocking=True)
