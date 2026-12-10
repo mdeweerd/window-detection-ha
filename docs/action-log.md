@@ -1,0 +1,73 @@
+# Action log
+
+Append-only: one entry per session, newest at the bottom. Never
+rewrite or delete a past entry.
+
+## 2026-12-10 - Session 1: project creation, phases 0 to 5
+
+Actor: Vibe agent (GLM), for Mario DE WEERD.
+
+Goal: create the window-detection-ha repository implementing the
+Rijal et al. (2018) open-window algorithm for Home Assistant
+(proposed in dolezsa/thermal_comfort#143), with comparison against a
+measured window sensor, machine learning from history, a
+three-source comparison graph and durable separate storage; then
+implement and test each feature.
+
+Actions and objects:
+
+- Decisions: repository public, named window-detection-ha
+  (owner choice). Domain open_window_detection. The full text of
+  the paper equations was recovered from the open-access PDF
+  (doi:10.1002/2475-8876.12043) and documented in docs/ALGORITHM.md.
+- Phase 0: specification (docs/SPECIFICATION.md, FR-1..FR-7,
+  NFR-1..NFR-8), PLAN.md, TODO.md, MANIFEST.md, project skill
+  (.agents/skills/window-detection-ha/SKILL.md), structural harness
+  with selftest (tools/window_detection_ha_check/harness.py), staged
+  local launcher (scripts/run-tests.sh), build.sh, CI workflows
+  (lint, analyse, test, ai-analysis), issue forms and pull request
+  template, .gitignore, .pre-commit-config.yaml, pyproject.toml,
+  LICENSE (MIT).
+- Phase 1: algorithm.py (Eq. 4 comfort temperature, Table 6
+  departure regression with the 1.8 K deadband, Eq. 3 probability,
+  Eq. 10/11 alternative predictors, alpha-0.80 running mean,
+  hysteresis), entities (binary_sensor.py, sensor.py), config and
+  options flows, coordinator in __init__.py.
+- Phase 2: storage.py (SQLite, WAL, versioned schema with additive
+  migration v1->v2, retention default 0, running-mean persistence,
+  CSV export, explicit delete).
+- Phase 3: comparison.py (confusion counts, accuracy, precision,
+  recall, F1, 24 h window), agreement entity.
+- Phase 4: ml.py (standardised-features logistic regression, L2,
+  capped iterations, refusal cases), model persistence, retrain
+  cadence and service.
+- Phase 5: lovelace.py (apexcharts-card proposal plus native
+  fallback), docs/LOVELACE.md, services lovelace_config, export_csv,
+  delete_data, retrain_ml.
+- Tests: 54 unit tests over 5 files (one process per file in CI and
+  locally), all green locally on Python 3.12; harness selftest and
+  coverage green.
+
+Pinned versions and jobs (definition of done, phase 0):
+
+- CI runners: ubuntu-latest; jobs: lint (harness + syntax +
+  pre-commit), analyse (ruff 0.8.4), test (pytest 8.3.4, per-file),
+  platform-smoke (homeassistant 2026.12.0).
+- Local: Python 3.12.14, stdlib only for the core modules.
+
+Security pass (what was checked): no network, no secrets in the
+tree (the MISTRAL_API_KEY workflow secret must be added by the
+owner in the repository settings), source values validated within
+physical bounds, export path confined under the HA config
+directory, delete_data requires confirm, the forbidden cases
+(unmeasured samples are never counted; no comparison entities
+without a window sensor) verified as failing tests.
+
+Repository bootstrap correction: the ai-analysis workflow now
+skips with a notice when the MISTRAL_API_KEY secret is absent,
+so a fresh clone stays green before the owner adds the secret.
+
+Open questions and next steps: add the MISTRAL_API_KEY secret to
+enable the AI analysis workflow; first CI run to confirm green
+end to end; deeper pytest-homeassistant-custom-component behaviour
+tests and a calibration helper stay in PLAN.md (Later / on demand).
