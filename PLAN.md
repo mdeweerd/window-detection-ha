@@ -189,3 +189,15 @@ tests) and T2 (service behaviour tests) remain the only runtime
 gaps, plus two new items: T5 (ML zero-variance feature guard has
 no test) and T6 (the coverage job reports but enforces no floor).
 Each closes as its own delivery in session 5.
+
+Done (session 5, T1): tests/behavior/test_entities.py runs six
+entity-level behaviour tests through the real setup path: the
+entity set with and without a window sensor (AC6.2), one source
+event driving the paper equations across the entity set plus the
+running-mean fold on the second event (AC6.3), invalid sources
+(unavailable, unknown, non-numeric, NaN, inf, out of physical
+bounds) keeping the previous state without raising (AC7.3,
+NFR-4), startup restore from a pre-seeded history database
+(AC6.4), the event throttle with the default minimum and its 0
+override (AC6.3), and unload removing the entities (AC6.5).
+The store is isolated per test through the storage_dir option.
