@@ -67,7 +67,7 @@ jobs:
           python3 --version
           python3 -m pip install "homeassistant==${HA_VERSION}" 2>&1 \
             | tee /tmp/ha-install.log
-          python3 -c "import homeassistant; print(homeassistant.__version__)"
+          python3 -c "from importlib.metadata import version; print(version('homeassistant'))"
       - name: Import the integration
         run: |
           set -o pipefail

@@ -87,3 +87,12 @@ were: F821 undefined name `replace` at two ML scoring sites in
 __init__.py (a genuine runtime bug: the dataclasses import was
 missing; fixed) and E741 ambiguous `l` in the harness manifest
 check (renamed). The next CI run verifies the fix.
+
+Repository bootstrap correction (4): the Home Assistant smoke
+job needed two runner adjustments. First, homeassistant 2026.12
+requires Python 3.14.2 or newer (requires-python in its
+pyproject.toml), so the job now sets up Python 3.14 before the
+install. Second, HA 2026.12 no longer exposes a __version__
+attribute on the homeassistant package; the printed version now
+comes from importlib.metadata, which reads the installed
+distribution metadata and is immune to core refactors.
