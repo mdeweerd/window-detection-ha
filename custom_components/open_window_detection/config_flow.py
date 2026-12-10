@@ -17,6 +17,7 @@ from homeassistant.helpers import selector
 from .algorithm import PREDICTORS
 from .const import (
     CONF_HUMIDITY_SENSOR,
+    CONF_HUMIDITY_SENSITIVITY,
     CONF_INDOOR_SENSOR,
     CONF_ML_ENABLED,
     CONF_ML_MIN_SAMPLES,
@@ -30,6 +31,7 @@ from .const import (
     CONF_THRESHOLD_CLOSE,
     CONF_THRESHOLD_OPEN,
     CONF_WINDOW_SENSOR,
+    DEFAULT_HUMIDITY_SENSITIVITY,
     DEFAULT_ML_MIN_SAMPLES,
     DEFAULT_ML_RETRAIN_HOURS,
     DEFAULT_MIN_EVENT_INTERVAL,
@@ -128,6 +130,12 @@ class OpenWindowDetectionOptionsFlow(OptionsFlow):
                 CONF_PREDICTOR,
                 default=value(CONF_PREDICTOR, DEFAULT_PREDICTOR),
             ): vol.In(PREDICTORS),
+            vol.Optional(
+                CONF_HUMIDITY_SENSITIVITY,
+                default=value(
+                    CONF_HUMIDITY_SENSITIVITY,
+                    DEFAULT_HUMIDITY_SENSITIVITY),
+            ): vol.Coerce(float),
             vol.Optional(
                 CONF_THRESHOLD_OPEN,
                 default=value(

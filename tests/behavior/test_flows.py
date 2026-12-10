@@ -23,6 +23,7 @@ from custom_components.open_window_detection.config_flow import (
 )
 from custom_components.open_window_detection.const import (
     CONF_HUMIDITY_SENSOR,
+    CONF_HUMIDITY_SENSITIVITY,
     CONF_INDOOR_SENSOR,
     CONF_MIN_EVENT_INTERVAL,
     CONF_ML_ENABLED,
@@ -156,6 +157,7 @@ async def test_user_flow_rejects_non_binary_window_sensor(
 
 _FULL_OPTIONS = {
     CONF_PREDICTOR: "indoor",
+    CONF_HUMIDITY_SENSITIVITY: 0.25,
     CONF_THRESHOLD_OPEN: 0.7,
     CONF_THRESHOLD_CLOSE: 0.3,
     CONF_SCAN_INTERVAL: 120,

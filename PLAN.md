@@ -116,8 +116,25 @@ run-tests.sh stage 7/7 with a clean local skip. Deliberately left:
 entity-level behaviour tests (setup, coordinator ticks) - the unit
 suite covers the logic and the flow layer is now pinned.
 
+## Phase 8 - Humidity-aware variant (FR-9)
+
+Optional, clearly labeled house extension: the comfort temperature
+shifts linearly with relative humidity (K per 10 %RH around a
+50 %RH midpoint) for the comfort_departure predictor; default 0
+keeps the paper result bit-identical; the calibration replay stays
+paper-pure.
+
+Done (session 3): algorithm.py evaluate() gains humidity and
+humidity_sensitivity keyword arguments with house constants
+labeled next to the paper constants; __init__.py passes the
+humidity reading and the option; the options flow exposes
+humidity_sensitivity (float, default 0) with strings and
+translations; spec FR-9 (AC9.1-AC9.6), NFR-8 amended,
+docs/ALGORITHM.md scope note, README options. Tests: six tests in
+tests/test_algorithm.py (bit-identical default, linear shift,
+negative sensitivity, missing humidity inactive, other predictors
+untouched, calibration replay paper-pure).
+
 ## Later / on demand
 
 - HACS listing publication (default branch requirements, reviews).
-- Humidity-aware algorithm variant (the paper names humidity as an
-  unmodeled factor; kept out of FR-1 on purpose).

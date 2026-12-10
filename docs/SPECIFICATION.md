@@ -218,6 +218,28 @@ Acceptance criteria:
   configured, when fewer than 30 labelled samples exist, or when the
   labelled history is single-class.
 
+### FR-9: Humidity-aware variant (house extension)
+
+The paper names humidity as an unmodeled influence; FR-9 adds an
+optional, clearly labeled house extension, not a paper equation
+(the extension constants live in `algorithm.py` next to the paper
+constants and are marked as house constants).
+
+- AC9.1 With the default `humidity_sensitivity` 0 the algorithm
+  output is bit-identical to FR-1; the paper path never changes.
+- AC9.2 With `humidity_sensitivity` set (kelvin per 10 %RH around
+  a 50 %RH midpoint) and a humidity reading present, the comfort
+  temperature shifts linearly: `Tc' = Tc + s * (RH - 50) / 10`; the
+  departure, probability and deadband follow from `Tc'`.
+- AC9.3 Without a humidity reading the adjustment is inactive,
+  whatever the sensitivity.
+- AC9.4 The calibration replay (FR-8) stays paper-pure: it never
+  applies the humidity shift.
+- AC9.5 The adjustment applies only to the `comfort_departure`
+  predictor; the `indoor` and `outdoor` predictors are untouched.
+- AC9.6 The sensitivity is set in the options flow
+  (`humidity_sensitivity`, float, default 0).
+
 ## Data model
 
 SQLite schema (database owned by the integration, FR-5):
@@ -274,13 +296,14 @@ models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
   GitHub exposes no wiki API through the push connector used here).
 - NFR-8 The algorithm constants are never inlined: they live in
   `algorithm.py` with their paper equation references and are imported
-  everywhere else.
+  everywhere else. House constants (FR-9 humidity extension) live in
+  the same module, clearly labeled as not paper-derived.
 
 ## Acceptance criteria summary
 
 A clean clone, `bash build.sh` (which runs `scripts/run-tests.sh`),
 and the CI pipeline on a pushed commit prove: harness selftest and
-coverage, syntax, pre-commit, ruff, unit tests of FR-1..FR-5 and FR-8 logic, and
+coverage, syntax, pre-commit, ruff, unit tests of FR-1..FR-5 and FR-8/FR-9 logic, and
 the HA import smoke against the pinned Home Assistant version
 (2026.12.0) with the custom component importable and its manifest
 valid.
