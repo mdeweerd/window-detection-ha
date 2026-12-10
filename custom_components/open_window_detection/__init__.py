@@ -13,7 +13,7 @@ import time
 from dataclasses import dataclass, replace
 from datetime import timedelta
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 import voluptuous as vol
 
@@ -183,9 +183,14 @@ class Coordinator:
 
     # -- entity plumbing ----------------------------------------------
 
-    def async_add_listener(self, update) -> None:
+    def async_add_listener(self, update) -> Callable[[], None]:
         if update not in self.listeners:
             self.listeners.append(update)
+
+        def _remove_listener() -> None:
+            self.async_remove_listener(update)
+
+        return _remove_listener
 
     def async_remove_listener(self, update) -> None:
         if update in self.listeners:
@@ -406,7 +411,7 @@ class Coordinator:
         )
 
 
-async def async_setup(hass: HomeAssistant, config) -> None:
+async def async_setup(hass: HomeAssistant, config) -> bool:
     """Register the domain services (FR-7 AC7.1)."""
     hass.data.setdefault(DOMAIN, {})
 
@@ -490,6 +495,7 @@ async def async_setup(hass: HomeAssistant, config) -> None:
         handle_suggest_calibration,
         schema=vol.Schema({vol.Optional(ENTRY_ID): cv.string}),
         supports_response=SupportsResponse.ONLY)
+    return True
 
 
 async def async_setup_entry(

@@ -310,3 +310,37 @@ T6 the coverage job reports but never fails (add
 --cov-fail-under, calibrated from the measured value).
 Delivery plan: one branch/PR per item group, CI green before
 each squash-merge.
+
+Session 5 (continued): T1 delivered (entity-level behaviour
+tests). tests/behavior/test_entities.py sets up real config
+entries (storage_dir option pointed at a temporary directory so
+the SQLite store is isolated per test) and covers: the entity
+set with and without a window sensor (AC6.2 - agreement and ML
+entities only with one), one source event producing the paper
+equation values on the probability, comfort temperature, running
+mean and binary entities plus the alpha-0.80 fold on the second
+event (AC6.3), invalid sources (unavailable, unknown, abc, NaN,
+inf, -100, 900 degC) keeping the previous state without raising
+(AC7.3, NFR-4) including the missing-outdoor guard of the
+comfort_departure predictor, startup restore from a pre-seeded
+history.db (AC6.4), the event throttle at the default 60 s
+minimum and with min_event_interval 0 (AC6.3), and unload
+removing the entities from the state machine (AC6.5). MANIFEST
++1 row; TODO T1 checked.
+
+- Session 5 (continued, PR #12 fix-up): the CI behaviour run
+  surfaced three real runtime bugs, all fixed in the integration
+  rather than the tests. (1) `async_setup` did not return a
+  boolean ("Integration did not return boolean"), so a real HA
+  setup always failed; it now returns True (the smoke job only
+  imports, so it never caught this). (2) Every entity called the
+  async `_async_update()` in `async_added_to_hass` without
+  `await`, so the initial entity state was never written: the
+  startup restore (AC6.4) and the pre-first-event state were
+  broken, with a RuntimeWarning as the only symptom. (3) The
+  entities passed `Coordinator.async_add_listener(...)` (which
+  returned None) to `async_on_remove`, so entity removal broke
+  and the coordinator kept dangling listeners; the listener API
+  now returns a removal callable. One test expectation was
+  corrected to HA semantics: an entity that has not written a
+  state reads "unknown", not "unavailable".

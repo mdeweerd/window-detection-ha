@@ -17,7 +17,7 @@ tracker.
 
 Phase 10 (test strategy review, session 4 - the four gaps found):
 
-- [ ] T1: Entity-level behaviour tests for the FR-6/FR-7 runtime
+- [x] T1: Entity-level behaviour tests for the FR-6/FR-7 runtime
   contract (AC6.2 entities created, AC6.3 throttled event-driven
   update and periodic refresh, AC6.4 startup restore from the stored
   sample, AC6.5 unload removes the entities, AC7.3 invalid source

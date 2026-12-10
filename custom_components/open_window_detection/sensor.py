@@ -36,7 +36,7 @@ class _CoordinatorEntity(SensorEntity):
         self.async_on_remove(
             self.coordinator.async_add_listener(
                 self._async_update))
-        self._async_update()
+        await self._async_update()
 
     async def _async_update(self) -> None:
         self._apply()
