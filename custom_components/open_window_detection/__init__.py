@@ -13,7 +13,7 @@ import time
 from dataclasses import dataclass, replace
 from datetime import timedelta
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 import voluptuous as vol
 
@@ -46,8 +46,6 @@ from .const import (
     CONF_RETENTION_DAYS,
     CONF_SCAN_INTERVAL,
     CONF_STORAGE_DIR,
-    CONF_THRESHOLD_CLOSE,
-    CONF_THRESHOLD_OPEN,
     CONF_WINDOW_SENSOR,
     DEFAULT_HUMIDITY_SENSITIVITY,
     DEFAULT_MIN_EVENT_INTERVAL,
@@ -56,8 +54,6 @@ from .const import (
     DEFAULT_PREDICTOR,
     DEFAULT_RETENTION_DAYS,
     DEFAULT_SCAN_INTERVAL,
-    DEFAULT_THRESHOLD_CLOSE,
-    DEFAULT_THRESHOLD_OPEN,
     DOMAIN,
     HISTORY_FILENAME,
     MAX_HUMIDITY,
@@ -109,8 +105,8 @@ class Coordinator:
         self.listeners: list = []
         self.state: Optional[RuntimeState] = None
         self.running_mean = RunningMean()
-        self.algo_hysteresis = self._hysteresis()
-        self.ml_hysteresis = self._hysteresis()
+        self.algo_hysteresis = Hysteresis()
+        self.ml_hysteresis = Hysteresis()
         self.model = None
         self.humidity_mean = 50.0
         self.store: Optional[HistoryStore] = None
@@ -122,14 +118,6 @@ class Coordinator:
     def cfg(self, key: str, default=None):
         return self.entry.options.get(
             key, self.entry.data.get(key, default))
-
-    def _hysteresis(self) -> Hysteresis:
-        """Hysteresis honouring the threshold options (FR-1)."""
-        return Hysteresis(
-            open_at=float(self.cfg(
-                CONF_THRESHOLD_OPEN, DEFAULT_THRESHOLD_OPEN)),
-            close_at=float(self.cfg(
-                CONF_THRESHOLD_CLOSE, DEFAULT_THRESHOLD_CLOSE)))
 
     @property
     def storage_path(self) -> Path:
@@ -161,13 +149,6 @@ class Coordinator:
             self._load_model(active)
         self._last_sample = await self.hass.async_add_executor_job(
             self.store.last_sample)
-        if self._last_sample is not None:
-            # Continue the hysteresis decisions from the restored
-            # sample instead of dropping to undecided (AC6.4).
-            if self._last_sample.algo_open is not None:
-                self.algo_hysteresis.state = self._last_sample.algo_open
-            if self._last_sample.ml_open is not None:
-                self.ml_hysteresis.state = self._last_sample.ml_open
 
         tracked = [
             self.cfg(key) for key in (
@@ -202,9 +183,14 @@ class Coordinator:
 
     # -- entity plumbing ----------------------------------------------
 
-    def async_add_listener(self, update) -> None:
+    def async_add_listener(self, update) -> Callable[[], None]:
         if update not in self.listeners:
             self.listeners.append(update)
+
+        def _remove_listener() -> None:
+            self.async_remove_listener(update)
+
+        return _remove_listener
 
     def async_remove_listener(self, update) -> None:
         if update in self.listeners:

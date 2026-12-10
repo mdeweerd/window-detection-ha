@@ -183,27 +183,55 @@ coverage report. The framework-free core files the unit suite
 imports are the measurable base; HA-facing modules are exercised
 by the behaviour job.
 
-Done (session 4, T1): tests/behavior/test_entities.py runs the
-real entity machinery through pytest-homeassistant-custom-component:
-setup creates the four algorithm entities with correct states and
-attributes (AC6.2), the ML/agreement entities appear with a window
-sensor and stay unavailable without a model (the reason lives in
-the coordinator state: Home Assistant stores no state attributes
-for unavailable entities, spec AC3.2 amended), the stored
-sample restores the entity states at startup and a new observation
-folds in from the restored running mean (AC6.4), a rapid second
-change is throttled away while the periodic path still ticks
-(AC6.3), an unparsable indoor reading keeps the previous state and
-stores nothing (AC7.3), options apply after a reload (predictor
-switch), and unload removes the entities (AC6.5). Each test uses
-its own storage_dir so the databases never leak between tests.
+Session 5 re-review (test case audit): the four phase-10 gaps were
+re-checked against the current tree; T1 (entity-level behaviour
+tests) and T2 (service behaviour tests) remain the only runtime
+gaps, plus two new items: T5 (ML zero-variance feature guard has
+no test) and T6 (the coverage job reports but enforces no floor).
+Each closes as its own delivery in session 5.
 
-Done (session 4, T2): tests/behavior/test_services.py exercises the
-service registry: lovelace_config returns the dashboard yaml with
-the registry entity ids and auto-selects the single entry,
-an unknown config_entry_id is refused, export_csv writes under the
-config directory with a matching row count and refuses absolute
-and traversing paths outside it (NFR-4), delete_data without
-confirm is refused and wipes the history with confirm, and
-retrain_ml stays callable without a window sensor. All four TODO
-items of the test strategy review are now closed.
+Done (session 5, T1): tests/behavior/test_entities.py runs six
+entity-level behaviour tests through the real setup path: the
+entity set with and without a window sensor (AC6.2), one source
+event driving the paper equations across the entity set plus the
+running-mean fold on the second event (AC6.3), invalid sources
+(unavailable, unknown, non-numeric, NaN, inf, out of physical
+bounds) keeping the previous state without raising (AC7.3,
+NFR-4), startup restore from a pre-seeded history database
+(AC6.4), the event throttle with the default minimum and its 0
+override (AC6.3), and unload removing the entities (AC6.5).
+The store is isolated per test through the storage_dir option.
+
+Done (session 5, T2): tests/behavior/test_services.py drives the
+FR-7 services through the real HA service bus against a loaded
+entry and a seeded store - the lovelace_config response naming the
+configured entities, the unknown config_entry_id refusal, the
+export_csv happy path under the config directory plus the NFR-4
+absolute-path refusal, delete_data refusing without confirm and
+emptying the history with it, the retrain_ml refusal path
+completing without an exception, and suggest_calibration with its
+no-window-sensor and short-history refusals (AC8.4) and a positive
+40-sample suggestion that is never applied to the entry options
+(AC8.1, AC8.3). MANIFEST +1 row; TODO T2 checked.
+
+Done (session 5, T5): tests/test_ml.py gains a zero-variance test -
+a constant outdoor column falls back to std 1.0 (no division by
+zero in the feature scaler) and the logistic training still
+separates the classes on the remaining features (AC3.5).
+
+Done (session 5, T6): the coverage gate. The CI coverage job and
+run-tests.sh stage 8 now pass --cov-fail-under (COVERAGE_FLOOR,
+workflow env, default in the script) so NFR-2 is a gate instead of
+a report; the floor is calibrated just under the measured total.
+
+Done (session 5, follow-up): the two entity cases the superseded
+dev/behaviour-runtime branch uniquely covered are folded into the
+merged suite (tests/behavior/test_entities.py): the periodic
+refresh publishes a full entity set without any source event
+(AC6.3, async_fire_time_changed over a 2 s scan interval) and
+changed entry options (thresholds) apply after a reload while the
+stored sample restores the entity values (AC6.3, AC6.4). The branch
+itself is reset to main's state: its parallel T1/T2 tests and its
+runtime fixes duplicate what PRs #12 and #13 already merged, and
+its CI failures were the pre-fix async_setup boolean and un-awaited
+initial update bugs.

@@ -11,12 +11,12 @@
 #                                CI always has it)
 #   6/8 Home Assistant import smoke (skipped cleanly when
 #      homeassistant is not installed; CI runs it pinned)
-#   7/8 HA behaviour tests      (flows, entities, services; skipped
+#   7/8 HA behaviour tests      (config and options flows; skipped
 #      cleanly when the HA test stack is absent; CI pins a matched
 #      homeassistant + pytest-homeassistant-custom-component pair)
 #   8/8 unit test coverage      (pytest-cov over the framework-free
-#      core; skipped cleanly when pytest-cov is absent; CI reports
-#      it in the coverage job)
+#      core, enforced against COVERAGE_FLOOR; skipped cleanly when
+#      pytest-cov is absent; CI runs it in the coverage job)
 #
 # Usage: bash scripts/run-tests.sh [--core-only]
 #   --core-only: stages 1-4 only (host-independent checks).
@@ -26,6 +26,9 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TIMEOUT_S="${TEST_TIMEOUT_S:-600}"
+# Minimum total line coverage stage 8 enforces (NFR-2 gate); keep
+# in sync with COVERAGE_FLOOR in .github/workflows/test.yml.
+COVERAGE_FLOOR="${COVERAGE_FLOOR:-46}"
 CORE_ONLY=0
 if [ "${1:-}" = "--core-only" ]; then CORE_ONLY=1; fi
 
@@ -106,7 +109,7 @@ else
     log "  homeassistant not installed; the CI platform job runs it"
 fi
 
-log "stage 7/8: HA behaviour tests (flows, entities, services)"
+log "stage 7/8: HA behaviour tests (config and options flows)"
 if python3 -c "import homeassistant, pytest_homeassistant_custom_component" \
     >/dev/null 2>&1; then
     PYTHONPATH="${REPO_ROOT}" python3 -m pytest -q \
@@ -123,6 +126,7 @@ if python3 -c "import pytest_cov" >/dev/null 2>&1; then
     python3 -m pytest -q --no-header \
         --cov="${REPO_ROOT}/custom_components/open_window_detection" \
         --cov-report=term-missing \
+        --cov-fail-under="${COVERAGE_FLOOR}" \
         tests/test_*.py
 else
     log "  pytest-cov not installed (pip install pytest-cov); the"

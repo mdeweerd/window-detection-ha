@@ -8,12 +8,14 @@ on:
 
 permissions:
   contents: read
-  issues: write
   pull-requests: write
 
 env:
   PYTEST_VERSION: "8.3.4"
   PYTEST_COV_VERSION: "7.1.0"
+  # Minimum total line coverage the coverage job enforces
+  # (NFR-2 gate, calibrated just under the measured 47%).
+  COVERAGE_FLOOR: "46"
   HA_VERSION: "2026.12.0"
   # The behaviour job pairs pytest-homeassistant-custom-component
   # with the homeassistant release it was generated from, so both
@@ -133,8 +135,6 @@ jobs:
           retention-days: 5
   behaviour:
     name: HA behaviour tests (flows)
-    permissions:
-      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -160,13 +160,13 @@ jobs:
       - name: Run the behaviour tests
         run: |
           set -o pipefail
-          PYTHONPATH="${GITHUB_WORKSPACE}" python3 -m pytest -q -x --tb=short \
+          PYTHONPATH="${GITHUB_WORKSPACE}" python3 -m pytest -q \
             -o asyncio_mode=auto tests/behavior 2>&1 | tee /tmp/ha-behaviour.log
       - name: Surface the failure as annotations
         if: failure()
         run: |
           set -uo pipefail
-          tail -120 /tmp/ha-behaviour.log | cut -c1-400 \
+          tail -12 /tmp/ha-behaviour.log | cut -c1-400 \
             | while IFS= read -r line; do
                 printf '::error::%s\n' "$line";
               done
@@ -196,17 +196,6 @@ jobs:
           name: ha-behaviour-log
           path: /tmp/ha-behaviour.log
           retention-days: 5
-      - name: Publish the failure log on a diagnostics branch
-        if: failure()
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "diag/behaviour-${{ github.run_id }}"
-          cp /tmp/ha-behaviour.log ./BEHAVIOUR-FAILURE.log
-          git add BEHAVIOUR-FAILURE.log
-          git commit -q -m "diagnostics: behaviour failure log"
-          git push origin "HEAD:refs/heads/diag/behaviour-${{ github.run_id }}"
   coverage:
     name: Unit test coverage (framework-free core)
     runs-on: ubuntu-latest
@@ -227,6 +216,7 @@ jobs:
           python3 -m pytest -q --no-header \
             --cov=custom_components/open_window_detection \
             --cov-report=term-missing \
+            --cov-fail-under=${COVERAGE_FLOOR} \
             tests/test_*.py 2>&1 | tee /tmp/coverage.log
       - name: Surface the failure as annotations
         if: failure()
