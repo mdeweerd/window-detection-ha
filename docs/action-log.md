@@ -309,7 +309,14 @@ the first behaviour runs caught a real FR-6 bug the unit suite
 could not see: the component-level async_setup returned None, so
 Home Assistant 2026.10 refused to set the integration up ("did
 not return boolean if setup was successful") and every entry
-setup failed; fixed by returning True. The failure diagnostics
+setup failed; fixed by returning True. The same runs exposed two
+more entity-level bugs: async_added_to_hass called the async
+_async_update coroutine without awaiting it (no initial state
+after a restart, RuntimeWarning) and passed the None return of
+async_add_listener to async_on_remove (TypeError while removing
+an entity); both fixed in binary_sensor.py and sensor.py with an
+awaited first refresh and a partial(async_remove_listener)
+remove callback. The failure diagnostics
 added on the way (annotations widened to the last 120 log lines,
 -x --tb=short, issues: write for the PR failure comment) stay in
 the behaviour job. MANIFEST +2 rows, TODO T1/T2 ticked, PLAN
