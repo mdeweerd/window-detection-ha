@@ -201,3 +201,15 @@ NFR-4), startup restore from a pre-seeded history database
 (AC6.4), the event throttle with the default minimum and its 0
 override (AC6.3), and unload removing the entities (AC6.5).
 The store is isolated per test through the storage_dir option.
+
+Done (session 5, T2): tests/behavior/test_services.py drives the
+FR-7 services through the real HA service bus against a loaded
+entry and a seeded store - the lovelace_config response naming the
+configured entities, the unknown config_entry_id refusal, the
+export_csv happy path under the config directory plus the NFR-4
+absolute-path refusal, delete_data refusing without confirm and
+emptying the history with it, the retrain_ml refusal path
+completing without an exception, and suggest_calibration with its
+no-window-sensor and short-history refusals (AC8.4) and a positive
+40-sample suggestion that is never applied to the entry options
+(AC8.1, AC8.3). MANIFEST +1 row; TODO T2 checked.
