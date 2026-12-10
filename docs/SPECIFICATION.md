@@ -65,7 +65,7 @@ the Rijal et al. equations (docs/ALGORITHM.md):
 - window-open logit from the departure `Dt = Ti - Tc`:
   `logit(p) = 2.020 * Dt - 0.5` (paper Table 6, centerline; deadband
   1.8 K);
-- probability `p = e\logit / (1 + e\logit)` (paper Eq. 3).
+- probability `p = e^logit / (1 + e^logit)` (paper Eq. 3).
 
 Acceptance criteria:
 
@@ -76,7 +76,7 @@ Acceptance criteria:
 - AC1.2 A probability sensor reports `p` (0-100%).
 - AC1.3 Alternative predictors selectable in options:
   `comfort_departure` (default, needs the outdoor sensor),
-  `indoor` (paper Eq. 10: `logit = 0.349*Ti - 9.2`),and `outdoor`
+  `indoor` (paper Eq. 10: `logit = 0.349*Ti - 9.2`) and `outdoor`
   (paper Eq. 11: `logit = 0.241*To - 5.6`).
 - AC1.4 The running mean `Trm`, the comfort temperature `Tc` and the
   departure `Dt` are exposed as diagnostic entities/attributes.
@@ -114,7 +114,7 @@ Acceptance criteria:
 
 - AC3.1 Training is pure-Python (no dependency), deterministic, capped
   (fixed iteration count, L2 regularisation, feature standardisation).
-- AC2.2 Minimum labelled samples (default 200) and both classes present
+- AC3.2 Minimum labelled samples (default 200) and both classes present
   are required; otherwise the ML entities stay unavailable with a
   reason attribute.
 - AC3.3 The model is stored in the history database and survives
@@ -193,7 +193,7 @@ Acceptance criteria:
   `delete_data`, `retrain_ml` (all per config entry, selection by
   entry id; `delete_data` and `export_csv` take the target directory
   or file path).
-- AC7.2 All user-visible strings live in `strings.json`/
+- AC7.2 All user-visible strings live in `strings.json` /
   `translations/en.json`.
 - AC7.3 Invalid or unavailable source sensors leave the previous state
   and set a diagnostic attribute; the integration never raises into the
@@ -205,15 +205,15 @@ SQLite schema (database owned by the integration, FR-5):
 
 ```
 meta(key TEXT PRIMARY KEY, value TEXT)
-    schema_version, running_mean, running_mean_ts, entry_<it>_options
-samples(ts INTEGER PRIMARY KEY,    -- unix seconds (unique per AC5.5)
+    schema_version, running_mean, running_mean_ts, entry_<id>_options
+samples(ts INTEGER PRIMARY KEY,      -- unix seconds (unique per AC5.5)
         indoor REAL NOT NULL, outdoor REAL NOT NULL,
         humidity REAL, trm REAL NOT NULL, tcomf REAL NOT NULL,
         p_algo REAL NOT NULL, algo_open INTEGER,
         p_ml REAL, ml_open INTEGER, ref_open INTEGER)
 models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
-        features TEXT NOT NULL,    -- JSON feature name list
-       weights TEXT NOT NULL,    - JSON {means, stds, w, b}
+       features TEXT NOT NULL,     -- JSON feature name list
+       weights TEXT NOT NULL,     -- JSON {means, stds, w, b}
        train_rows INTEGER NOT NULL, metrics TEXT NOT NULL,
        is_active INTEGER NOT NULL DEFAULT 0)
 ```
@@ -224,7 +224,7 @@ models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
   `comparison.py`, `ml.py`, `lovelace.py`, `models.py` import only the
   standard library; the HA-facing modules stay thin adapters.
   Verified by the unit tests running without `homeassistant` installed.
-- NFR-2 Tests per feature (FR sections carry their test criteria; CI
+- NFR-2 Tests per feature (FR sections carry their test criteria); CI
   green end to end (lint, pre-commit, analysis, tests); one process per
   test file; `bash scripts/run-tests.sh` mirrors the CI locally.
 - NFR-3 `MANIFEST.md` lists every file, updated in the same commit as
@@ -238,27 +238,28 @@ models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
   write). The `delete_data` service requires the confirm flag. All
   processing stays in the local instance.
 - NFR-5 Data protection: only local storage; retention under user
-  control (FR-5; export and explicit deletion provided (AC5.4);
+  control (FR-5); export and explicit deletion provided (AC5.4);
   no personal data beyond home sensor measurements.
 - NFR-6 Performance: O(1) work per source event; ML training capped
   (max 400 iterations, early stop on loss delta) and runs in the HA
   executor thread; storage writes batched per event.
 - NFR-7 Repository hygiene: pre-commit hooks (mechanical checks only),
-  ruff and analysis (E, F, W; line length 88), per-file test isolation,
+  ruff analysis (E, F, W; line length 88), per-file test isolation,
   issue forms and pull request template per the reporting contract,
-  action log appended per session (`docs/action-log.md``, see the
+  action log appended per session (`docs/action-log.md`, see the
   deviation note in the Locations section of the project skill:
   GitHub exposes no wiki API through the push connector used here).
 - NFR-8 The algorithm constants are never inlined: they live in
-  `storage.py with their paper equation references and are imported
+  `algorithm.py` with their paper equation references and are imported
   everywhere else.
 
 ## Acceptance criteria summary
 
-A Blean clone, `bash build.sh` (which runs `scripts/run-tests.sh`),
+A clean clone, `bash build.sh` (which runs `scripts/run-tests.sh`),
 and the CI pipeline on a pushed commit prove: harness selftest and
 coverage, syntax, pre-commit, ruff, unit tests of FR-1..FR-5 logic, and
-the HA import smoke against the pinned Home Assistant versiol(2026.12.0) with the custom component importable and its manifest
+the HA import smoke against the pinned Home Assistant version
+(2026.12.0) with the custom component importable and its manifest
 valid.
 
 ## Out of scope

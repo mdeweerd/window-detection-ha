@@ -87,14 +87,13 @@ title: "Living room"
 hours_to_show: 24
 entities:
   - "binary_sensor.living_room_window"
- - "binary_sensor.living_room_algorithm"
+  - "binary_sensor.living_room_algorithm"
   - "binary_sensor.living_room_ml"
 ```
 
-
 ## Historical analysis beyond 10 days
 
-The HA recorder purses its database on its own schedule; the
+The HA recorder purges its database on its own schedule; the
 integration's history is stored separately and never deleted by
 default (FR-5). For long-period analysis, export it:
 

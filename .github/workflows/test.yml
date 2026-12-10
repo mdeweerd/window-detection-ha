@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v5
       - name: Print tool versions
         run: |
           python3 --version
@@ -52,17 +52,16 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v5
       - name: Print tool versions
         run: |
           python3 --version
-          python3 --m pip install "homeassistant==${HA_VERSION}"
+          python3 -m pip install "homeassistant==${HA_VERSION}"
           python3 -c "import homeassistant; print(homeassistant.__version__)"
       - name: Import the integration
         run: |
           set -o pipefail
-          PYTHONPATH="${GITHUB_WORKSPACE}"
-          python3 - <<'PI' 2>&1 | tee /tmp/ha-smoke.log
+          PYTHONPATH="${GITHUB_WORKSPACE}" python3 - <<'PY' 2>&1 | tee /tmp/ha-smoke.log
           import custom_components.open_window_detection as integration
           from custom_components.open_window_detection import (
               algorithm,
@@ -79,7 +78,7 @@ jobs:
           assert integration.DOMAIN == "open_window_detection"
           assert algorithm.COMF_SLOPE == 0.481
           print("HA import smoke OK")
-          PB
+          PY
       - name: Surface the failure as annotations
         if: failure()
         run: |
@@ -90,8 +89,8 @@ jobs:
               done
       - name: Keep the log
         if: ${{ !cancelled() }}
-          uses: actions/upload-artifact@v4
-          with:
-            name: ha-smoke-log
-              path: /tmp/ha-smoke.log
-            retention-days: 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: ha-smoke-log
+          path: /tmp/ha-smoke.log
+          retention-days: 5

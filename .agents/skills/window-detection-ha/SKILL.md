@@ -51,8 +51,8 @@ repository.
 - CI: pytest and ruff as pinned in .github/workflows (test.yml,
   analyse.yml); pre-commit hooks pinned in
   .pre-commit-config.yaml.
-- Unit tests run without homeassistant installed: the import the
-  framework-free modules through the synthetic owd_cor  package
+- Unit tests run without homeassistant installed: they import the
+  framework-free modules through the synthetic owd_core package
   (tests/__init__.py); the HA-facing modules are smoke-tested in CI.
 
 ## Commit discipline
@@ -64,7 +64,7 @@ repository.
   locally computed git blob hash of the file). All repository
   content is text pushed as UTF-8 strings; after each push batch,
   get_file_contents must report the same SHA as
-  ` { printf 'blob %s\0' "$(wc -c < file)"; cat file; } | sha1sum`.
+  `{ printf 'blob %s\0' "$(wc -c < file)"; cat file; } | sha1sum`.
 - Never leave completed work uncommitted "because it is only
   documentation": specification, plan, TODO and code all land in
   commits.
@@ -117,11 +117,10 @@ repository.
   lovelace, models) import the standard library only; they never
   import homeassistant (NFR-1).
 - The Rijal constants live in algorithm.py, referenced by paper
-  equation; no inline copy anywhere else (NFR-8).
+  equation; no inlined copy anywhere else (NFR-8).
 - Every user-visible string lives in strings.json and
   translations/en.json (AC7.2).
-- Nothing deletes stored samples: retention 0 is ti
-  default, the
+- Nothing deletes stored samples: retention 0 is the default, the
   delete_data service requires confirm: true, migrations are
   additive only (FR-5).
 - Source values are validated (finite, physical bounds) before they
