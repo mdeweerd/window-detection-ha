@@ -3,7 +3,8 @@
 
 Checks the committed structure without the platform:
 
-  manifest  MANIFEST.md lists every file of the repository (always runs)
+  manifest  MANIFEST.md lists every file of the repository as a
+            table (always runs)
   project   integration structure: manifest.json, translations,
             python syntax, required files; runs whenever the
             custom component exists
@@ -24,7 +25,7 @@ from pathlib import Path
 
 SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", ".pytest_cache",
              ".ruff_cache"}
-MANIFEST_LINE_RE = re.compile(r"^-\s+`([^`]+)`")
+MANIFEST_ROW_RE = re.compile(r"^\|\s*`([^`]+)`")
 
 INTEGRATION_DIR = "custom_components/open_window_detection"
 REQUIRED_FILES = (
@@ -88,11 +89,12 @@ def check_manifest(root: Path) -> tuple:
     if not mf.is_file():
         problems.append(
             "manifest: no MANIFEST.md at the root "
-            "(one short description line per file)")
+            "(one table row per file: backticked path, "
+            "short description)")
         return info, problems
     listed = []
     for line in read_text(mf).splitlines():
-        m = MANIFEST_LINE_RE.match(line.strip())
+        m = MANIFEST_ROW_RE.match(line.strip())
         if m:
             listed.append(m.group(1))
     actual = [p.relative_to(root).as_posix() for p in walk_files(root)]
@@ -173,8 +175,10 @@ def selftest() -> None:
         (root / "src/a.txt").write_text("a", encoding="utf-8")
         (root / "MANIFEST.md").write_text(
             "# MANIFEST\n\n"
-            "- `MANIFEST.md`: manifest.\n"
-            "- `src/a.txt`: file a.\n", encoding="utf-8")
+            "| File | Role |\n"
+            "| ---- | ---- |\n"
+            "| `MANIFEST.md` | manifest. |\n"
+            "| `src/a.txt` | file a. |\n", encoding="utf-8")
         _, problems = run_checks(root)
         assert not problems, f"clean fixture must pass, got {problems}"
 
@@ -185,7 +189,7 @@ def selftest() -> None:
         (root / "src/b.txt").unlink()
         mf = root / "MANIFEST.md"
         mf.write_text(mf.read_text(encoding="utf-8")
-                      + "- `gone.txt`: ghost\n", encoding="utf-8")
+                      + "| `gone.txt` | ghost |\n", encoding="utf-8")
         _, problems = run_checks(root)
         assert any("gone.txt" in p for p in problems), problems
 

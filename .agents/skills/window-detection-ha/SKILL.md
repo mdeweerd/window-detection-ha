@@ -25,10 +25,13 @@ repository.
 - Steps in progress only: TODO.md. Update after each completed step,
   not at the end of a session; purge once done. Anything not yet
   actionable goes to the issue tracker, not TODO.
-- File manifest: MANIFEST.md at the root, one short description per
-  file, updated in the same commit as any file addition, deletion or
-  move. The harness (tools/window_detection_ha_check/harness.py)
-  fails on drift; the CI lint job runs it after the selftest.
+- File manifest: MANIFEST.md at the root, a Markdown table with one
+  row per file (backticked path, short description), updated in the
+  same commit as any file addition, deletion or move, and never
+  formatted by mdformat or any Markdown formatter (the harness
+  parses the table rows). The harness
+  (tools/window_detection_ha_check/harness.py) fails on drift; the
+  CI lint job runs it after the selftest.
 - Local tooling: tools/window_detection_ha_check/harness.py
   (structural harness; `--selftest` then the real run), and
   scripts/run-tests.sh (staged local test launcher; env
