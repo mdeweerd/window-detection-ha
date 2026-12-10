@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 env:
   RUFF_VERSION: "0.8.4"
@@ -37,6 +38,20 @@ jobs:
             | while IFS= read -r line; do
                 printf '::error::%s\n' "$line";
               done
+      - name: Report the findings on the pull request
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "ruff findings on commit ${{ github.event.pull_request.head.sha }}:"
+            echo ''
+            echo '```'
+            cat /tmp/ruff.log
+            echo '```'
+          } > /tmp/ruff-findings.md
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body-file /tmp/ruff-findings.md
       - name: Keep the log
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
