@@ -1,5 +1,8 @@
 # Mechanical checks only: per-commit cost stays light (NFR-7); the
 # heavy analysis (ruff) lives in the CI analyse job.
+# MANIFEST.md is machine-parsed by the harness: never format it; if
+# a Markdown formatter hook (mdformat) is ever added, exclude
+# MANIFEST.md from it.
 # Local: pipx install pre-commit; pre-commit install
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

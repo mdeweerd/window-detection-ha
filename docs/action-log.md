@@ -128,3 +128,35 @@ of references/ci-reference.md, and synchronized to the skills
 reference repository (commit e1484036, blob verified). Next step
 left to the owner: add the MISTRAL_API_KEY secret to enable the
 AI analysis workflow.
+
+## 2026-12-10 - Session 2: manifest as a table (project and setup
+skill)
+
+Actor: Vibe agent (GLM), for Mario DE WEERD.
+
+Goal: move the file manifest to a two-column Markdown table
+excluded from mdformat, in the project and in the setup-new-project
+skill; then continue the project.
+
+Actions and objects:
+
+- Setup skill (mdeweerd/skills, commit cbb6e196): MANIFEST.md is
+  now specified as a two-column table (backticked path, short
+  description) parsed by the harness row regex and excluded from
+  mdformat; SKILL.md (definition of done), local-tooling.md
+  (sections 1 and the 3.1 template: MANIFEST_ROW_RE and table
+  selftest fixtures) and project-skill-base.md (Locations bullet)
+  updated; push base64 byte-exact, blobs verified.
+- Project: MANIFEST.md converted to a table (44 rows, paths and
+  descriptions unchanged); harness.py parses table rows
+  (MANIFEST_ROW_RE) and its selftest fixtures use tables; the
+  project skill documents the table and the formatter exclusion;
+  .pre-commit-config.yaml carries the exclusion note. Verified
+  locally before the push: harness selftest OK, and a synthetic
+  tree with the 44 stub files passes 44/44 with 0 ghosts.
+
+Security pass: no new surface (documentation and a parser regex
+change); the manifest coverage check still fails on drift, now on
+table rows.
+
+Next step: continue with the PLAN.md Later/on demand items.
