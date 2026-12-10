@@ -290,3 +290,21 @@ renumbered). Spec NFR-2 and the acceptance summary updated.
 Measurable base: the framework-free files the unit suite
 imports; the HA-facing modules belong to the behaviour job.
 Security pass: CI and docs only.
+
+Session 4 (continued): T1 and T2 delivered (runtime behaviour
+tests). tests/behavior/test_entities.py pins the FR-6 runtime
+contract through the real entity machinery: entity creation and
+states from a config entry (AC6.2), ML/agreement entities with a
+window sensor and the unavailability reason, startup restore from
+the stored sample and running-mean fold-in (AC6.4), event
+throttling plus periodic refresh (AC6.3), invalid-source state
+keeping (AC7.3), options applied after a reload, and entity
+removal on unload (AC6.5). tests/behavior/test_services.py pins
+the FR-7 services: lovelace_config response content and
+entry auto-selection, unknown entry refusal, export_csv happy
+path and NFR-4 path refusal, delete_data confirm rule and wipe,
+retrain_ml without a window sensor. Each test uses its own
+storage_dir option for database isolation. MANIFEST +2 rows,
+TODO T1/T2 ticked, PLAN Done entries appended. The behaviour CI
+job picks the new files up without a workflow change. Security
+pass: tests and docs only.
