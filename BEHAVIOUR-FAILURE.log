@@ -1,0 +1,58 @@
+.......::error file=tests/behavior/test_entities.py,line=315::test_unload_removes_entities%0A%0AAssertionError: assert <state binary_sensor.living_room_algorithm=unavailable; restored=True, device_class=window, friendly_name=Living room algorithm, supported_features=0 @ 2026-12-09T18:40:41.404829-08:00> is None%0A +  where <state binary_sensor.living_room_algorithm=unavailable; restored=True, device_class=window, friendly_name=Living room algorithm, supported_features=0 @ 2026-12-09T18:40:41.404829-08:00> = get('binary_sensor.living_room_algorithm')%0A +    where get = <homeassistant.core.StateMachine object at 0x7b2a8099b6f0>.get%0A +      where <homeassistant.core.StateMachine object at 0x7b2a8099b6f0> = <HomeAssistant RUNNING>.states
+F
+=================================== FAILURES ===================================
+_________________________ test_unload_removes_entities _________________________
+tests/behavior/test_entities.py:315: in test_unload_removes_entities
+    assert hass.states.get(entity_id) is None
+E   AssertionError: assert <state binary_sensor.living_room_algorithm=unavailable; restored=True, device_class=window, friendly_name=Living room algorithm, supported_features=0 @ 2026-12-09T18:40:41.404829-08:00> is None
+E    +  where <state binary_sensor.living_room_algorithm=unavailable; restored=True, device_class=window, friendly_name=Living room algorithm, supported_features=0 @ 2026-12-09T18:40:41.404829-08:00> = get('binary_sensor.living_room_algorithm')
+E    +    where get = <homeassistant.core.StateMachine object at 0x7b2a8099b6f0>.get
+E    +      where <homeassistant.core.StateMachine object at 0x7b2a8099b6f0> = <HomeAssistant RUNNING>.states
+----------------------------- Captured stderr call -----------------------------
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG:homeassistant.loader:Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up open_window_detection
+DEBUG:homeassistant.loader:Importing platforms for open_window_detection executor=[] loop=['config_flow'] took 0.00s
+DEBUG:homeassistant.loader:Importing platforms for open_window_detection executor=[] loop=['binary_sensor', 'sensor'] took 0.00s
+INFO:homeassistant.loader:Loaded binary_sensor from homeassistant.components.binary_sensor
+DEBUG:homeassistant.loader:Component binary_sensor import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up binary_sensor
+INFO:homeassistant.components.binary_sensor:Setting up open_window_detection.binary_sensor
+INFO:homeassistant.helpers.entity_registry:Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_algorithm
+INFO:homeassistant.loader:Loaded sensor from homeassistant.components.sensor
+DEBUG:homeassistant.loader:Component sensor import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up sensor
+INFO:homeassistant.components.sensor:Setting up open_window_detection.sensor
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_algorithm_probability
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_comfort_temperature
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_running_mean
+------------------------------ Captured log call -------------------------------
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG    homeassistant.loader:loader.py:1030 Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up open_window_detection
+DEBUG    homeassistant.loader:loader.py:1219 Importing platforms for open_window_detection executor=[] loop=['config_flow'] took 0.00s
+DEBUG    homeassistant.loader:loader.py:1219 Importing platforms for open_window_detection executor=[] loop=['binary_sensor', 'sensor'] took 0.00s
+INFO     homeassistant.loader:loader.py:801 Loaded binary_sensor from homeassistant.components.binary_sensor
+DEBUG    homeassistant.loader:loader.py:1030 Component binary_sensor import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up binary_sensor
+INFO     homeassistant.components.binary_sensor:entity_platform.py:484 Setting up open_window_detection.binary_sensor
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_algorithm
+INFO     homeassistant.loader:loader.py:801 Loaded sensor from homeassistant.components.sensor
+DEBUG    homeassistant.loader:loader.py:1030 Component sensor import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up sensor
+INFO     homeassistant.components.sensor:entity_platform.py:484 Setting up open_window_detection.sensor
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_algorithm_probability
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_comfort_temperature
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_running_mean
+=========================== short test summary info ============================
+FAILED tests/behavior/test_entities.py::test_unload_removes_entities - AssertionError: assert <state binary_sensor.living_room_algorithm=unavailable; restored=True, device_class=window, friendly_name=Living room algorithm, supported_features=0 @ 2026-12-09T18:40:41.404829-08:00> is None
+ +  where <state binary_sensor.living_room_algorithm=unavailable; restored=True, device_class=window, friendly_name=Living room algorithm, supported_features=0 @ 2026-12-09T18:40:41.404829-08:00> = get('binary_sensor.living_room_algorithm')
+ +    where get = <homeassistant.core.StateMachine object at 0x7b2a8099b6f0>.get
+ +      where <homeassistant.core.StateMachine object at 0x7b2a8099b6f0> = <HomeAssistant RUNNING>.states
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
