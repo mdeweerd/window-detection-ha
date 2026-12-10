@@ -3,6 +3,8 @@ FR-3)."""
 
 from __future__ import annotations
 
+from functools import partial
+
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
     BinarySensorEntity,
@@ -35,10 +37,11 @@ class AlgorithmWindowBinary(BinarySensorEntity):
         self._attr_name = f"{coordinator.entry.title} algorithm"
 
     async def async_added_to_hass(self) -> None:
+        self.coordinator.async_add_listener(self._async_update)
         self.async_on_remove(
-            self.coordinator.async_add_listener(
-                self._async_update))
-        self._async_update()
+            partial(self.coordinator.async_remove_listener,
+                    self._async_update))
+        await self._async_update()
 
     async def _async_update(self) -> None:
         state = self.coordinator.state
@@ -78,10 +81,11 @@ class MlWindowBinary(BinarySensorEntity):
         self._attr_name = f"{coordinator.entry.title} ml"
 
     async def async_added_to_hass(self) -> None:
+        self.coordinator.async_add_listener(self._async_update)
         self.async_on_remove(
-            self.coordinator.async_add_listener(
-                self._async_update))
-        self._async_update()
+            partial(self.coordinator.async_remove_listener,
+                    self._async_update))
+        await self._async_update()
 
     async def _async_update(self) -> None:
         state = self.coordinator.state
