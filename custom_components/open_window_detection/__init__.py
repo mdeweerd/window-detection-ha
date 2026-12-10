@@ -406,7 +406,7 @@ class Coordinator:
         )
 
 
-async def async_setup(hass: HomeAssistant, config) -> None:
+async def async_setup(hass: HomeAssistant, config) -> bool:
     """Register the domain services (FR-7 AC7.1)."""
     hass.data.setdefault(DOMAIN, {})
 
@@ -490,6 +490,7 @@ async def async_setup(hass: HomeAssistant, config) -> None:
         handle_suggest_calibration,
         schema=vol.Schema({vol.Optional(ENTRY_ID): cv.string}),
         supports_response=SupportsResponse.ONLY)
+    return True
 
 
 async def async_setup_entry(

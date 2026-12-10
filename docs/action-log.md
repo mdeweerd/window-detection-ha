@@ -304,7 +304,14 @@ the FR-7 services: lovelace_config response content and
 entry auto-selection, unknown entry refusal, export_csv happy
 path and NFR-4 path refusal, delete_data confirm rule and wipe,
 retrain_ml without a window sensor. Each test uses its own
-storage_dir option for database isolation. MANIFEST +2 rows,
-TODO T1/T2 ticked, PLAN Done entries appended. The behaviour CI
-job picks the new files up without a workflow change. Security
-pass: tests and docs only.
+storage_dir option for database isolation. While landing them,
+the first behaviour runs caught a real FR-6 bug the unit suite
+could not see: the component-level async_setup returned None, so
+Home Assistant 2026.10 refused to set the integration up ("did
+not return boolean if setup was successful") and every entry
+setup failed; fixed by returning True. The failure diagnostics
+added on the way (annotations widened to the last 120 log lines,
+-x --tb=short, issues: write for the PR failure comment) stay in
+the behaviour job. MANIFEST +2 rows, TODO T1/T2 ticked, PLAN
+Done entries appended. Security pass: tests, the one-line
+async_setup fix, CI and docs.
