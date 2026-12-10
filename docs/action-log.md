@@ -290,3 +290,28 @@ renumbered). Spec NFR-2 and the acceptance summary updated.
 Measurable base: the framework-free files the unit suite
 imports; the HA-facing modules belong to the behaviour job.
 Security pass: CI and docs only.
+
+Session 4 (continued): T1 and T2 delivered (runtime behaviour
+tests). tests/behavior/test_entities.py pins the FR-6 runtime
+contract through the real entity machinery: entity creation and
+states from a config entry (AC6.2), ML/agreement entities with a
+window sensor and the unavailability reason, startup restore from
+the stored sample and running-mean fold-in (AC6.4), event
+throttling plus periodic refresh (AC6.3), invalid-source state
+keeping (AC7.3), options applied after a reload, and entity
+removal on unload (AC6.5). tests/behavior/test_services.py pins
+the FR-7 services: lovelace_config response content and
+entry auto-selection, unknown entry refusal, export_csv happy
+path and NFR-4 path refusal, delete_data confirm rule and wipe,
+retrain_ml without a window sensor. Each test uses its own
+storage_dir option for database isolation. While landing them,
+the first behaviour runs caught a real FR-6 bug the unit suite
+could not see: the component-level async_setup returned None, so
+Home Assistant 2026.10 refused to set the integration up ("did
+not return boolean if setup was successful") and every entry
+setup failed; fixed by returning True. The failure diagnostics
+added on the way (annotations widened to the last 120 log lines,
+-x --tb=short, issues: write for the PR failure comment) stay in
+the behaviour job. MANIFEST +2 rows, TODO T1/T2 ticked, PLAN
+Done entries appended. Security pass: tests, the one-line
+async_setup fix, CI and docs.
