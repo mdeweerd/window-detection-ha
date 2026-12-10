@@ -54,10 +54,18 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v5
+      - name: Set up Python 3.13
+        # Home Assistant 2026.x requires Python 3.13; ubuntu-latest
+        # defaults to 3.12.
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - name: Print tool versions
         run: |
+          set -o pipefail
           python3 --version
-          python3 -m pip install "homeassistant==${HA_VERSION}"
+          python3 -m pip install "homeassistant==${HA_VERSION}" 2>&1 \
+            | tee /tmp/ha-install.log
           python3 -c "import homeassistant; print(homeassistant.__version__)"
       - name: Import the integration
         run: |
@@ -97,7 +105,8 @@ jobs:
             echo "HA import smoke failure on commit ${{ github.event.pull_request.head.sha }}:"
             echo ''
             echo '```'
-            cat /tmp/ha-smoke.log
+            tail -n 80 /tmp/ha-install.log 2>/dev/null
+            tail -n 80 /tmp/ha-smoke.log 2>/dev/null
             echo '```'
           } > /tmp/ha-smoke-failure.md
           gh pr comment "${{ github.event.pull_request.number }}" \
