@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# Local tooling residue
+*.swp
+
+# Never commit data produced by the integration
+*.db
+*.db-wal
+*.db-shm
