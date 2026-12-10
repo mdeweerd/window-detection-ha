@@ -110,7 +110,7 @@ def _probability(indoor: float, predictor: str = "comfort_departure"):
     return str(round(result.probability * 100, 2))
 
 
-async def test_setup_creates_entities(hass: HomeAssistant) -> None:
+async def test_setup_creates_entities(hass: HomeAssistant, caplog) -> None:
     """AC6.2: setup forwards to both platforms and the first source
     change produces the four algorithm entities with states."""
     entry = _entry("entities")
@@ -135,7 +135,7 @@ async def test_setup_creates_entities(hass: HomeAssistant) -> None:
 
 
 async def test_window_sensor_adds_comparison_entities(
-        hass: HomeAssistant) -> None:
+        hass: HomeAssistant, caplog) -> None:
     """AC6.2 with a window sensor: the ML entities exist and report
     why machine learning is unavailable."""
     entry = _entry("comparison", window=True)
@@ -154,7 +154,7 @@ async def test_window_sensor_adds_comparison_entities(
     await _unload(hass, entry)
 
 
-async def test_startup_restores_last_sample(hass: HomeAssistant) -> None:
+async def test_startup_restores_last_sample(hass: HomeAssistant, caplog) -> None:
     """AC6.4: the stored sample restores the entity states without
     waiting for a source change, and a new observation folds in from
     the restored running mean."""
@@ -186,7 +186,7 @@ async def test_startup_restores_last_sample(hass: HomeAssistant) -> None:
 
 
 async def test_event_throttle_and_periodic_refresh(
-        hass: HomeAssistant) -> None:
+        hass: HomeAssistant, caplog) -> None:
     """AC6.3: a rapid second change is throttled away, the periodic
     path still ticks."""
     entry = _entry(
@@ -212,7 +212,7 @@ async def test_event_throttle_and_periodic_refresh(
 
 
 async def test_invalid_source_keeps_previous_state(
-        hass: HomeAssistant) -> None:
+        hass: HomeAssistant, caplog) -> None:
     """AC7.3: an unparsable indoor reading produces no new sample and
     the entities keep their previous state."""
     entry = _entry("invalid", **{CONF_SCAN_INTERVAL: 5})
@@ -233,7 +233,7 @@ async def test_invalid_source_keeps_previous_state(
     await _unload(hass, entry)
 
 
-async def test_options_applied_after_reload(hass: HomeAssistant) -> None:
+async def test_options_applied_after_reload(hass: HomeAssistant, caplog) -> None:
     """Options take effect after a reload: switching the predictor
     to indoor changes the published probability."""
     entry = _entry("options", **{CONF_SCAN_INTERVAL: 5})
@@ -258,7 +258,7 @@ async def test_options_applied_after_reload(hass: HomeAssistant) -> None:
     await _unload(hass, entry)
 
 
-async def test_unload_removes_entities(hass: HomeAssistant) -> None:
+async def test_unload_removes_entities(hass: HomeAssistant, caplog) -> None:
     """AC6.5: unloading the entry removes the entities."""
     entry = _entry("unload")
     await _setup(hass, entry, caplog)

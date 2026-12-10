@@ -82,7 +82,7 @@ async def _call(hass: HomeAssistant, service: str, data: dict):
         DOMAIN, service, data, blocking=True, return_response=True)
 
 
-async def test_lovelace_config_lists_entities(hass: HomeAssistant) -> None:
+async def test_lovelace_config_lists_entities(hass: HomeAssistant, caplog) -> None:
     """AC7.2: the response carries the dashboard yaml built from the
     registry entity ids; omitting the entry id auto-selects the only
     configured entry."""
@@ -95,7 +95,7 @@ async def test_lovelace_config_lists_entities(hass: HomeAssistant) -> None:
     await _unload(hass, entry)
 
 
-async def test_lovelace_config_unknown_entry(hass: HomeAssistant) -> None:
+async def test_lovelace_config_unknown_entry(hass: HomeAssistant, caplog) -> None:
     """An unknown config_entry_id is refused."""
     entry = _entry("lovelace_unknown")
     await _setup(hass, entry, caplog)
@@ -106,7 +106,7 @@ async def test_lovelace_config_unknown_entry(hass: HomeAssistant) -> None:
     await _unload(hass, entry)
 
 
-async def test_export_csv(hass: HomeAssistant) -> None:
+async def test_export_csv(hass: HomeAssistant, caplog) -> None:
     """AC7.2: a relative path lands under the config directory and the
     response reports the row count."""
     entry = _entry("export")
@@ -127,7 +127,7 @@ async def test_export_csv(hass: HomeAssistant) -> None:
 
 
 async def test_export_csv_refuses_paths_outside_config(
-        hass: HomeAssistant) -> None:
+        hass: HomeAssistant, caplog) -> None:
     """NFR-4: absolute and traversing paths outside the config
     directory are refused."""
     entry = _entry("export_refuse")
@@ -144,7 +144,7 @@ async def test_export_csv_refuses_paths_outside_config(
     await _unload(hass, entry)
 
 
-async def test_delete_data_requires_confirm(hass: HomeAssistant) -> None:
+async def test_delete_data_requires_confirm(hass: HomeAssistant, caplog) -> None:
     """AC7.2/AC5.4: delete_data without confirm is refused; with
     confirm the history is wiped."""
     entry = _entry("delete")
@@ -164,7 +164,7 @@ async def test_delete_data_requires_confirm(hass: HomeAssistant) -> None:
     await _unload(hass, entry)
 
 
-async def test_retrain_ml_without_window_sensor(hass: HomeAssistant) -> None:
+async def test_retrain_ml_without_window_sensor(hass: HomeAssistant, caplog) -> None:
     """retrain_ml answers (not trained) when no window sensor is
     configured; the service is callable without a response."""
     entry = _entry("retrain")
