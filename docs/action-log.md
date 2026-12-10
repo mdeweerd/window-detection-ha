@@ -344,3 +344,13 @@ removing the entities from the state machine (AC6.5). MANIFEST
   now returns a removal callable. One test expectation was
   corrected to HA semantics: an entity that has not written a
   state reads "unknown", not "unavailable".
+
+- Session 5 (continued, T2): tests/behavior/test_services.py added,
+  driving the FR-7 domain services and the suggest_calibration
+  helper through the real service bus with a seeded SQLite store:
+  lovelace_config response content, unknown config_entry_id
+  refusal, export_csv under the config directory and the NFR-4
+  absolute-path refusal, delete_data confirmation semantics, the
+  retrain_ml short-history refusal, and suggest_calibration
+  refusals plus a positive suggestion that stays unapplied.
+  MANIFEST +1 row; TODO T2 checked.

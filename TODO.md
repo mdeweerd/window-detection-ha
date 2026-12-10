@@ -22,7 +22,7 @@ Phase 10 (test strategy review, session 4 - the four gaps found):
   update and periodic refresh, AC6.4 startup restore from the stored
   sample, AC6.5 unload removes the entities, AC7.3 invalid source
   keeps the previous state, options applied after a reload).
-- [ ] T2: Behaviour tests for the FR-7 services (lovelace_config
+- [x] T2: Behaviour tests for the FR-7 services (lovelace_config
   response, export_csv happy path and path-validation refusal,
   delete_data requires confirm, retrain_ml, and the
   suggest_calibration response with its refusal reasons).
