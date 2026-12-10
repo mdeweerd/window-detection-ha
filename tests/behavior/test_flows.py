@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from typing import Any
 
+import pytest
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -33,6 +34,16 @@ from custom_components.open_window_detection.const import (
     CONF_WINDOW_SENSOR,
     DOMAIN,
 )
+
+
+@pytest.fixture(autouse=True)
+def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
+    """Make the loader scan this repo's custom_components dir.
+
+    Without the inner fixture the loader cache keeps its seeded
+    empty dict and the integration is never discovered.
+    """
+    yield
 
 
 def _get(result: Any, name: str) -> Any:
