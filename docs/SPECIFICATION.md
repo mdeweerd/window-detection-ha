@@ -199,6 +199,25 @@ Acceptance criteria:
   and set a diagnostic attribute; the integration never raises into the
   HA event loop.
 
+### FR-8: Calibration helper
+
+- AC8.1 A `suggest_calibration` service (response) replays the stored
+  history through every predictor (`comfort_departure`, `indoor`,
+  `outdoor`) and a grid of threshold pairs (open 0.50..0.95,
+  close 0.05..open-0.05, step 0.05), scores each combination against
+  the measured window sensor with the FR-2 metrics and returns the
+  best (F1 first, accuracy as tie-break) with the best combination
+  per predictor as `alternatives`.
+- AC8.2 The replay follows the runtime path exactly: the running mean
+  folds over the stored outdoor series, probabilities come from the
+  paper equations, and the hysteresis decides the open/closed state
+  (FR-1 AC1.1); unmeasured samples are never counted (FR-2 AC2.2).
+- AC8.3 The suggestion is returned, never applied; the user applies
+  it through the options flow.
+- AC8.4 Calibration refuses with a reason when no window sensor is
+  configured, when fewer than 30 labelled samples exist, or when the
+  labelled history is single-class.
+
 ## Data model
 
 SQLite schema (database owned by the integration, FR-5):
@@ -220,9 +239,9 @@ models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
 
 ## Non-functional requirements
 
-- NFR-1 Stdlib-only core: `algorithm.py`, `storage.py`,
-  `comparison.py`, `ml.py`, `lovelace.py`, `models.py` import only the
-  standard library; the HA-facing modules stay thin adapters.
+- NFR-1 Stdlib-only core: `algorithm.py`, `calibration.py`,
+  `storage.py`, `comparison.py`, `ml.py`, `lovelace.py`, `models.py`
+  import only the standard library; the HA-facing modules stay thin adapters.
   Verified by the unit tests running without `homeassistant` installed.
 - NFR-2 Tests per feature (FR sections carry their test criteria); CI
   green end to end (lint, pre-commit, analysis, tests); one process per
@@ -257,7 +276,7 @@ models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
 
 A clean clone, `bash build.sh` (which runs `scripts/run-tests.sh`),
 and the CI pipeline on a pushed commit prove: harness selftest and
-coverage, syntax, pre-commit, ruff, unit tests of FR-1..FR-5 logic, and
+coverage, syntax, pre-commit, ruff, unit tests of FR-1..FR-5 and FR-8 logic, and
 the HA import smoke against the pinned Home Assistant version
 (2026.12.0) with the custom component importable and its manifest
 valid.

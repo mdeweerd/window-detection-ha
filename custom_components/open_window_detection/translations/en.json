@@ -86,6 +86,16 @@
           "description": "The config entry to retrain."
         }
       }
+    },
+    "suggest_calibration": {
+      "name": "Suggest calibration",
+      "description": "Replays the stored history through every predictor and a grid of thresholds, and returns the combination with the best agreement against the measured window sensor. The suggestion is not applied.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Config entry",
+          "description": "The config entry to calibrate. Optional when a single entry exists."
+        }
+      }
     }
   }
 }

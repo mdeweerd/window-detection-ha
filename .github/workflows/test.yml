@@ -76,6 +76,7 @@ jobs:
           from custom_components.open_window_detection import (
               algorithm,
               binary_sensor,
+              calibration,
               comparison,
               config_flow,
               const,

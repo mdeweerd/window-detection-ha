@@ -28,6 +28,7 @@ from homeassistant.helpers.event import (
     async_track_time_interval,
 )
 
+from . import calibration as calibration_lib
 from . import ml as ml_lib
 from .algorithm import Hysteresis, RunningMean, evaluate
 from .comparison import confusion, metrics
@@ -75,6 +76,7 @@ SERVICE_LOVELACE_CONFIG = "lovelace_config"
 SERVICE_EXPORT_CSV = "export_csv"
 SERVICE_DELETE_DATA = "delete_data"
 SERVICE_RETRAIN_ML = "retrain_ml"
+SERVICE_SUGGEST_CALIBRATION = "suggest_calibration"
 
 ENTRY_ID = "config_entry_id"
 
@@ -442,6 +444,21 @@ async def async_setup(hass: HomeAssistant, config) -> None:
         report = await coordinator(call)._async_retrain()
         return report or {"trained": False, "reason": None}
 
+    async def handle_suggest_calibration(call: ServiceCall) -> dict:
+        coord = coordinator(call)
+        if not coord.cfg(CONF_WINDOW_SENSOR):
+            return {"suggestion": None, "reason": (
+                "suggest_calibration needs a window sensor "
+                "(FR-8 AC8.4)")}
+        history = await hass.async_add_executor_job(
+            coord.store.samples)
+        try:
+            suggestion = await hass.async_add_executor_job(
+                calibration_lib.suggest, history)
+        except calibration_lib.NotCalibratableError as err:
+            return {"suggestion": None, "reason": err.reason}
+        return {"suggestion": suggestion}
+
     hass.services.async_register(
         DOMAIN, SERVICE_LOVELACE_CONFIG, handle_lovelace,
         schema=vol.Schema({vol.Optional(ENTRY_ID): cv.string}),
@@ -462,6 +479,11 @@ async def async_setup(hass: HomeAssistant, config) -> None:
     hass.services.async_register(
         DOMAIN, SERVICE_RETRAIN_ML, handle_retrain,
         schema=vol.Schema({vol.Optional(ENTRY_ID): cv.string}))
+    hass.services.async_register(
+        DOMAIN, SERVICE_SUGGEST_CALIBRATION,
+        handle_suggest_calibration,
+        schema=vol.Schema({vol.Optional(ENTRY_ID): cv.string}),
+        supports_response=SupportsResponse.ONLY)
 
 
 async def async_setup_entry(

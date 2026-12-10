@@ -10,3 +10,4 @@ tracker.
 - [x] Phase 3: comparison metrics vs measured sensor (FR-2), with tests.
 - [x] Phase 4: machine-learning predictor (FR-3), with tests.
 - [x] Phase 5: graph proposal and services (FR-4, FR-7), with tests.
+- [x] Phase 6: calibration helper (FR-8), with tests.
