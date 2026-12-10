@@ -223,3 +223,24 @@ in tests/test_algorithm.py (20 total in the file, full local
 suite green). Security pass: no new input surface beyond a
 float option; the humidity reading is already validated
 (0..100 %RH, NFR-4).
+
+Session 3 (continued): Phase 9 delivered (HACS listing
+preparation; the publication itself is deliberately NOT done).
+hacs.json at the repository root (name, render_readme: true
+because there is no info.md, homeassistant floor "2026.10.4" -
+the oldest Home Assistant version the CI exercises, the same
+pinned pair as the behaviour job); docs/HACS.md carries the
+owner-only publication checklist (repository description and
+topics, home-assistant/brands, release tag v0.1.0 matching the
+manifest version, pull request to hacs/default, re-checking
+the current process against the HACS publishing docs because
+the requirements may have moved with the Home Assistant
+Marketplace); README gains a HACS custom-repository
+installation section and states the CI-tested HA floor; the
+harness now requires hacs.json to exist, parse, and carry the
+name and homeassistant keys; MANIFEST +2 rows; spec Out of
+scope reworded (the listing submission stays an owner action);
+PLAN phase 9 closes session 3 (phases 7-9). Facts verified
+against the hacs.json reference on the Home Assistant
+contributors site and the HACS publishing docs. Security
+pass: metadata only, no runtime code touched.

@@ -41,9 +41,11 @@ exclude this file from mdformat and any other Markdown formatter.
 | `custom_components/open_window_detection/strings.json` | integration strings (config, options, services). |
 | `custom_components/open_window_detection/translations/en.json` | English translations (same content as strings.json). |
 | `docs/ALGORITHM.md` | provenance of every algorithm constant (paper equations). |
+| `docs/HACS.md` | HACS listing preparation and the owner-only publication checklist. |
 | `docs/LOVELACE.md` | the three-source comparison graph proposal and the CSV export. |
 | `docs/SPECIFICATION.md` | the specification (single source of truth). |
 | `docs/action-log.md` | append-only session log (one entry per session). |
+| `hacs.json` | HACS repository manifest (name, render_readme, HA version floor). |
 | `pyproject.toml` | pytest and ruff configuration. |
 | `scripts/run-tests.sh` | staged local test launcher (mirror of the CI jobs). |
 | `tests/__init__.py` | test package: loads the framework-free core without Home Assistant (owd_core). |

@@ -135,6 +135,23 @@ tests/test_algorithm.py (bit-identical default, linear shift,
 negative sensitivity, missing humidity inactive, other predictors
 untouched, calibration replay paper-pure).
 
+## Phase 9 - HACS listing preparation (no publication)
+
+`hacs.json` at the repository root, the harness checks it, and
+docs/HACS.md carries the owner-only publication checklist
+(release tag matching the manifest version, brands repository,
+pull request to hacs/default). Nothing is submitted: publication
+stays an owner action.
+
+Done (session 3): hacs.json (name, render_readme: true - no
+info.md, homeassistant floor 2026.10.4, the oldest version the CI
+exercises), docs/HACS.md checklist, README installation section
+(HACS custom repository now, default listing later), the harness
+requires hacs.json with name and homeassistant keys, spec Out of
+scope reworded. Session 3 closed: phases 7-9 delivered.
+
 ## Later / on demand
 
-- HACS listing publication (default branch requirements, reviews).
+- HACS listing publication: the owner actions listed in
+  docs/HACS.md (repository settings, brands, release v0.1.0,
+  pull request to hacs/default); the repository side is ready.

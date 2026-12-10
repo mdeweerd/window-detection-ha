@@ -43,7 +43,14 @@ Manual (no HACS required): copy `custom_components/open_window_detection/`
 into the `custom_components/` directory of your Home Assistant
 configuration and restart Home Assistant.
 
-Requirements: Home Assistant 2024.1 or newer. The integration has no
+HACS (custom repository): Settings, HACS, Custom repositories, add
+`mdeweerd/window-detection-ha` with type Integration, then install
+Open Window Detection from the HACS store. A default HACS listing is
+prepared but not submitted yet; the owner checklist for the
+publication day is [docs/HACS.md](docs/HACS.md).
+
+Requirements: Home Assistant 2026.10 or newer (the versions the CI
+tests against). The integration has no
 Python dependencies.
 
 ## Configuration

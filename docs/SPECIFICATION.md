@@ -312,6 +312,8 @@ valid.
 
 - Actuation: the integration never opens or closes anything.
 - Camera, CO2 or multi-room inference; one config entry = one room.
-- Cloud or remote access; HACS listing publication (later, see PLAN).
+- Cloud or remote access; the HACS default listing itself (the
+  repository is prepared for it, see docs/HACS.md; the submission is
+  an owner action, see PLAN.md).
 - Replacing the reference sensor: the measurement is ground truth for
   comparison, never corrected by the predictors.
