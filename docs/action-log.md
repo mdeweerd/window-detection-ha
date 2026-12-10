@@ -423,3 +423,14 @@ tests (6 flow, 6 entity, 9 service).
   with wait_background_tasks=True. The tick itself was verified
   correct end to end (the teardown capture showed the full entity
   set published with the right values).
+
+- Session 7 (continued, #15): issue #15 (the services.yaml load
+  failure) was fixed by PR #18 but shipped without a regression
+  test and stayed open. tests/behavior/test_service_descriptions.py
+  adds two behaviour tests through the action-UI loader
+  (async_get_all_descriptions): the five services must be described
+  from the shipped services.yaml (removing or emptying the file
+  reproduces the reported symptom and fails the test) and the
+  described set cannot drift from the registered set. MANIFEST +1
+  row; the PR body references the issue with a closing keyword so
+  the merge closes it.
