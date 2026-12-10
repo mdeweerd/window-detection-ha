@@ -1,0 +1,15 @@
+::error file=tests/behavior/test_entities.py,line=117::test_setup_creates_entities%0A%0ANameError: name 'caplog' is not defined
+F
+=================================== FAILURES ===================================
+_________________________ test_setup_creates_entities __________________________
+tests/behavior/test_entities.py:117: in test_setup_creates_entities
+    await _setup(hass, entry, caplog)
+                              ^^^^^^
+E   NameError: name 'caplog' is not defined
+---------------------------- Captured stderr setup -----------------------------
+INFO:homeassistant.loader:Loaded homeassistant from homeassistant.components.homeassistant
+------------------------------ Captured log setup ------------------------------
+INFO     homeassistant.loader:loader.py:801 Loaded homeassistant from homeassistant.components.homeassistant
+=========================== short test summary info ============================
+FAILED tests/behavior/test_entities.py::test_setup_creates_entities - NameError: name 'caplog' is not defined
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
