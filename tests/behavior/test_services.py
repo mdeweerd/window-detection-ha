@@ -150,7 +150,8 @@ async def test_delete_data_requires_confirm(hass: HomeAssistant, caplog) -> None
     entry = _entry("delete")
     await _setup(hass, entry, caplog)
     coordinator = _coordinator(hass, entry)
-    assert coordinator.store.sample_count() == 1
+    assert await hass.async_add_executor_job(
+        coordinator.store.sample_count) == 1
 
     with pytest.raises(HomeAssistantError):
         await hass.services.async_call(
@@ -159,7 +160,8 @@ async def test_delete_data_requires_confirm(hass: HomeAssistant, caplog) -> None
     await hass.services.async_call(
         DOMAIN, "delete_data", {"confirm": True}, blocking=True)
     await hass.async_block_till_done()
-    assert coordinator.store.sample_count() == 0
+    assert await hass.async_add_executor_job(
+        coordinator.store.sample_count) == 0
 
     await _unload(hass, entry)
 
@@ -175,6 +177,7 @@ async def test_retrain_ml_without_window_sensor(hass: HomeAssistant, caplog) -> 
     await hass.async_block_till_done()
     coordinator = _coordinator(hass, entry)
     assert coordinator.model is None
-    assert coordinator.store.active_model() is None
+    assert await hass.async_add_executor_job(
+        coordinator.store.active_model) is None
 
     await _unload(hass, entry)

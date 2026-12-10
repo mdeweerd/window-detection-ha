@@ -203,12 +203,14 @@ async def test_event_throttle_and_periodic_refresh(
     _seed(hass)
     await hass.async_block_till_done()
     coordinator = _coordinator(hass, entry)
-    assert coordinator.store.sample_count() == 1
+    assert await hass.async_add_executor_job(
+        coordinator.store.sample_count) == 1
     assert hass.states.get(PROBABILITY).state == "99.99"
 
     hass.states.async_set(INDOOR, "30.0")
     await hass.async_block_till_done()
-    assert coordinator.store.sample_count() == 1
+    assert await hass.async_add_executor_job(
+        coordinator.store.sample_count) == 1
     assert hass.states.get(PROBABILITY).state == "99.99"
 
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=10))
@@ -227,13 +229,15 @@ async def test_invalid_source_keeps_previous_state(
     _seed(hass)
     await hass.async_block_till_done()
     coordinator = _coordinator(hass, entry)
-    assert coordinator.store.sample_count() == 1
+    assert await hass.async_add_executor_job(
+        coordinator.store.sample_count) == 1
 
     hass.states.async_set(INDOOR, "unknown")
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=10))
     await hass.async_block_till_done()
 
-    assert coordinator.store.sample_count() == 1
+    assert await hass.async_add_executor_job(
+        coordinator.store.sample_count) == 1
     assert hass.states.get(BINARY).state == "on"
     assert hass.states.get(PROBABILITY).state == "99.99"
 
