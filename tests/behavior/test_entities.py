@@ -147,7 +147,9 @@ async def test_window_sensor_adds_comparison_entities(
     ml = hass.states.get(ML_BINARY)
     assert ml is not None
     assert ml.state == "unavailable"
-    assert ml.attributes["reason"] == "machine learning disabled"
+    coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
+    assert ml.attributes.get("reason") == "machine learning disabled", (
+        f"attributes={ml.attributes} coord.state={coordinator.state!r}")
     assert hass.states.get(ML_PROBABILITY) is not None
     assert hass.states.get(AGREEMENT) is not None
 
