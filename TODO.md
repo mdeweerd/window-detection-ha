@@ -13,3 +13,4 @@ tracker.
 - [x] Phase 6: calibration helper (FR-8), with tests.
 - [x] Phase 7: Home Assistant behaviour tests (config and options flows).
 - [x] Phase 8: humidity-aware variant (FR-9), with tests.
+- [x] Phase 9: HACS listing preparation (no publication).

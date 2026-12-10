@@ -46,6 +46,7 @@ REQUIRED_FILES = (
     ".github/ISSUE_TEMPLATE/config.yml",
     ".github/ISSUE_TEMPLATE/feature_request.yml",
     ".github/pull_request_template.md",
+    "hacs.json",
 )
 
 REQUIRED_MANIFEST_KEYS = (
@@ -56,6 +57,13 @@ REQUIRED_MANIFEST_KEYS = (
     "iot_class",
     "requirements",
     "version",
+)
+
+# HACS repository manifest (docs/HACS.md); the keys HACS validates
+# plus the HA version floor we test against in CI.
+REQUIRED_HACS_JSON_KEYS = (
+    "name",
+    "homeassistant",
 )
 
 
@@ -143,6 +151,12 @@ def check_project(root: Path) -> tuple:
                 f"project: manifest.json misses key {key!r}")
     _check_json(integration / "strings.json", info, problems)
     _check_json(integration / "translations/en.json", info, problems)
+
+    hacs = _check_json(root / "hacs.json", info, problems)
+    for key in REQUIRED_HACS_JSON_KEYS:
+        if key not in hacs:
+            problems.append(
+                f"project: hacs.json misses key {key!r}")
 
     for path in sorted(integration.rglob("*.py")):
         try:
