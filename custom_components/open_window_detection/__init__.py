@@ -197,6 +197,7 @@ class Coordinator:
             self.listeners.remove(update)
 
     def _notify(self) -> None:
+        print(f"OWD-DIAG notify listeners={len(self.listeners)}")
         for listener in list(self.listeners):
             self.hass.async_create_task(listener())
 
@@ -257,9 +258,9 @@ class Coordinator:
     async def _async_tick(self) -> None:
         """Read the sources, evaluate, store, publish (AC6.3)."""
         indoor, outdoor, humidity, ref_open = self._read_sources()
-        print(f"OWD-DIAG tick thread={time.get_ns()} indoor={indoor} "
-              f"outdoor={outdoor}")
+        print(f"OWD-DIAG tick indoor={indoor} outdoor={outdoor}")
         if indoor is None:
+            print("OWD-DIAG tick early-return indoor None")
             return
         if self.cfg(CONF_PREDICTOR, DEFAULT_PREDICTOR) != "indoor" \
                 and outdoor is None:
@@ -295,7 +296,9 @@ class Coordinator:
             self._store_sample, sample,
             int(self.cfg(CONF_RETENTION_DAYS, DEFAULT_RETENTION_DAYS)),
             ts)
+        print("OWD-DIAG tick stored, refreshing")
         await self._async_refresh_metrics()
+        print("OWD-DIAG tick notifying")
         self._notify()
 
     def _store_sample(self, sample: Sample, retention: int,
