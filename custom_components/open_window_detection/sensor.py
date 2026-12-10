@@ -39,8 +39,12 @@ class _CoordinatorEntity(SensorEntity):
         await self._async_update()
 
     async def _async_update(self) -> None:
+        print(f"OWD-DIAG sensor update {self._attr_name}")
         self._apply()
         self.async_write_ha_state()
+        print(f"OWD-DIAG sensor written {self._attr_name} "
+              f"available={self._attr_available} "
+              f"value={self._attr_native_value}")
 
     def _apply(self) -> None:
         raise NotImplementedError

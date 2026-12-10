@@ -42,7 +42,9 @@ class AlgorithmWindowBinary(BinarySensorEntity):
 
     async def _async_update(self) -> None:
         state = self.coordinator.state
+        print(f"OWD-DIAG algo-binary update sample={state.sample if state is None else state.sample}")
         if state is None or state.sample is None:
+            print("OWD-DIAG algo-binary skip")
             return
         self._attr_is_on = state.sample.algo_open
         self._attr_available = state.sample.algo_open is not None
@@ -85,6 +87,7 @@ class MlWindowBinary(BinarySensorEntity):
 
     async def _async_update(self) -> None:
         state = self.coordinator.state
+        print("OWD-DIAG ml-binary update")
         if state is None:
             return
         self._attr_available = state.ml_available and \

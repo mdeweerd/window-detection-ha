@@ -255,10 +255,13 @@ async def test_periodic_refresh_updates_the_entities(
     binary_id = _entity_id(
         hass, "binary_sensor", _uid(entry, UID_ALGORITHM))
     assert hass.states.get(probability_id).state == "unavailable"
+    print("OWD-DIAG test before fire")
 
     async_fire_time_changed(
         hass, dt_util.utcnow() + timedelta(seconds=3))
     await hass.async_block_till_done()
+    print(f"OWD-DIAG test after block "
+          f"state={hass.states.get(probability_id).state}")
 
     # First running-mean observation on the seeded sources (25.0
     # indoor, 12.0 outdoor): the paper equations apply.
