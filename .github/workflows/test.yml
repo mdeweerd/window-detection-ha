@@ -1,0 +1,97 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTEST_VERSION: "8.3.4"
+  HA_VERSION: "2026.12.0"
+
+jobs:
+  unit:
+    name: Unit tests (one process per file)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+      - name: Print tool versions
+        run: |
+          python3 --version
+          python3 -m pip install "pytest==${PYTEST_VERSION}"
+          python3 -m pytest --version
+      - name: Run every test file in its own process
+        run: |
+          set -euo pipefail
+          cd "${GITHUB_WORKSPACE}"
+          failed=""
+          passed=0
+          for file in tests/test_*.py; do
+            name=$(basename "$file")
+            echo "==== $name"
+            if python3 -m pytest -q --no-header "$file"; then
+              passed=$((passed + 1))
+            else
+              failed="$failed $name"
+            fi
+          done
+          echo "passed test files: $passed"
+          if [ -n "$failed" ]; then
+            echo "Failed test files:$failed" >&2
+            exit 1
+          fi
+  platform-smoke:
+    name: Home Assistant import smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+      - name: Print tool versions
+        run: |
+          python3 --version
+          python3 --m pip install "homeassistant==${HA_VERSION}"
+          python3 -c "import homeassistant; print(homeassistant.__version__)"
+      - name: Import the integration
+        run: |
+          set -o pipefail
+          PYTHONPATH="${GITHUB_WORKSPACE}"
+          python3 - <<'PI' 2>&1 | tee /tmp/ha-smoke.log
+          import custom_components.open_window_detection as integration
+          from custom_components.open_window_detection import (
+              algorithm,
+              binary_sensor,
+              comparison,
+              config_flow,
+              const,
+              lovelace,
+              ml,
+              models,
+              sensor,
+              storage,
+          )
+          assert integration.DOMAIN == "open_window_detection"
+          assert algorithm.COMF_SLOPE == 0.481
+          print("HA import smoke OK")
+          PB
+      - name: Surface the failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          tail -12 /tmp/ha-smoke.log | cut -c1-400 \
+            | while IFS= read -r line; do
+                printf '::error::%s\n' "$line";
+              done
+      - name: Keep the log
+        if: ${{ !cancelled() }}
+          uses: actions/upload-artifact@v4
+          with:
+            name: ha-smoke-log
+              path: /tmp/ha-smoke.log
+            retention-days: 5
