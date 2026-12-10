@@ -133,6 +133,8 @@ jobs:
           retention-days: 5
   behaviour:
     name: HA behaviour tests (flows)
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -194,6 +196,17 @@ jobs:
           name: ha-behaviour-log
           path: /tmp/ha-behaviour.log
           retention-days: 5
+      - name: Publish the failure log on a diagnostics branch
+        if: failure()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "diag/behaviour-${{ github.run_id }}"
+          cp /tmp/ha-behaviour.log ./BEHAVIOUR-FAILURE.log
+          git add BEHAVIOUR-FAILURE.log
+          git commit -q -m "diagnostics: behaviour failure log"
+          git push origin "HEAD:refs/heads/diag/behaviour-${{ github.run_id }}"
   coverage:
     name: Unit test coverage (framework-free core)
     runs-on: ubuntu-latest
