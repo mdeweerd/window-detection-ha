@@ -1,0 +1,13 @@
+{
+  "domain": "open_window_detection",
+  "name": "Open Window Detection",
+  "codeowners": ["@mdeweerd"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/mdeweerd/window-detection-ha",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/mdeweerd/window-detection-ha/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

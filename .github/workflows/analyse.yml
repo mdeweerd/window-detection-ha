@@ -1,0 +1,65 @@
+name: Analyse
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  RUFF_VERSION: "0.8.4"
+
+jobs:
+  ruff:
+    name: ruff (E, F, W)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+      - name: Print tool versions
+        run: |
+          python3 --version
+          python3 -m pip install "ruff==${RUFF_VERSION}"
+          ruff --version
+      - name: Run ruff
+        run: |
+          set -o pipefail
+          ruff check custom_components tests tools 2>&1 | tee /tmp/ruff.log
+      - name: Surface the failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          tail -12 /tmp/ruff.log | cut -c1-400 \
+            | while IFS= read -r line; do
+                printf '::error::%s\n' "$line";
+              done
+      - name: Report the findings on the pull request
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "ruff findings on commit ${{ github.event.pull_request.head.sha }}:"
+            echo ''
+            echo '<details><summary>Ruff findings</summary>'
+            echo ''
+            echo '```'
+            cat /tmp/ruff.log
+            echo '```'
+            echo ''
+            echo '</details>'
+          } > /tmp/ruff-findings.md
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body-file /tmp/ruff-findings.md
+      - name: Keep the log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ruff-log
+          path: /tmp/ruff.log
+          retention-days: 5

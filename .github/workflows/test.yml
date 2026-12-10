@@ -1,0 +1,125 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  PYTEST_VERSION: "8.3.4"
+  HA_VERSION: "2026.12.0"
+
+jobs:
+  unit:
+    name: Unit tests (one process per file)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+      - name: Print tool versions
+        run: |
+          python3 --version
+          python3 -m pip install "pytest==${PYTEST_VERSION}"
+          python3 -m pytest --version
+      - name: Run every test file in its own process
+        run: |
+          set -euo pipefail
+          cd "${GITHUB_WORKSPACE}"
+          failed=""
+          passed=0
+          for file in tests/test_*.py; do
+            name=$(basename "$file")
+            echo "==== $name"
+            if python3 -m pytest -q --no-header "$file"; then
+              passed=$((passed + 1))
+            else
+              failed="$failed $name"
+            fi
+          done
+          echo "passed test files: $passed"
+          if [ -n "$failed" ]; then
+            echo "Failed test files:$failed" >&2
+            exit 1
+          fi
+  platform-smoke:
+    name: Home Assistant import smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+      - name: Set up Python 3.14
+        # Home Assistant core 2026.x requires Python 3.14.2 or newer
+        # (requires-python in its pyproject.toml); ubuntu-latest
+        # defaults to an older Python.
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Print tool versions
+        run: |
+          set -o pipefail
+          python3 --version
+          python3 -m pip install "homeassistant==${HA_VERSION}" 2>&1 \
+            | tee /tmp/ha-install.log
+          python3 -c "from importlib.metadata import version; print(version('homeassistant'))"
+      - name: Import the integration
+        run: |
+          set -o pipefail
+          PYTHONPATH="${GITHUB_WORKSPACE}" python3 - <<'PY' 2>&1 | tee /tmp/ha-smoke.log
+          import custom_components.open_window_detection as integration
+          from custom_components.open_window_detection import (
+              algorithm,
+              binary_sensor,
+              comparison,
+              config_flow,
+              const,
+              lovelace,
+              ml,
+              models,
+              sensor,
+              storage,
+          )
+          assert integration.DOMAIN == "open_window_detection"
+          assert algorithm.COMF_SLOPE == 0.481
+          print("HA import smoke OK")
+          PY
+      - name: Surface the failure as annotations
+        if: failure()
+        run: |
+          set -uo pipefail
+          tail -12 /tmp/ha-smoke.log | cut -c1-400 \
+            | while IFS= read -r line; do
+                printf '::error::%s\n' "$line";
+              done
+      - name: Report the failure on the pull request
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "HA import smoke failure on commit ${{ github.event.pull_request.head.sha }}:"
+            echo ''
+            echo '<details><summary>Failure log</summary>'
+            echo ''
+            echo '```'
+            tail -n 80 /tmp/ha-install.log 2>/dev/null || true
+            tail -n 80 /tmp/ha-smoke.log 2>/dev/null || true
+            echo '```'
+            echo ''
+            echo '</details>'
+          } > /tmp/ha-smoke-failure.md
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body-file /tmp/ha-smoke-failure.md
+      - name: Keep the log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ha-smoke-log
+          path: /tmp/ha-smoke.log
+          retention-days: 5

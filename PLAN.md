@@ -1,0 +1,97 @@
+# Plan
+
+Phases group the FRs of docs/SPECIFICATION.md by value and dependency.
+A phase item gets a short "Done" paragraph (what exists, what is
+deliberately left, commit) when it is delivered.
+
+## Phase 0 - Environment and scaffolding
+
+Repository skeleton, specification, plan, TODO, MANIFEST, project
+skill, structural harness (manifest coverage + selftest), local test
+launcher, build.sh mirror, CI workflow set (lint/analyse/test +
+platform smoke), issue forms, pull request template, action log.
+
+Done (session 1, initial commit, docs/action-log.md): specification,
+plan, TODO, MANIFEST, project skill, harness with selftest and
+manifest coverage, staged launcher, build.sh, the four workflows,
+issue forms and PR template committed. Deliberately left: the
+MISTRAL_API_KEY repository secret (owner-only, Settings, Secrets and
+variables, Actions).
+
+## Phase 1 - Algorithm core (FR-1, FR-7 partial)
+
+Rijal equations in `algorithm.py` (running mean, comfort temperature,
+three predictors, hysteresis), entity layer (binary sensor,
+probability and diagnostic sensors), config/options flow, event-driven
+coordinator. Tests: equation values, running mean, hysteresis,
+threshold transitions.
+
+Done (session 1, initial commit): algorithm.py carries Eq. 4, Table 6
+departure regression with the 1.8 K deadband, Eq. 3, Eq. 10/11
+alternative predictors, alpha-0.80 running mean, hysteresis;
+binary_sensor.py and sensor.py expose the FR-1 entities; config_flow.py
+covers the user and options steps; the coordinator in __init__.py is
+event-driven with throttling. Tests: tests/test_algorithm.py. Left:
+pytest-homeassistant-custom-component behaviour tests (Later).
+
+## Phase 2 - Durable storage (FR-5)
+
+`storage.py`: SQLite history store, versioned schema, WAL, retention
+(default keep forever), running-mean persistence, CSV export, delete
+service backing. Tests: round-trip, migration, retention, uniqueness.
+
+Done (session 1, initial commit): storage.py with WAL, schema v2 and
+additive migration, retention 0 default, ts-unique replace, running
+mean and model persistence, export_csv, delete_all_data; the
+export_csv/delete_data services in __init__.py; the storage directory
+selectable in options. Tests: tests/test_storage.py.
+
+## Phase 3 - Comparison with the measured sensor (FR-2)
+
+`comparison.py`: confusion counts and metrics (accuracy, precision,
+recall, F1) over all-history and rolling 24h; comparison entities
+created only when a window sensor is configured. Tests: agreement
+matrices, edge cases.
+
+Done (session 1, initial commit): comparison.py (confusion, metrics,
+24 h window), the agreement sensor (accuracy entity, full metrics in
+attributes), entities created only with a window sensor; unmeasured
+samples never counted. Tests: tests/test_comparison.py.
+
+## Phase 4 - Machine learning (FR-3)
+
+`ml.py`: deterministic logistic regression (standardisation, L2,
+capped iterations), model persistence in the history database,
+training cadence and forced retrain service, ML entities. Tests:
+separable-fixture convergence, persistence round-trip, refusal on
+insufficient/single-class data.
+
+Done (session 1, initial commit): ml.py (standardised features, L2,
+capped iterations, refusal cases), model persistence in the history
+database, retrain cadence plus retrain_ml service, ML binary and
+probability entities with an unavailable-reason. Tests:
+tests/test_ml.py.
+
+## Phase 5 - Graph proposal and services (FR-4, FR-7)
+
+`lovelace.py`: YAML generator for the three-source comparison chart;
+`docs/LOVELACE.md` with the paste-ready configs; services wired
+(lovelace_config response, export_csv, delete_data, retrain_ml).
+Tests: generator content.
+
+Done (session 1, initial commit): lovelace.py (apexcharts-card
+proposal plus native history fallback, series omitted when their
+source does not exist), the lovelace_config response service,
+docs/LOVELACE.md with both variants and the CSV export path, all four
+services registered with validation. Tests: tests/test_lovelace.py.
+
+## Later / on demand
+
+- HACS listing publication (default branch requirements, reviews).
+- Deeper Home Assistant behaviour tests with
+  pytest-homeassistant-custom-component (config flow and options flow
+  interaction tests).
+- Calibration helper: suggest threshold/predictor from measured
+  agreement statistics.
+- Humidity-aware algorithm variant (the paper names humidity as an
+  unmodeled factor; kept out of FR-1 on purpose).

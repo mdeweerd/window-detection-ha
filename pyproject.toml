@@ -1,0 +1,19 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+# Conservative, mechanical rule set (NFR-7): pyflakes, pycodestyle
+# errors and warnings. No style reformatting enforced in CI.
+select = ["E", "F", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# Long import lists of Home Assistant symbols stay readable.
+"custom_components/open_window_detection/__init__.py" = ["E501"]
+"custom_components/open_window_detection/config_flow.py" = ["E501"]
+"custom_components/open_window_detection/const.py" = ["E501"]

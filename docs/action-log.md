@@ -1,0 +1,118 @@
+# Action log
+
+Append-only: one entry per session, newest at the bottom. Never
+rewrite or delete a past entry.
+
+## 2026-12-10 - Session 1: project creation, phases 0 to 5
+
+Actor: Vibe agent (GLM), for Mario DE WEERD.
+
+Goal: create the window-detection-ha repository implementing the
+Rijal et al. (2018) open-window algorithm for Home Assistant
+(proposed in dolezsa/thermal_comfort#143), with comparison against a
+measured window sensor, machine learning from history, a
+three-source comparison graph and durable separate storage; then
+implement and test each feature.
+
+Actions and objects:
+
+- Decisions: repository public, named window-detection-ha
+  (owner choice). Domain open_window_detection. The full text of
+  the paper equations was recovered from the open-access PDF
+  (doi:10.1002/2475-8876.12043) and documented in docs/ALGORITHM.md.
+- Phase 0: specification (docs/SPECIFICATION.md, FR-1..FR-7,
+  NFR-1..NFR-8), PLAN.md, TODO.md, MANIFEST.md, project skill
+  (.agents/skills/window-detection-ha/SKILL.md), structural harness
+  with selftest (tools/window_detection_ha_check/harness.py), staged
+  local launcher (scripts/run-tests.sh), build.sh, CI workflows
+  (lint, analyse, test, ai-analysis), issue forms and pull request
+  template, .gitignore, .pre-commit-config.yaml, pyproject.toml,
+  LICENSE (MIT).
+- Phase 1: algorithm.py (Eq. 4 comfort temperature, Table 6
+  departure regression with the 1.8 K deadband, Eq. 3 probability,
+  Eq. 10/11 alternative predictors, alpha-0.80 running mean,
+  hysteresis), entities (binary_sensor.py, sensor.py), config and
+  options flows, coordinator in __init__.py.
+- Phase 2: storage.py (SQLite, WAL, versioned schema with additive
+  migration v1->v2, retention default 0, running-mean persistence,
+  CSV export, explicit delete).
+- Phase 3: comparison.py (confusion counts, accuracy, precision,
+  recall, F1, 24 h window), agreement entity.
+- Phase 4: ml.py (standardised-features logistic regression, L2,
+  capped iterations, refusal cases), model persistence, retrain
+  cadence and service.
+- Phase 5: lovelace.py (apexcharts-card proposal plus native
+  fallback), docs/LOVELACE.md, services lovelace_config, export_csv,
+  delete_data, retrain_ml.
+- Tests: 54 unit tests over 5 files (one process per file in CI and
+  locally), all green locally on Python 3.12; harness selftest and
+  coverage green.
+
+Pinned versions and jobs (definition of done, phase 0):
+
+- CI runners: ubuntu-latest; jobs: lint (harness + syntax +
+  pre-commit), analyse (ruff 0.8.4), test (pytest 8.3.4, per-file),
+  platform-smoke (homeassistant 2026.12.0).
+- Local: Python 3.12.14, stdlib only for the core modules.
+
+Security pass (what was checked): no network, no secrets in the
+tree (the MISTRAL_API_KEY workflow secret must be added by the
+owner in the repository settings), source values validated within
+physical bounds, export path confined under the HA config
+directory, delete_data requires confirm, the forbidden cases
+(unmeasured samples are never counted; no comparison entities
+without a window sensor) verified as failing tests.
+
+Repository bootstrap correction: the ai-analysis workflow now
+skips with a notice when the MISTRAL_API_KEY secret is absent,
+so a fresh clone stays green before the owner adds the secret.
+
+Open questions and next steps: add the MISTRAL_API_KEY secret to
+enable the AI analysis workflow; first CI run to confirm green
+end to end; deeper pytest-homeassistant-custom-component behaviour
+tests and a calibration helper stay in PLAN.md (Later / on demand).
+
+Repository bootstrap correction (2): the first PR check run showed
+one ruff 0.8.4 finding, an unused Iterable import in storage.py
+(F401); it is removed. During the branch push, transcription
+corruption was found and fixed in seven files plus README,
+pre-commit config and MANIFEST (backticks and characters lost in
+an earlier push); every file on dev/bootstrap now matches the
+local git blob hash byte for byte.
+
+Repository bootstrap correction (3): the analyse workflow now
+posts its ruff findings as a PR comment when it fails (the logs
+are otherwise unreachable through the hosting API). The findings
+were: F821 undefined name `replace` at two ML scoring sites in
+__init__.py (a genuine runtime bug: the dataclasses import was
+missing; fixed) and E741 ambiguous `l` in the harness manifest
+check (renamed). The next CI run verifies the fix.
+
+Repository bootstrap correction (4): the Home Assistant smoke
+job needed two runner adjustments. First, homeassistant 2026.12
+requires Python 3.14.2 or newer (requires-python in its
+pyproject.toml), so the job now sets up Python 3.14 before the
+install. Second, HA 2026.12 no longer exposes a __version__
+attribute on the homeassistant package; the printed version now
+comes from importlib.metadata, which reads the installed
+distribution metadata and is immune to core refactors.
+
+Repository bootstrap correction (5): the integration used
+cv.config_entry_domain_config_schema, which does not exist in the
+pinned homeassistant 2026.12.0 (the helper was never in that
+release; the contributors documentation defines
+config_entry_only_config_schema as the pattern for integrations
+without YAML support). The CONFIG_SCHEMA in __init__.py now uses
+cv.config_entry_only_config_schema(DOMAIN), matching the
+documented pattern.
+
+Repository bootstrap correction (6): the platform smoke job caught
+a genuine import defect that static analysis cannot see (ruff
+never resolves imported names inside the target module): the
+entity modules imported the UID_* unique-id suffixes from .const
+while they were defined in __init__.py, and sensor.py referenced
+UID_AGREEMENT, which was defined nowhere. All UID suffixes now
+live in const.py and __init__.py imports them from there. The CI
+failure comments (ruff findings, HA smoke log) are now wrapped in
+a collapsible <details> block, so the pip download noise stays
+collapsed and the traceback is the first visible line.
