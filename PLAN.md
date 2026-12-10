@@ -187,7 +187,9 @@ Done (session 4, T1): tests/behavior/test_entities.py runs the
 real entity machinery through pytest-homeassistant-custom-component:
 setup creates the four algorithm entities with correct states and
 attributes (AC6.2), the ML/agreement entities appear with a window
-sensor and report why machine learning is unavailable, the stored
+sensor and stay unavailable without a model (the reason lives in
+the coordinator state: Home Assistant stores no state attributes
+for unavailable entities, spec AC3.2 amended), the stored
 sample restores the entity states at startup and a new observation
 folds in from the restored running mean (AC6.4), a rapid second
 change is throttled away while the periodic path still ticks

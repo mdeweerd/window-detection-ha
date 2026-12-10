@@ -136,8 +136,11 @@ async def test_setup_creates_entities(hass: HomeAssistant, caplog) -> None:
 
 async def test_window_sensor_adds_comparison_entities(
         hass: HomeAssistant, caplog) -> None:
-    """AC6.2 with a window sensor: the ML entities exist and report
-    why machine learning is unavailable."""
+    """AC6.2/AC3.2 with a window sensor: the ML and agreement
+    entities exist; without a trained model the ML binary stays
+    unavailable and the coordinator state carries the reason
+    (Home Assistant stores no state attributes for unavailable
+    entities, so the reason cannot ship as a state attribute)."""
     entry = _entry("comparison", window=True)
     await _setup(hass, entry, caplog)
     _seed(hass)
@@ -148,19 +151,10 @@ async def test_window_sensor_adds_comparison_entities(
     assert ml is not None
     assert ml.state == "unavailable"
     coordinator = hass.data[DOMAIN]["coordinators"][entry.entry_id]
-    if ml.attributes.get("reason") != "machine learning disabled":
-        # temporary diagnostics: force a notify and re-read
-        coordinator._notify()
-        await hass.async_block_till_done()
-        ml = hass.states.get(ML_BINARY)
-    entities = [
-        getattr(listener, "__self__", None)
-        for listener in coordinator.listeners]
-    assert ml.attributes.get("reason") == "machine learning disabled", (
-        f"attributes={ml.attributes} "
-        f"listeners={len(coordinator.listeners)} "
-        f"same={[e is not None and e.coordinator is coordinator
-                 for e in entities]}")
+    assert coordinator.state.ml_available is False
+    assert coordinator.state.ml_reason == "machine learning disabled"
+    assert hass.states.get(ML_PROBABILITY) is not None
+    assert hass.states.get(AGREEMENT) is not None
     assert hass.states.get(ML_PROBABILITY) is not None
     assert hass.states.get(AGREEMENT) is not None
 

@@ -316,7 +316,14 @@ after a restart, RuntimeWarning) and passed the None return of
 async_add_listener to async_on_remove (TypeError while removing
 an entity); both fixed in binary_sensor.py and sensor.py with an
 awaited first refresh and a partial(async_remove_listener)
-remove callback. The failure diagnostics
+remove callback. The comparison test then showed that Home
+Assistant 2026.10 stores no extra state attributes for
+unavailable entities (only device_class and friendly_name
+survive), so the AC3.2 "unavailable with a reason attribute"
+wording is not satisfiable on the pinned stack: spec AC3.2
+amended (the reason is pinned at the coordinator state, the
+entity property stays for the trained case). The failure
+diagnostics
 added on the way (annotations widened to the last 120 log lines,
 -x --tb=short, issues: write for the PR failure comment) stay in
 the behaviour job. MANIFEST +2 rows, TODO T1/T2 ticked, PLAN
