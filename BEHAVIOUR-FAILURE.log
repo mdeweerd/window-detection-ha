@@ -1,0 +1,66 @@
+.::error file=tests/behavior/test_entities.py,line=151::test_window_sensor_adds_comparison_entities%0A%0AAssertionError: attributes={<EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'window', <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Living room ml'} coord.state=RuntimeState(sample=Sample(ts=1796869017, indoor=25.0, outdoor=12.0, trm=12.0, tcomf=20.072000000000003, p_algo=0.9999216745776206, algo_open=True, humidity=None, p_ml=None, ml_open=None, ref_open=None), ml_probability=None, ml_available=False, ml_reason='machine learning disabled', algo_metrics={'accuracy': None, 'precision': None, 'recall': None, 'f1': None, 'samples': 0}, ml_metrics={})%0Aassert None == 'machine learning disabled'%0A +  where None = <built-in method get of ReadOnlyDict object at 0x7b1d782747a0>('reason')%0A +    where <built-in method get of ReadOnlyDict object at 0x7b1d782747a0> = {<EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'window', <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Living room ml'}.get%0A +      where {<EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'window', <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Living room ml'} = <state binary_sensor.living_room_ml=unavailable; device_class=window, friendly_name=Living room ml @ 2026-12-09T18:16:57.460786-08:00>.attributes
+F
+=================================== FAILURES ===================================
+_________________ test_window_sensor_adds_comparison_entities __________________
+tests/behavior/test_entities.py:151: in test_window_sensor_adds_comparison_entities
+    assert ml.attributes.get("reason") == "machine learning disabled", (
+E   AssertionError: attributes={<EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'window', <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Living room ml'} coord.state=RuntimeState(sample=Sample(ts=1796869017, indoor=25.0, outdoor=12.0, trm=12.0, tcomf=20.072000000000003, p_algo=0.9999216745776206, algo_open=True, humidity=None, p_ml=None, ml_open=None, ref_open=None), ml_probability=None, ml_available=False, ml_reason='machine learning disabled', algo_metrics={'accuracy': None, 'precision': None, 'recall': None, 'f1': None, 'samples': 0}, ml_metrics={})
+E   assert None == 'machine learning disabled'
+E    +  where None = <built-in method get of ReadOnlyDict object at 0x7b1d782747a0>('reason')
+E    +    where <built-in method get of ReadOnlyDict object at 0x7b1d782747a0> = {<EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'window', <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Living room ml'}.get
+E    +      where {<EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'window', <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Living room ml'} = <state binary_sensor.living_room_ml=unavailable; device_class=window, friendly_name=Living room ml @ 2026-12-09T18:16:57.460786-08:00>.attributes
+----------------------------- Captured stderr call -----------------------------
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG:homeassistant.loader:Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up open_window_detection
+DEBUG:homeassistant.loader:Importing platforms for open_window_detection executor=[] loop=['config_flow'] took 0.00s
+DEBUG:homeassistant.loader:Importing platforms for open_window_detection executor=[] loop=['binary_sensor', 'sensor'] took 0.00s
+INFO:homeassistant.loader:Loaded binary_sensor from homeassistant.components.binary_sensor
+DEBUG:homeassistant.loader:Component binary_sensor import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up binary_sensor
+INFO:homeassistant.components.binary_sensor:Setting up open_window_detection.binary_sensor
+INFO:homeassistant.helpers.entity_registry:Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_algorithm
+INFO:homeassistant.helpers.entity_registry:Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_ml
+INFO:homeassistant.loader:Loaded sensor from homeassistant.components.sensor
+DEBUG:homeassistant.loader:Component sensor import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up sensor
+INFO:homeassistant.components.sensor:Setting up open_window_detection.sensor
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_algorithm_probability
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_comfort_temperature
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_running_mean
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_agreement
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_ml_probability
+------------------------------ Captured log call -------------------------------
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG    homeassistant.loader:loader.py:1030 Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up open_window_detection
+DEBUG    homeassistant.loader:loader.py:1219 Importing platforms for open_window_detection executor=[] loop=['config_flow'] took 0.00s
+DEBUG    homeassistant.loader:loader.py:1219 Importing platforms for open_window_detection executor=[] loop=['binary_sensor', 'sensor'] took 0.00s
+INFO     homeassistant.loader:loader.py:801 Loaded binary_sensor from homeassistant.components.binary_sensor
+DEBUG    homeassistant.loader:loader.py:1030 Component binary_sensor import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up binary_sensor
+INFO     homeassistant.components.binary_sensor:entity_platform.py:484 Setting up open_window_detection.binary_sensor
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_algorithm
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_ml
+INFO     homeassistant.loader:loader.py:801 Loaded sensor from homeassistant.components.sensor
+DEBUG    homeassistant.loader:loader.py:1030 Component sensor import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up sensor
+INFO     homeassistant.components.sensor:entity_platform.py:484 Setting up open_window_detection.sensor
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_algorithm_probability
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_comfort_temperature
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_running_mean
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_agreement
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_ml_probability
+=========================== short test summary info ============================
+FAILED tests/behavior/test_entities.py::test_window_sensor_adds_comparison_entities - AssertionError: attributes={<EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'window', <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Living room ml'} coord.state=RuntimeState(sample=Sample(ts=1796869017, indoor=25.0, outdoor=12.0, trm=12.0, tcomf=20.072000000000003, p_algo=0.9999216745776206, algo_open=True, humidity=None, p_ml=None, ml_open=None, ref_open=None), ml_probability=None, ml_available=False, ml_reason='machine learning disabled', algo_metrics={'accuracy': None, 'precision': None, 'recall': None, 'f1': None, 'samples': 0}, ml_metrics={})
+assert None == 'machine learning disabled'
+ +  where None = <built-in method get of ReadOnlyDict object at 0x7b1d782747a0>('reason')
+ +    where <built-in method get of ReadOnlyDict object at 0x7b1d782747a0> = {<EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'window', <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Living room ml'}.get
+ +      where {<EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'window', <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Living room ml'} = <state binary_sensor.living_room_ml=unavailable; device_class=window, friendly_name=Living room ml @ 2026-12-09T18:16:57.460786-08:00>.attributes
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
