@@ -56,3 +56,8 @@ Session 7 (issue triage, #15 and #16):
   the connection with check_same_thread=False and serializes every
   method through an RLock; regression tests cover a cross-thread
   read/write round trip and 8 concurrent writer threads.
+- [x] T9: Issue #15 (services.yaml load failure): regression
+  behaviour tests calling the same loader as the action UI
+  (async_get_all_descriptions) and asserting the five services are
+  described from the shipped services.yaml, plus a drift check
+  between the described and registered service sets.

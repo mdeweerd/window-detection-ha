@@ -53,6 +53,7 @@ exclude this file from mdformat and any other Markdown formatter.
 | `tests/behavior/__init__.py` | behaviour test package: needs the real Home Assistant test stack (NFR-2). |
 | `tests/behavior/test_entities.py` | FR-6 runtime behaviour tests (entities, restore, throttle, periodic refresh, options reload, unload, invalid sources). |
 | `tests/behavior/test_flows.py` | FR-6 flow behaviour tests (entry creation, window-sensor rule, options validation). |
+| `tests/behavior/test_service_descriptions.py` | issue #15 regression tests: the five service descriptions load from services.yaml through the action-UI loader. |
 | `tests/behavior/test_services.py` | FR-7/FR-8 service behaviour tests (Lovelace config, CSV export confinement, delete confirmation, retrain, calibration refusals and suggestion). |
 | `tests/test_algorithm.py` | FR-1 tests (equations, running mean, hysteresis, deadband). |
 | `tests/test_calibration.py` | FR-8 tests (replay, ranking, refusal cases). |

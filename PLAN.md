@@ -268,3 +268,12 @@ refresh behaviour test: HA 2026.10 runs async_track_time_interval
 jobs as background tasks which async_block_till_done ignores by
 default, so the test read the entities before the interval tick
 finished; it now blocks with wait_background_tasks=True.
+
+Done (session 7, T9, issue #15): the services.yaml fix delivered by
+PR #18 had no regression test. tests/behavior/test_service_descriptions.py
+now drives the same loader as the action UI
+(homeassistant.helpers.service.async_get_all_descriptions) against
+a loaded entry and asserts all five services carry a name and a
+description from the shipped services.yaml (empty or removed file
+fails the test, reproducing the #15 symptom), plus a drift check
+that the described set matches the registered set. MANIFEST +1 row.
