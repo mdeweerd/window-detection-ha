@@ -235,3 +235,18 @@ itself is reset to main's state: its parallel T1/T2 tests and its
 runtime fixes duplicate what PRs #12 and #13 already merged, and
 its CI failures were the pre-fix async_setup boolean and un-awaited
 initial update bugs.
+
+Done (session 6, services.yaml): a Home Assistant 2026.12 error
+popup ("Failed to load services.yaml for integration:
+open_window_detection", logged from homeassistant/helpers/service.py
+when the action UI loads service descriptions) surfaced that the
+integration registers services without shipping a services.yaml.
+Added custom_components/open_window_detection/services.yaml with the
+five services and their fields, text kept identical to
+strings.json / translations/en.json; spec AC7.2 amended. The
+manifest issue_tracker was already in place: HA uses it for its
+report-issue link whenever it attributes an error to the
+integration (traceback or source path under custom_components);
+errors raised entirely inside core helper code, like this one,
+still propose the core repository and cannot be redirected from
+the integration side.

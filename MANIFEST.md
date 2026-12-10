@@ -37,6 +37,7 @@ exclude this file from mdformat and any other Markdown formatter.
 | `custom_components/open_window_detection/ml.py` | dependency-free logistic regression (framework-free). |
 | `custom_components/open_window_detection/models.py` | Sample and MlModel dataclasses (framework-free). |
 | `custom_components/open_window_detection/sensor.py` | probability, diagnostic and agreement sensors. |
+| `custom_components/open_window_detection/services.yaml` | service descriptions for the action UI (FR-7/FR-8), same text as the translations. |
 | `custom_components/open_window_detection/storage.py` | durable SQLite history store (framework-free). |
 | `custom_components/open_window_detection/strings.json` | integration strings (config, options, services). |
 | `custom_components/open_window_detection/translations/en.json` | English translations (same content as strings.json). |
