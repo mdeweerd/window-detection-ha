@@ -73,7 +73,9 @@ def open_database(path: Path) -> sqlite3.Connection:
 
 def _locked(method):
     """Serialize a HistoryStore method (reentrant: the store lock
-    is an RLock, so locked methods may call each other)."""
+    is an RLock, so locked methods may call each other from the same
+    thread, and the lock is never held across an await or an
+    executor job)."""
     @wraps(method)
     def wrapper(self, *args, **kwargs):
         with self._lock:
