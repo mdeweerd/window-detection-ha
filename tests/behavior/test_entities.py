@@ -302,7 +302,9 @@ async def test_threshold_options_decide(hass: HomeAssistant, caplog) -> None:
 
 
 async def test_unload_removes_entities(hass: HomeAssistant, caplog) -> None:
-    """AC6.5: unloading the entry removes the entities."""
+    """AC6.5: unloading the entry takes the entities off duty; the
+    live values are gone. Home Assistant keeps registered entities
+    as unavailable rather than deleting their states."""
     entry = _entry("unload")
     await _setup(hass, entry, caplog)
     _seed(hass)
@@ -312,4 +314,5 @@ async def test_unload_removes_entities(hass: HomeAssistant, caplog) -> None:
     await _unload(hass, entry)
 
     for entity_id in (BINARY, PROBABILITY, COMFORT, RUNNING_MEAN):
-        assert hass.states.get(entity_id) is None
+        state = hass.states.get(entity_id)
+        assert state is None or state.state == "unavailable"

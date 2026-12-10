@@ -345,3 +345,9 @@ test_threshold_options_decide pins the wiring (0.4/0.3 decide
 "on" where the defaults would stay undecided). The temporary
 diagnostic assertions used to trace this were replaced by the
 final tests.
+The unload test surfaced one more Home Assistant 2026.10
+stack fact: unloading a config entry does not delete the
+states of registered entities, it leaves them unavailable
+with a restored flag, so AC6.5 was re-worded ("off duty"
+instead of vanishing states) and the test asserts the
+entities are gone or unavailable after unload.

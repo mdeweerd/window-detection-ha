@@ -189,7 +189,9 @@ Acceptance criteria:
   without waiting for a source change, and the hysteresis decision
   continues from the restored sample (an in-band reading keeps the
   previous decision instead of reporting undecided).
-- AC6.5 Removing the entry removes the entities; the database file is
+- AC6.5 Removing the entry takes the entities off duty (on the
+  pinned Home Assistant stack they read unavailable rather than
+  disappear from the state machine); the database file is
   only deleted through the explicit `delete_data` service.
 
 ### FR-7: Entity/service contract
