@@ -15,8 +15,12 @@ import pytest
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.data_entry_flow import InvalidData
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.open_window_detection.config_flow import (
+    _window_sensor_valid,
+)
 from custom_components.open_window_detection.const import (
     CONF_HUMIDITY_SENSOR,
     CONF_INDOOR_SENSOR,
@@ -127,20 +131,27 @@ async def test_user_flow_window_sensor_optional(hass: HomeAssistant) -> None:
 async def test_user_flow_rejects_non_binary_window_sensor(
     hass: HomeAssistant,
 ) -> None:
-    """A window sensor outside binary_sensor bounces with an error."""
+    """A window sensor outside binary_sensor is refused.
+
+    The EntitySelector raises InvalidData at the flow-manager level
+    before the step runs; the flow's own prefix guard is the second
+    line of defense and is checked directly here.
+    """
     flow_id = await _start(hass)
-    result = await hass.config_entries.flow.async_configure(
-        flow_id,
-        user_input={
-            "name": "Living room",
-            CONF_INDOOR_SENSOR: "sensor.living_indoor",
-            CONF_OUTDOOR_SENSOR: "sensor.outdoor",
-            CONF_WINDOW_SENSOR: "sensor.living_window",
-        },
-    )
-    assert _get(result, "type") is FlowResultType.FORM
-    assert _get(result, "step_id") == "user"
-    assert _get(result, "errors") == {CONF_WINDOW_SENSOR: "invalid_entity"}
+    with pytest.raises(InvalidData):
+        await hass.config_entries.flow.async_configure(
+            flow_id,
+            user_input={
+                "name": "Living room",
+                CONF_INDOOR_SENSOR: "sensor.living_indoor",
+                CONF_OUTDOOR_SENSOR: "sensor.outdoor",
+                CONF_WINDOW_SENSOR: "sensor.living_window",
+            },
+        )
+    assert not _window_sensor_valid("sensor.living_window")
+    assert _window_sensor_valid("binary_sensor.living_window")
+    assert _window_sensor_valid(None)
+    assert _window_sensor_valid("")
 
 
 _FULL_OPTIONS = {

@@ -186,8 +186,9 @@ tests/behavior/test_flows.py runs six flow tests against
 the real HA flow machinery via pytest-homeassistant-
 custom-component: user flow entry creation (title from
 name, sensor data keys), optional window/humidity sensors,
-the binary_sensor prefix rule bouncing with
-invalid_entity, options flow update of entry.options, and
+the binary_sensor prefix rule (InvalidData at the schema
+level, flow guard checked directly), options flow update
+of entry.options, and
 the inverted-threshold and negative-retention validation
 errors. The CI behaviour job in test.yml pins the matched
 pair homeassistant 2026.10.4 + pytest-homeassistant-
