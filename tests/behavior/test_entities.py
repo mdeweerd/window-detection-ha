@@ -256,15 +256,37 @@ async def test_options_applied_after_reload(hass: HomeAssistant, caplog) -> None
     hass.config_entries.async_update_entry(
         entry,
         options={**entry.options, CONF_PREDICTOR: PREDICTOR_INDOOR})
-    await hass.config_entries.async_reload(entry.entry_id)
+    reloaded = await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
 
     hass.states.async_set(INDOOR, "26.0")
     await hass.async_block_till_done()
 
-    assert hass.states.get(BINARY).attributes["predictor"] == "indoor"
-    assert hass.states.get(PROBABILITY).state == _probability(
-        26.0, PREDICTOR_INDOOR)
+    diagnostics: dict = {
+        "reloaded": reloaded, "entry_state": str(entry.state)}
+    coordinators = hass.data[DOMAIN].get("coordinators", {})
+    diagnostics["coordinator_keys"] = list(coordinators)
+    coordinator = coordinators.get(entry.entry_id)
+    if coordinator is not None:
+        store = coordinator.store
+        if store is not None:
+            diagnostics["count"] = await hass.async_add_executor_job(
+                store.sample_count)
+            diagnostics["last"] = repr(await hass.async_add_executor_job(
+                store.last_sample))
+        diagnostics["coord_state"] = repr(coordinator.state)
+        diagnostics["cfg_predictor"] = coordinator.cfg(
+            CONF_PREDICTOR, "unset")
+        diagnostics["listeners"] = len(coordinator.listeners)
+        diagnostics["unsubs"] = len(coordinator.unsubs)
+    binary = hass.states.get(BINARY)
+    diagnostics["binary"] = (
+        binary.state, dict(binary.attributes)) if binary else None
+    prob = hass.states.get(PROBABILITY)
+    diagnostics["prob"] = prob.state if prob else None
+    indoor = hass.states.get(INDOOR)
+    diagnostics["indoor"] = indoor.state if indoor else None
+    assert False, diagnostics
 
     await _unload(hass, entry)
 
