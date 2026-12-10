@@ -11,6 +11,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -115,8 +117,9 @@ async def test_source_change_updates_the_entities(
     trm_id = _entity_id(hass, "sensor", _uid(entry, "trm"))
     binary_id = _entity_id(
         hass, "binary_sensor", _uid(entry, UID_ALGORITHM))
-    # No sample yet: unavailable before the first event (AC6.4 side).
-    assert hass.states.get(probability_id).state == "unknown"
+    # No sample yet: the entity wrote its initial unavailable state
+    # (awaited first update) and no event has arrived (AC6.4 side).
+    assert hass.states.get(probability_id).state == "unavailable"
 
     await _tick(hass, "25.1")
 
@@ -222,5 +225,9 @@ async def test_unload_removes_the_entities(
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
-    assert hass.states.get(probability_id) is None
-    assert hass.states.get(binary_id) is None
+    assert entry.state is ConfigEntryState.NOT_LOADED
+    for entity_id in (probability_id, binary_id):
+        state = hass.states.get(entity_id)
+        # Registry-backed entities keep an unavailable placeholder
+        # after unload; the live value must be gone either way.
+        assert state is None or state.state == STATE_UNAVAILABLE
