@@ -163,7 +163,7 @@ jobs:
         if: failure()
         run: |
           set -uo pipefail
-          tail -12 /tmp/ha-behaviour.log | cut -c1-400 \
+          tail -120 /tmp/ha-behaviour.log | cut -c1-400 \
             | while IFS= read -r line; do
                 printf '::error::%s\n' "$line";
               done
