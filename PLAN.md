@@ -182,3 +182,28 @@ renumbered; spec NFR-2 and the acceptance summary now name the
 coverage report. The framework-free core files the unit suite
 imports are the measurable base; HA-facing modules are exercised
 by the behaviour job.
+
+Done (session 4, T1): tests/behavior/test_entities.py runs the
+real entity machinery through pytest-homeassistant-custom-component:
+setup creates the four algorithm entities with correct states and
+attributes (AC6.2), the ML/agreement entities appear with a window
+sensor and stay unavailable without a model (the reason lives in
+the coordinator state: Home Assistant stores no state attributes
+for unavailable entities, spec AC3.2 amended), the stored
+sample restores the entity states at startup and a new observation
+folds in from the restored running mean (AC6.4), a rapid second
+change is throttled away while the periodic path still ticks
+(AC6.3), an unparsable indoor reading keeps the previous state and
+stores nothing (AC7.3), options apply after a reload (predictor
+switch), and unload removes the entities (AC6.5). Each test uses
+its own storage_dir so the databases never leak between tests.
+
+Done (session 4, T2): tests/behavior/test_services.py exercises the
+service registry: lovelace_config returns the dashboard yaml with
+the registry entity ids and auto-selects the single entry,
+an unknown config_entry_id is refused, export_csv writes under the
+config directory with a matching row count and refuses absolute
+and traversing paths outside it (NFR-4), delete_data without
+confirm is refused and wipes the history with confirm, and
+retrain_ml stays callable without a window sensor. All four TODO
+items of the test strategy review are now closed.
