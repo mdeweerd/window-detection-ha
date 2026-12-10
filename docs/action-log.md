@@ -415,4 +415,11 @@ tests (6 flow, 6 entity, 9 service).
   cross-thread round trip and 8-thread concurrent writes. Issue
   #15 (services.yaml) is fixed by PR #18 but has no regression test
   yet; that test follows in the next work item so the issue can be
-  closed against it.
+  closed against it. CI debugging (diagnostic prints, since removed)
+  traced the behaviour-job failure to a latent race in the periodic
+  refresh test: HA 2026.10 runs interval jobs as background tasks
+  which async_block_till_done ignores by default, so the test could
+  read the entities before the tick published; the test now waits
+  with wait_background_tasks=True. The tick itself was verified
+  correct end to end (the teardown capture showed the full entity
+  set published with the right values).

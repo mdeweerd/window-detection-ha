@@ -197,7 +197,6 @@ class Coordinator:
             self.listeners.remove(update)
 
     def _notify(self) -> None:
-        print(f"OWD-DIAG notify listeners={len(self.listeners)}")
         for listener in list(self.listeners):
             self.hass.async_create_task(listener())
 
@@ -250,7 +249,6 @@ class Coordinator:
         await self._async_tick()
 
     async def _async_periodic(self, now) -> None:
-        print(f"OWD-DIAG periodic fired now={now}")
         await self._async_tick()
         await self._async_refresh_metrics()
         self._notify()
@@ -258,9 +256,7 @@ class Coordinator:
     async def _async_tick(self) -> None:
         """Read the sources, evaluate, store, publish (AC6.3)."""
         indoor, outdoor, humidity, ref_open = self._read_sources()
-        print(f"OWD-DIAG tick indoor={indoor} outdoor={outdoor}")
         if indoor is None:
-            print("OWD-DIAG tick early-return indoor None")
             return
         if self.cfg(CONF_PREDICTOR, DEFAULT_PREDICTOR) != "indoor" \
                 and outdoor is None:
@@ -296,21 +292,16 @@ class Coordinator:
             self._store_sample, sample,
             int(self.cfg(CONF_RETENTION_DAYS, DEFAULT_RETENTION_DAYS)),
             ts)
-        print("OWD-DIAG tick stored, refreshing")
         await self._async_refresh_metrics()
-        print("OWD-DIAG tick notifying")
         self._notify()
 
     def _store_sample(self, sample: Sample, retention: int,
                       now: int) -> None:
         """Executor job: persist one sample, then prune if the user
         configured a positive retention (FR-5 AC5.2)."""
-        import threading as _diag_threading
-        print(f"OWD-DIAG store thread={_diag_threading.get_ident()}")
         assert self.store is not None
         self.store.add_sample(sample)
         self.store.prune(retention, now)
-        print("OWD-DIAG store done")
 
     async def _async_refresh_metrics(self) -> None:
         """Metrics vs the measured sensor over the last 24 h (FR-2)."""

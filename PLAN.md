@@ -263,4 +263,8 @@ check_same_thread=False and serializes every HistoryStore method
 through a reentrant lock, and tests/test_storage.py gains two
 regression tests: a cross-thread read/write round trip (the exact
 #16 failure mode) and 8 concurrent writer threads landing 40
-samples without loss.
+samples without loss. CI also exposed a latent race in the periodic
+refresh behaviour test: HA 2026.10 runs async_track_time_interval
+jobs as background tasks which async_block_till_done ignores by
+default, so the test read the entities before the interval tick
+finished; it now blocks with wait_background_tasks=True.
