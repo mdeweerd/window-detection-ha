@@ -37,3 +37,10 @@ MIN_HUMIDITY = 0.0
 MAX_HUMIDITY = 100.0
 
 AGGREGATION_WINDOW_H = 24
+
+# Unique-id suffixes of the entities and the comparison graph (FR-4).
+UID_ALGORITHM = "algorithm"
+UID_ML = "ml"
+UID_PROBABILITY = "probability"
+UID_PROBABILITY_ML = "probability_ml"
+UID_AGREEMENT = "agreement"

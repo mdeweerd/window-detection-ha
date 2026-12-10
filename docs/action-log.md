@@ -105,3 +105,14 @@ config_entry_only_config_schema as the pattern for integrations
 without YAML support). The CONFIG_SCHEMA in __init__.py now uses
 cv.config_entry_only_config_schema(DOMAIN), matching the
 documented pattern.
+
+Repository bootstrap correction (6): the platform smoke job caught
+a genuine import defect that static analysis cannot see (ruff
+never resolves imported names inside the target module): the
+entity modules imported the UID_* unique-id suffixes from .const
+while they were defined in __init__.py, and sensor.py referenced
+UID_AGREEMENT, which was defined nowhere. All UID suffixes now
+live in const.py and __init__.py imports them from there. The CI
+failure comments (ruff findings, HA smoke log) are now wrapped in
+a collapsible <details> block, so the pip download noise stays
+collapsed and the traceback is the first visible line.

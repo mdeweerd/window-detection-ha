@@ -58,6 +58,10 @@ from .const import (
     MIN_HUMIDITY,
     MIN_TEMPERATURE,
     STORAGE_SUBDIR,
+    UID_ALGORITHM,
+    UID_ML,
+    UID_PROBABILITY,
+    UID_PROBABILITY_ML,
 )
 from .lovelace import dashboard_yaml
 from .models import Sample
@@ -73,12 +77,6 @@ SERVICE_DELETE_DATA = "delete_data"
 SERVICE_RETRAIN_ML = "retrain_ml"
 
 ENTRY_ID = "config_entry_id"
-
-# Unique-id suffixes of the entities the graph generator references.
-UID_ALGORITHM = "algorithm"
-UID_ML = "ml"
-UID_PROBABILITY = "probability"
-UID_PROBABILITY_ML = "probability_ml"
 
 
 @dataclass

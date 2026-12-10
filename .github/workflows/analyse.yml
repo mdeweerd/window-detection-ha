@@ -46,9 +46,13 @@ jobs:
           {
             echo "ruff findings on commit ${{ github.event.pull_request.head.sha }}:"
             echo ''
+            echo '<details><summary>Ruff findings</summary>'
+            echo ''
             echo '```'
             cat /tmp/ruff.log
             echo '```'
+            echo ''
+            echo '</details>'
           } > /tmp/ruff-findings.md
           gh pr comment "${{ github.event.pull_request.number }}" \
             --body-file /tmp/ruff-findings.md
