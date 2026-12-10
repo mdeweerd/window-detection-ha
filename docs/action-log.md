@@ -71,3 +71,11 @@ Open questions and next steps: add the MISTRAL_API_KEY secret to
 enable the AI analysis workflow; first CI run to confirm green
 end to end; deeper pytest-homeassistant-custom-component behaviour
 tests and a calibration helper stay in PLAN.md (Later / on demand).
+
+Repository bootstrap correction (2): the first PR check run showed
+one ruff 0.8.4 finding, an unused Iterable import in storage.py
+(F401); it is removed. During the branch push, transcription
+corruption was found and fixed in seven files plus README,
+pre-commit config and MANIFEST (backticks and characters lost in
+an earlier push); every file on dev/bootstrap now matches the
+local git blob hash byte for byte.
