@@ -170,3 +170,15 @@ mean never leaves the observation range and folds exactly as
 hysteresis rule holds over a 500-step seeded random walk (open
 at/above, closed at/below, unchanged strictly between). All
 deterministic (fixed seeds).
+
+Done (session 4, T3): a coverage job in test.yml runs the whole
+unit suite in one pytest process with pytest-cov
+(pytest 8.3.4 / pytest-cov 7.1.0 pinned) over
+custom_components/open_window_detection, reports per file with
+term-missing in the job log and as an artifact, and carries the
+details-wrapped failure comment pattern; run-tests.sh gains stage
+8/8 (same command, skipped cleanly without pytest-cov), stages
+renumbered; spec NFR-2 and the acceptance summary now name the
+coverage report. The framework-free core files the unit suite
+imports are the measurable base; HA-facing modules are exercised
+by the behaviour job.
