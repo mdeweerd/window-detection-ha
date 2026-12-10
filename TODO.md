@@ -38,7 +38,7 @@ Session 5 review pass (test case audit, building on phase 10):
 - [x] T5: ML zero-variance feature: unit test that a constant
   feature column (variance 0) falls back to std 1.0 and training
   still converges instead of dividing by zero (ml.py).
-- [ ] T6: Coverage floor is not enforced: the coverage job reports
+- [x] T6: Coverage floor is not enforced: the coverage job reports
   but never fails. Add --cov-fail-under to the CI coverage job and
   to run-tests.sh stage 8, calibrated just under the measured
   value so NFR-2 becomes a gate, not a report.

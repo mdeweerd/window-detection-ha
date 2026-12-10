@@ -363,3 +363,8 @@ removing the entities from the state machine (AC6.5). MANIFEST
   default, spec NFR-2 amended to name the gate. The floor is
   calibrated against the measured total reported by the coverage
   job.
+
+  T6 calibration: the coverage job measured 47% total (the
+  HA-facing adapter modules are 0% by design in the unit-coverage
+  job; they are exercised by the behaviour job), so the floor is
+  set to 46, just under the measured value. TODO T6 checked.
