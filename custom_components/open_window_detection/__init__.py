@@ -249,6 +249,7 @@ class Coordinator:
         await self._async_tick()
 
     async def _async_periodic(self, now) -> None:
+        print(f"OWD-DIAG periodic fired now={now}")
         await self._async_tick()
         await self._async_refresh_metrics()
         self._notify()
@@ -256,6 +257,8 @@ class Coordinator:
     async def _async_tick(self) -> None:
         """Read the sources, evaluate, store, publish (AC6.3)."""
         indoor, outdoor, humidity, ref_open = self._read_sources()
+        print(f"OWD-DIAG tick thread={time.get_ns()} indoor={indoor} "
+              f"outdoor={outdoor}")
         if indoor is None:
             return
         if self.cfg(CONF_PREDICTOR, DEFAULT_PREDICTOR) != "indoor" \
@@ -299,9 +302,12 @@ class Coordinator:
                       now: int) -> None:
         """Executor job: persist one sample, then prune if the user
         configured a positive retention (FR-5 AC5.2)."""
+        import threading as _diag_threading
+        print(f"OWD-DIAG store thread={_diag_threading.get_ident()}")
         assert self.store is not None
         self.store.add_sample(sample)
         self.store.prune(retention, now)
+        print("OWD-DIAG store done")
 
     async def _async_refresh_metrics(self) -> None:
         """Metrics vs the measured sensor over the last 24 h (FR-2)."""
