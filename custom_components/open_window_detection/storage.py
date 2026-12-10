@@ -13,7 +13,7 @@ import csv
 import json
 import sqlite3
 from pathlib import Path
-from typing import Iterable, Optional
+from typing import Optional
 
 from .models import Sample
 
