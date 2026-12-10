@@ -368,3 +368,14 @@ removing the entities from the state machine (AC6.5). MANIFEST
   HA-facing adapter modules are 0% by design in the unit-coverage
   job; they are exercised by the behaviour job), so the floor is
   set to 46, just under the measured value. TODO T6 checked.
+
+Session close (session 5): PRs #12, #13 and #14 squash-merged
+into main (bdd0f908, 4aacc6fe, ab313de3), each after a green
+end-to-end check run on the branch head. The test-review TODO list
+is fully delivered: entity behaviour tests (T1, which surfaced and
+fixed three real runtime bugs: the non-boolean async_setup, the
+un-awaited initial entity update, the broken on-remove listener
+wiring), service behaviour tests (T2), the ML zero-variance unit
+test (T5) and the enforced coverage gate at 46% (T6); T7 was the
+review confirmation itself. Suite: 80 unit tests plus 14 behaviour
+tests.
