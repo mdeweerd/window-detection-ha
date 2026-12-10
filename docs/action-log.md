@@ -79,3 +79,11 @@ corruption was found and fixed in seven files plus README,
 pre-commit config and MANIFEST (backticks and characters lost in
 an earlier push); every file on dev/bootstrap now matches the
 local git blob hash byte for byte.
+
+Repository bootstrap correction (3): the analyse workflow now
+posts its ruff findings as a PR comment when it fails (the logs
+are otherwise unreachable through the hosting API). The findings
+were: F821 undefined name `replace` at two ML scoring sites in
+__init__.py (a genuine runtime bug: the dataclasses import was
+missing; fixed) and E741 ambiguous `l` in the harness manifest
+check (renamed). The next CI run verifies the fix.

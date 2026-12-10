@@ -97,7 +97,7 @@ def check_manifest(root: Path) -> tuple:
             listed.append(m.group(1))
     actual = [p.relative_to(root).as_posix() for p in walk_files(root)]
     missing = [a for a in actual if a not in listed]
-    ghosts = [l for l in listed if l not in actual]
+    ghosts = [e for e in listed if e not in actual]
     for a in missing:
         problems.append(f"manifest: {a} not listed in MANIFEST.md")
     for g in ghosts:
