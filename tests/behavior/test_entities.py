@@ -111,7 +111,8 @@ async def test_source_change_updates_the_entities(
         hass: HomeAssistant, tmp_path: Path) -> None:
     """AC6.3: one source event drives the whole entity set with the
     paper equations (first running-mean observation)."""
-    entry = await _setup(hass, tmp_path)
+    entry = await _setup(
+        hass, tmp_path, options={CONF_MIN_EVENT_INTERVAL: 0})
     probability_id = _entity_id(hass, "sensor", _uid(entry, UID_PROBABILITY))
     comfort_id = _entity_id(hass, "sensor", _uid(entry, "comfort"))
     trm_id = _entity_id(hass, "sensor", _uid(entry, "trm"))
