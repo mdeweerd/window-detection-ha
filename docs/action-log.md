@@ -179,3 +179,24 @@ NFR-1 and the acceptance summary updated; PLAN phase 6 with
 Done paragraph; README services list. Security pass: read-only
 replay over stored data, no new input beyond the entry id,
 refusal paths tested as failing cases.
+
+Session 3: Phase 7 delivered (Home Assistant behaviour
+tests, moved in from Later/on demand on user direction).
+tests/behavior/test_flows.py runs six flow tests against
+the real HA flow machinery via pytest-homeassistant-
+custom-component: user flow entry creation (title from
+name, sensor data keys), optional window/humidity sensors,
+the binary_sensor prefix rule (InvalidData at the schema
+level, flow guard checked directly), options flow update
+of entry.options, and
+the inverted-threshold and negative-retention validation
+errors. The CI behaviour job in test.yml pins the matched
+pair homeassistant 2026.10.4 + pytest-homeassistant-
+custom-component 0.13.375 (Python 3.14, importlib.metadata
+version probe, details-wrapped failure PR comment, log
+artifact); run-tests.sh gains stage 7/7 (renumbered from
+six stages) running the same pytest command locally with a
+clean skip when the stack is absent. Spec NFR-2 updated;
+PLAN phase 7 with Done paragraph; MANIFEST +2 rows.
+Security pass: tests and CI only, no runtime change, no
+new input surface.

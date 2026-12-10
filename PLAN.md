@@ -100,11 +100,24 @@ service wired in __init__.py (suggestion returned, never
 applied), strings and translations, README, spec FR-8. Tests:
 tests/test_calibration.py.
 
+## Phase 7 - Home Assistant behaviour tests (NFR-2)
+
+`tests/behavior/`: config and options flow interaction tests run
+against the real HA flow machinery via pytest-homeassistant-custom-
+component; a CI behaviour job pins a matched homeassistant +
+pytest-homeassistant-custom-component pair; run-tests.sh stage 7 runs
+them locally when the stack is present.
+
+Done (session 3): tests/behavior/test_flows.py (six tests: entry
+creation, optional window sensor, non-binary window sensor rejection,
+options update, inverted-threshold and negative-retention validation),
+the behaviour job in test.yml with details-wrapped failure comments,
+run-tests.sh stage 7/7 with a clean local skip. Deliberately left:
+entity-level behaviour tests (setup, coordinator ticks) - the unit
+suite covers the logic and the flow layer is now pinned.
+
 ## Later / on demand
 
 - HACS listing publication (default branch requirements, reviews).
-- Deeper Home Assistant behaviour tests with
-  pytest-homeassistant-custom-component (config flow and options flow
-  interaction tests).
 - Humidity-aware algorithm variant (the paper names humidity as an
   unmodeled factor; kept out of FR-1 on purpose).

@@ -246,6 +246,10 @@ models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
 - NFR-2 Tests per feature (FR sections carry their test criteria); CI
   green end to end (lint, pre-commit, analysis, tests); one process per
   test file; `bash scripts/run-tests.sh` mirrors the CI locally.
+  Behaviour tests for the config and options flows live in
+  `tests/behavior/` and run in the CI behaviour job against a pinned,
+  matched `homeassistant` + `pytest-homeassistant-custom-component`
+  pair; they are skipped cleanly locally when that stack is absent.
 - NFR-3 `MANIFEST.md` lists every file, updated in the same commit as
   any tree change; the harness manifest coverage check fails the
   pipeline on drift (see `tools/window_detection_ha_check/harness.py`).
