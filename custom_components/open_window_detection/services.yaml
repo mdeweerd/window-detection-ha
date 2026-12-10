@@ -1,0 +1,60 @@
+# Service descriptions (FR-7, FR-8), loaded by Home Assistant for
+# the action UI. The text matches strings.json / translations/en.json,
+# which carry the same content for localization.
+lovelace_config:
+  name: Lovelace comparison graph
+  description: >-
+    Returns the Lovelace YAML comparing the measured window, the
+    algorithm and the ML predictions.
+  fields:
+    config_entry_id:
+      name: Config entry
+      description: >-
+        The config entry to generate the graph for. Optional when a
+        single entry exists.
+
+export_csv:
+  name: Export history to CSV
+  description: >-
+    Writes the full stored history to a CSV file under the Home
+    Assistant config directory.
+  fields:
+    config_entry_id:
+      name: Config entry
+      description: The config entry to export.
+    path:
+      name: Path
+      description: >-
+        File path, absolute or relative to the config directory.
+
+delete_data:
+  name: Delete stored data
+  description: >-
+    Deletes all samples and models of one config entry. This cannot
+    be undone.
+  fields:
+    config_entry_id:
+      name: Config entry
+      description: The config entry whose data is deleted.
+    confirm:
+      name: Confirm
+      description: Must be true for the deletion to run.
+
+retrain_ml:
+  name: Retrain the machine-learning model
+  description: Trains the model now from the stored labelled history.
+  fields:
+    config_entry_id:
+      name: Config entry
+      description: The config entry to retrain.
+
+suggest_calibration:
+  name: Suggest calibration
+  description: >-
+    Replays the stored history through every predictor and a grid of
+    thresholds, and returns the combination with the best agreement
+    against the measured window sensor. The suggestion is not applied.
+  fields:
+    config_entry_id:
+      name: Config entry
+      description: The config entry to calibrate.

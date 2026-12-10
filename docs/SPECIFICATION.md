@@ -194,7 +194,10 @@ Acceptance criteria:
   entry id; `delete_data` and `export_csv` take the target directory
   or file path).
 - AC7.2 All user-visible strings live in `strings.json` /
-  `translations/en.json`.
+  `translations/en.json`; the service descriptions ship in
+  `services.yaml` so Home Assistant loads them for the action UI
+  without logging a load failure (the integration registers
+  services, so the file must exist).
 - AC7.3 Invalid or unavailable source sensors leave the previous state
   and set a diagnostic attribute; the integration never raises into the
   HA event loop.

@@ -390,3 +390,15 @@ tests (6 flow, 6 entity, 9 service).
   tests/behavior/test_entities.py; the branch is pushed back to
   main's state plus those tests so the PR merges cleanly and
   nothing of value is lost.
+
+- Session 6 (services.yaml): the HA 2026.12 error popup reporting a
+  failed services.yaml load (helpers/service.py) revealed the
+  missing service description file: the integration registers five
+  services but shipped only their translations. services.yaml added
+  (names, descriptions, fields matching the registered schemas),
+  spec AC7.2 amended, MANIFEST +1 row. Report-link check: the
+  manifest already carries issue_tracker; HA attributes errors to
+  the integration from the traceback/source path and uses it there,
+  and there is no integration-side hook to redirect errors raised
+  inside core helper code that only mention the integration in the
+  message text - removing the error itself is the fix.
