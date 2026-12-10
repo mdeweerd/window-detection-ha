@@ -28,7 +28,7 @@ comparison and learning features requested there.
   second, home-specific predictor.
 - Comparison graph (FR-4): a ready-to-paste Lovelace chart proposes
   the three sources side by side (docs/LOVELACE.md, and the
-  lovelace_config service).
+  `lovelace_config` service).
 - Durable history (FR-5): all samples live in the integration's own
   SQLite database at a user-selectable location, separate from the
   Home Assistant recorder. Nothing is deleted by default
