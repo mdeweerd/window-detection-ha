@@ -37,6 +37,8 @@ from custom_components.open_window_detection.const import (
     CONF_PREDICTOR,
     CONF_SCAN_INTERVAL,
     CONF_STORAGE_DIR,
+    CONF_THRESHOLD_CLOSE,
+    CONF_THRESHOLD_OPEN,
     CONF_WINDOW_SENSOR,
     DOMAIN,
     HISTORY_FILENAME,
@@ -246,57 +248,55 @@ async def test_invalid_source_keeps_previous_state(
 
 async def test_options_applied_after_reload(hass: HomeAssistant, caplog) -> None:
     """Options take effect after a reload: switching the predictor
-    to indoor changes the published probability."""
+    to indoor changes the published probability, and the hysteresis
+    decision restored from the last sample keeps the binary on
+    while the probability sits between the thresholds (AC6.4)."""
     entry = _entry("options", **{CONF_SCAN_INTERVAL: 5})
     await _setup(hass, entry, caplog)
     _seed(hass)
     await hass.async_block_till_done()
     assert hass.states.get(PROBABILITY).state == "99.99"
+    assert hass.states.get(BINARY).state == "on"
 
-    before = hass.states.get(PROBABILITY).state
     hass.config_entries.async_update_entry(
         entry,
         options={**entry.options, CONF_PREDICTOR: PREDICTOR_INDOOR})
-    reloaded = await hass.config_entries.async_reload(entry.entry_id)
+    assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
 
     hass.states.async_set(INDOOR, "26.0")
     await hass.async_block_till_done()
 
-    coordinators = hass.data[DOMAIN].get("coordinators", {})
-    coordinator = coordinators.get(entry.entry_id)
-    binary = hass.states.get(BINARY)
-    prob = hass.states.get(PROBABILITY)
-    count = last = None
-    sample = cs = None
-    cfg = listeners = unsubs = store_open = "no-coordinator"
-    if coordinator is not None:
-        store_open = coordinator.store is not None
-        if coordinator.store is not None:
-            count = await hass.async_add_executor_job(
-                coordinator.store.sample_count)
-            last = await hass.async_add_executor_job(
-                coordinator.store.last_sample)
-        if coordinator.state is not None:
-            sample = coordinator.state.sample
-            cs = "None" if sample is None else (
-                f"ts={sample.ts} open={sample.algo_open} p={sample.p_algo}")
-        cfg = coordinator.cfg(CONF_PREDICTOR, "unset")
-        listeners = len(coordinator.listeners)
-        unsubs = len(coordinator.unsubs)
-    lastrepr = "None" if last is None else (
-        f"ts={last.ts} open={last.algo_open} p={last.p_algo}")
-    assert False, (
-        f"BIN={binary.state if binary else None} "
-        f"BINATTR={sorted(binary.attributes) if binary else None} "
-        f"PROB={prob.state if prob else None} "
-        f"BEFORE={before} RELOADED={reloaded} "
-        f"ENTRY={entry.state} KEYS={len(coordinators)} "
-        f"COUNT={count} LAST={lastrepr} COORD={cs} CFG={cfg} "
-        f"LST={listeners} UNSUBS={unsubs} STORE={store_open}")
+    # 46.85 % is between the default thresholds: the binary keeps
+    # the decision restored from the stored sample instead of
+    # reporting undecided as unavailable.
+    assert hass.states.get(BINARY).state == "on"
+    assert hass.states.get(BINARY).attributes["predictor"] == "indoor"
+    assert hass.states.get(PROBABILITY).state == _probability(
+        26.0, PREDICTOR_INDOOR)
 
     await _unload(hass, entry)
 
+
+async def test_threshold_options_decide(hass: HomeAssistant, caplog) -> None:
+    """FR-1: the threshold options drive the hysteresis decision;
+    with the defaults the same reading stays undecided."""
+    entry = _entry(
+        "thresholds",
+        **{CONF_SCAN_INTERVAL: 5,
+           CONF_PREDICTOR: PREDICTOR_INDOOR,
+           CONF_THRESHOLD_OPEN: 0.4,
+           CONF_THRESHOLD_CLOSE: 0.3})
+    await _setup(hass, entry, caplog)
+    _seed(hass, "26.0")
+    await hass.async_block_till_done()
+
+    binary = hass.states.get(BINARY)
+    assert binary.state == "on"
+    assert binary.attributes["threshold_open"] == 0.4
+    assert binary.attributes["threshold_close"] == 0.3
+    assert hass.states.get(PROBABILITY).state == _probability(
+        26.0, PREDICTOR_INDOOR)
 
     await _unload(hass, entry)
 

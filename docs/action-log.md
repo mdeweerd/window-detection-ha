@@ -329,3 +329,19 @@ added on the way (annotations widened to the last 120 log lines,
 the behaviour job. MANIFEST +2 rows, TODO T1/T2 ticked, PLAN
 Done entries appended. Security pass: tests, the one-line
 async_setup fix, CI and docs.
+Follow-up rounds of the same behaviour job traced the options
+reload test to two more integration facts. First, the entity
+contract: a fresh hysteresis carries no decision and the binary
+reports undecided as unavailable, so an in-band reading right
+after a reload left the binary unavailable; the coordinator now
+continues the hysteresis decision from the last stored sample
+(AC6.4 amended) and the reload test pins it with an in-band
+46.85 % reading. Second, a real FR-1 bug: the threshold options
+(threshold_open, threshold_close) were only displayed as entity
+attributes but never fed into the hysteresis, which always used
+the hardcoded 0.55/0.45 defaults; the coordinator now builds
+both hystereses from the configured options and the new
+test_threshold_options_decide pins the wiring (0.4/0.3 decide
+"on" where the defaults would stay undecided). The temporary
+diagnostic assertions used to trace this were replaced by the
+final tests.
