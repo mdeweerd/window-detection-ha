@@ -258,7 +258,10 @@ async def test_periodic_refresh_updates_the_entities(
 
     async_fire_time_changed(
         hass, dt_util.utcnow() + timedelta(seconds=3))
-    await hass.async_block_till_done()
+    # HA 2026.10 runs interval jobs as background tasks which
+    # async_block_till_done ignores by default; wait for them so
+    # the periodic tick is guaranteed to finish before reading.
+    await hass.async_block_till_done(wait_background_tasks=True)
 
     # First running-mean observation on the seeded sources (25.0
     # indoor, 12.0 outdoor): the paper equations apply.

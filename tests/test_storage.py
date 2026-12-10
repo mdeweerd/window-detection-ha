@@ -3,6 +3,7 @@
 import csv
 import sqlite3
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -169,6 +170,49 @@ class TestHistoryStore(unittest.TestCase):
         self.assertEqual(deleted, 1)
         self.assertEqual(self.store.sample_count(), 0)
         self.assertEqual(self.store.model_count(), 0)
+
+    def test_cross_thread_access(self):
+        # Issue #16: the coordinator creates the store on an executor
+        # thread and reuses it from other executor threads and from
+        # the event loop. The store must serialize access itself
+        # instead of raising sqlite3.ProgrammingError ("SQLite
+        # objects created in a thread can only be used in that same
+        # thread") on the first cross-thread call.
+        self.store.set_json("running_mean", {"value": 20.0, "ts": 1000})
+        seen = {}
+
+        def worker():
+            seen["mean"] = self.store.get_json("running_mean")
+            self.store.add_sample(_sample(5000, indoor=23.0))
+            seen["last"] = self.store.last_sample()
+            seen["count"] = self.store.sample_count()
+
+        thread = threading.Thread(target=worker)
+        thread.start()
+        thread.join(timeout=10)
+        self.assertFalse(thread.is_alive())
+        self.assertEqual(seen["mean"], {"value": 20.0, "ts": 1000})
+        self.assertEqual(seen["last"].ts, 5000)
+        self.assertEqual(seen["count"], 1)
+
+    def test_concurrent_writes_from_many_threads(self):
+        # Issue #16: serialized writes from several threads at once
+        # never lose a sample and never corrupt the database.
+        threads = []
+        for worker in range(8):
+            threads.append(threading.Thread(
+                target=self._add_range, args=(worker * 100, 5)))
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(timeout=30)
+        for thread in threads:
+            self.assertFalse(thread.is_alive())
+        self.assertEqual(self.store.sample_count(), 40)
+
+    def _add_range(self, base: int, count: int) -> None:
+        for offset in range(count):
+            self.store.add_sample(_sample(base + offset))
 
 
 if __name__ == "__main__":

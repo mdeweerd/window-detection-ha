@@ -250,3 +250,21 @@ integration (traceback or source path under custom_components);
 errors raised entirely inside core helper code, like this one,
 still propose the core repository and cannot be redirected from
 the integration side.
+
+Done (session 7, T8, issue #16): the reported setup failure
+(sqlite3.ProgrammingError: SQLite objects created in a thread can
+only be used in that same thread, raised from HistoryStore
+get_meta on the first executor job after creation) is a real
+threading bug: the connection was opened with the sqlite default
+check_same_thread=True while the coordinator creates the store on
+one executor thread and then shares it with other executor threads
+and the event loop. storage.py now opens the connection with
+check_same_thread=False and serializes every HistoryStore method
+through a reentrant lock, and tests/test_storage.py gains two
+regression tests: a cross-thread read/write round trip (the exact
+#16 failure mode) and 8 concurrent writer threads landing 40
+samples without loss. CI also exposed a latent race in the periodic
+refresh behaviour test: HA 2026.10 runs async_track_time_interval
+jobs as background tasks which async_block_till_done ignores by
+default, so the test read the entities before the interval tick
+finished; it now blocks with wait_background_tasks=True.
