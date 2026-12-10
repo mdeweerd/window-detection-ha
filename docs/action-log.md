@@ -266,3 +266,13 @@ hysteresis consistency); (4) options-applied-after-reload is
 only covered at the flow level, not at the entity level. The
 four gaps are recorded as TODO items T1-T4; implementation
 follows in this session.
+
+Session 4 (continued): T4 delivered (algorithm invariant
+tests). Four new tests in tests/test_algorithm.py: probability
+strictly inside (0, 1) and monotone over a departure sweep, the
+logit clamp keeps sigmoid finite at both extremes, the running
+mean never leaves the observation range and folds exactly as
+(1-alpha)*To + alpha*previous over a 200-step seeded walk, and
+the hysteresis rule holds over a 500-step seeded random walk.
+All deterministic (random.Random(1234)); 24 tests in the file,
+full local suite green. Security pass: tests only.

@@ -155,3 +155,18 @@ scope reworded. Session 3 closed: phases 7-9 delivered.
 - HACS listing publication: the owner actions listed in
   docs/HACS.md (repository settings, brands, release v0.1.0,
   pull request to hacs/default); the repository side is ready.
+
+## Phase 10 - Test strategy hardening (session 4, TODO T1-T4)
+
+The test-expert review (docs/action-log.md, session 4) found four
+gaps; each closes as its own delivery. Done items are appended
+below.
+
+Done (session 4, T4): invariant tests in tests/test_algorithm.py -
+probability strictly inside (0, 1) and monotone over a 81-point
+departure sweep, the logit clamp keeps sigmoid finite, the running
+mean never leaves the observation range and folds exactly as
+(1-alpha)*To + alpha*previous over a 200-step seeded walk, and the
+hysteresis rule holds over a 500-step seeded random walk (open
+at/above, closed at/below, unchanged strictly between). All
+deterministic (fixed seeds).

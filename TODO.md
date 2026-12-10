@@ -28,6 +28,6 @@ Phase 10 (test strategy review, session 4 - the four gaps found):
 - [ ] T3: CI coverage job over the framework-free core - the
   acceptance summary already promises coverage but no job measures
   it; report per file in the job log.
-- [ ] T4: Algorithm invariant tests: probability in (0, 1),
+- [x] T4: Algorithm invariant tests: probability in (0, 1),
   monotone in the departure, RunningMean bounded by the observation
   extremes, hysteresis consistency over a seeded random walk.

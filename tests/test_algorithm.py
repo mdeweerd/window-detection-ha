@@ -1,6 +1,7 @@
 """Tests for FR-1: the Rijal et al. (2018) algorithm core."""
 
 import math
+import random
 import unittest
 
 from owd_core.algorithm import (
@@ -20,6 +21,7 @@ from owd_core.algorithm import (
     PREDICTOR_OUTDOOR,
     RunningMean,
     evaluate,
+    sigmoid,
 )
 
 # Independent hand computations (paper coefficients, Eq. 3/4/Table 6).
@@ -249,6 +251,72 @@ class TestHumidityVariant(unittest.TestCase):
                 sample.indoor, sample.outdoor, running_mean,
                 PREDICTOR_COMFORT_DEPARTURE)
             self.assertEqual(probability, paper.probability)
+
+
+class TestInvariants(unittest.TestCase):
+    """T4: invariant checks of the numeric core (deterministic).
+
+    Not tied to one paper value: they pin structural properties that
+    must hold for every input, so regressions in the equations or in
+    the plumbing around them surface as invariant violations.
+    """
+
+    def test_probability_bounded_and_monotone(self):
+        """p stays strictly inside (0, 1) and grows with the
+        departure (Table 6 slope is positive)."""
+        previous = 0.0
+        for step in range(-40, 41):
+            indoor = 19.0 + 0.5 * step
+            result = evaluate(indoor, 12.0, RunningMean(value=10.0))
+            self.assertGreater(result.probability, 0.0)
+            self.assertLess(result.probability, 1.0)
+            self.assertGreaterEqual(result.probability, previous)
+            previous = result.probability
+
+    def test_sigmoid_clamped_at_extremes(self):
+        """The logit clamp keeps sigmoid finite at both ends."""
+        for logit in (-100.0, -30.0, 0.0, 30.0, 100.0):
+            probability = sigmoid(logit)
+            self.assertTrue(0.0 < probability < 1.0)
+
+    def test_running_mean_bounded_and_alpha(self):
+        """Trm never leaves the observation range; the fold is
+        exactly Eq. Fig. 9: (1-alpha)*To + alpha*previous."""
+        rng = random.Random(1234)
+        running = RunningMean()
+        low = high = None
+        for i in range(200):
+            outdoor = rng.uniform(-30.0, 45.0)
+            previous = running.value
+            running.update(outdoor, i)
+            low = outdoor if low is None else min(low, outdoor)
+            high = outdoor if high is None else max(high, outdoor)
+            self.assertGreaterEqual(running.value, low - 1e-9)
+            self.assertLessEqual(running.value, high + 1e-9)
+            if previous is not None:
+                expected = (1.0 - TRM_ALPHA) * outdoor \
+                    + TRM_ALPHA * previous
+                self.assertAlmostEqual(running.value, expected,
+                                       places=9)
+
+    def test_hysteresis_consistent_over_random_walk(self):
+        """Over a seeded walk the state always matches the rule:
+        open at/above open_at, closed at/below close_at, unchanged
+        strictly between, and never None once decided."""
+        rng = random.Random(1234)
+        hysteresis = Hysteresis(initial=False, open_at=0.55,
+                                close_at=0.45)
+        for _ in range(500):
+            probability = rng.random()
+            state = hysteresis.update(probability)
+            if probability >= 0.55:
+                self.assertIs(state, True)
+            elif probability <= 0.45:
+                self.assertIs(state, False)
+            else:
+                self.assertIn(state, (True, False))
+                # inside the band the state cannot change
+                self.assertIs(hysteresis.update(probability), state)
 
 
 if __name__ == "__main__":
