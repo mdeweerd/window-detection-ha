@@ -116,3 +116,15 @@ live in const.py and __init__.py imports them from there. The CI
 failure comments (ruff findings, HA smoke log) are now wrapped in
 a collapsible <details> block, so the pip download noise stays
 collapsed and the traceback is the first visible line.
+
+Session close: PR #1 squash-merged into main as 23f6683d after a
+green end-to-end check run on the branch head (unit tests,
+harness/syntax/pre-commit, ruff, Home Assistant import smoke: all
+success). The CI log technique of this session (failure logs posted
+as PR comments, wrapped in a collapsible details block because the
+hosting API exposes no job logs and install noise buries the
+traceback) is recorded in the setup-new-project skill, section 3.2
+of references/ci-reference.md, and synchronized to the skills
+reference repository (commit e1484036, blob verified). Next step
+left to the owner: add the MISTRAL_API_KEY secret to enable the
+AI analysis workflow.
