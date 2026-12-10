@@ -11,3 +11,4 @@ tracker.
 - [x] Phase 4: machine-learning predictor (FR-3), with tests.
 - [x] Phase 5: graph proposal and services (FR-4, FR-7), with tests.
 - [x] Phase 6: calibration helper (FR-8), with tests.
+- [x] Phase 7: Home Assistant behaviour tests (config and options flows).
