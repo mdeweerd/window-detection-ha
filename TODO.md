@@ -25,7 +25,7 @@ Phase 10 (test strategy review, session 4 - the four gaps found):
 - [ ] T2: Behaviour tests for the FR-7 services (lovelace_config
   response, export_csv happy path and path-validation refusal,
   delete_data requires confirm, retrain_ml).
-- [ ] T3: CI coverage job over the framework-free core - the
+- [x] T3: CI coverage job over the framework-free core - the
   acceptance summary already promises coverage but no job measures
   it; report per file in the job log.
 - [x] T4: Algorithm invariant tests: probability in (0, 1),

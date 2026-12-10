@@ -276,3 +276,17 @@ mean never leaves the observation range and folds exactly as
 the hysteresis rule holds over a 500-step seeded random walk.
 All deterministic (random.Random(1234)); 24 tests in the file,
 full local suite green. Security pass: tests only.
+
+Session 4 (continued): T3 delivered (CI coverage job). The
+acceptance summary promised coverage but nothing measured it.
+A coverage job in test.yml runs the whole unit suite in one
+pytest process with pytest-cov (pytest 8.3.4, pytest-cov 7.1.0
+pinned) over custom_components/open_window_detection, reports
+per file with term-missing in the job log and as an artifact,
+and carries the annotations plus details-wrapped failure
+comment pattern. run-tests.sh gains stage 8/8 mirroring it
+(same command, skipped cleanly without pytest-cov; stages
+renumbered). Spec NFR-2 and the acceptance summary updated.
+Measurable base: the framework-free files the unit suite
+imports; the HA-facing modules belong to the behaviour job.
+Security pass: CI and docs only.

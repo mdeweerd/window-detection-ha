@@ -272,6 +272,10 @@ models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
   `tests/behavior/` and run in the CI behaviour job against a pinned,
   matched `homeassistant` + `pytest-homeassistant-custom-component`
   pair; they are skipped cleanly locally when that stack is absent.
+  The CI coverage job measures line coverage of the framework-free
+  core with pytest-cov and reports it in the job log (stage 8 of
+  `scripts/run-tests.sh` mirrors it, skipped cleanly without
+  pytest-cov).
 - NFR-3 `MANIFEST.md` lists every file, updated in the same commit as
   any tree change; the harness manifest coverage check fails the
   pipeline on drift (see `tools/window_detection_ha_check/harness.py`).
@@ -303,7 +307,9 @@ models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
 
 A clean clone, `bash build.sh` (which runs `scripts/run-tests.sh`),
 and the CI pipeline on a pushed commit prove: harness selftest and
-coverage, syntax, pre-commit, ruff, unit tests of FR-1..FR-5 and FR-8/FR-9 logic, and
+structure, syntax, pre-commit, ruff, unit tests of FR-1..FR-5 and
+FR-8/FR-9 logic with a coverage report of the framework-free core,
+and
 the HA import smoke against the pinned Home Assistant version
 (2026.12.0) with the custom component importable and its manifest
 valid.
