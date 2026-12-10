@@ -1,0 +1,333 @@
+.::warning file=custom_components/open_window_detection/binary_sensor.py,line=41::coroutine 'AlgorithmWindowBinary._async_update' was never awaited%0ACoroutine created at (most recent call last)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 623, in _async_schedule_add_entities_for_entry%0A    task = self.config_entry.async_create_task(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/config_entries.py", line 1490, in async_create_task%0A    task = hass.async_create_task_internal(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/pytest_homeassistant_custom_component/common.py", line 273, in async_create_task_internal%0A    return orig_async_create_task_internal(coroutine, name, eager_start)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py", line 827, in async_create_task_internal%0A    task = create_eager_task(target, name=name, loop=self.loop)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/util/async_.py", line 42, in create_eager_task%0A    return Task(coro, loop=loop, name=name, eager_start=True)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 776, in async_add_entities%0A    await self._async_add_entities(entities, timeout, config_subentry_id)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 725, in _async_add_entities%0A    await self._async_add_entity(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 907, in _async_add_entity%0A    await entity.add_to_platform_finish()%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1450, in add_to_platform_finish%0A    await self.async_added_to_hass()%0A  File "/home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/binary_sensor.py", line 41, in async_added_to_hass%0A    self._async_update()
+::warning file=custom_components/open_window_detection/sensor.py,line=39::coroutine '_CoordinatorEntity._async_update' was never awaited%0ACoroutine created at (most recent call last)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 623, in _async_schedule_add_entities_for_entry%0A    task = self.config_entry.async_create_task(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/config_entries.py", line 1490, in async_create_task%0A    task = hass.async_create_task_internal(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/pytest_homeassistant_custom_component/common.py", line 273, in async_create_task_internal%0A    return orig_async_create_task_internal(coroutine, name, eager_start)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py", line 827, in async_create_task_internal%0A    task = create_eager_task(target, name=name, loop=self.loop)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/util/async_.py", line 42, in create_eager_task%0A    return Task(coro, loop=loop, name=name, eager_start=True)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 776, in async_add_entities%0A    await self._async_add_entities(entities, timeout, config_subentry_id)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 725, in _async_add_entities%0A    await self._async_add_entity(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 907, in _async_add_entity%0A    await entity.add_to_platform_finish()%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1450, in add_to_platform_finish%0A    await self.async_added_to_hass()%0A  File "/home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/sensor.py", line 39, in async_added_to_hass%0A    self._async_update()
+::error file=tests/behavior/test_entities.py,line=150::test_window_sensor_adds_comparison_entities%0A%0AKeyError: 'reason'
+F::warning file=custom_components/open_window_detection/binary_sensor.py,line=41::coroutine 'AlgorithmWindowBinary._async_update' was never awaited%0ACoroutine created at (most recent call last)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 623, in _async_schedule_add_entities_for_entry%0A    task = self.config_entry.async_create_task(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/config_entries.py", line 1490, in async_create_task%0A    task = hass.async_create_task_internal(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/pytest_homeassistant_custom_component/common.py", line 273, in async_create_task_internal%0A    return orig_async_create_task_internal(coroutine, name, eager_start)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py", line 827, in async_create_task_internal%0A    task = create_eager_task(target, name=name, loop=self.loop)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/util/async_.py", line 42, in create_eager_task%0A    return Task(coro, loop=loop, name=name, eager_start=True)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 776, in async_add_entities%0A    await self._async_add_entities(entities, timeout, config_subentry_id)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 725, in _async_add_entities%0A    await self._async_add_entity(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 907, in _async_add_entity%0A    await entity.add_to_platform_finish()%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1450, in add_to_platform_finish%0A    await self.async_added_to_hass()%0A  File "/home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/binary_sensor.py", line 41, in async_added_to_hass%0A    self._async_update()
+::warning file=custom_components/open_window_detection/binary_sensor.py,line=84::coroutine 'MlWindowBinary._async_update' was never awaited%0ACoroutine created at (most recent call last)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 623, in _async_schedule_add_entities_for_entry%0A    task = self.config_entry.async_create_task(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/config_entries.py", line 1490, in async_create_task%0A    task = hass.async_create_task_internal(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/pytest_homeassistant_custom_component/common.py", line 273, in async_create_task_internal%0A    return orig_async_create_task_internal(coroutine, name, eager_start)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py", line 827, in async_create_task_internal%0A    task = create_eager_task(target, name=name, loop=self.loop)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/util/async_.py", line 42, in create_eager_task%0A    return Task(coro, loop=loop, name=name, eager_start=True)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 776, in async_add_entities%0A    await self._async_add_entities(entities, timeout, config_subentry_id)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 725, in _async_add_entities%0A    await self._async_add_entity(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 907, in _async_add_entity%0A    await entity.add_to_platform_finish()%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1450, in add_to_platform_finish%0A    await self.async_added_to_hass()%0A  File "/home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/binary_sensor.py", line 84, in async_added_to_hass%0A    self._async_update()
+::warning file=custom_components/open_window_detection/sensor.py,line=39::coroutine '_CoordinatorEntity._async_update' was never awaited%0ACoroutine created at (most recent call last)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 623, in _async_schedule_add_entities_for_entry%0A    task = self.config_entry.async_create_task(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/config_entries.py", line 1490, in async_create_task%0A    task = hass.async_create_task_internal(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/pytest_homeassistant_custom_component/common.py", line 273, in async_create_task_internal%0A    return orig_async_create_task_internal(coroutine, name, eager_start)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py", line 827, in async_create_task_internal%0A    task = create_eager_task(target, name=name, loop=self.loop)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/util/async_.py", line 42, in create_eager_task%0A    return Task(coro, loop=loop, name=name, eager_start=True)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 776, in async_add_entities%0A    await self._async_add_entities(entities, timeout, config_subentry_id)%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 725, in _async_add_entities%0A    await self._async_add_entity(%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 907, in _async_add_entity%0A    await entity.add_to_platform_finish()%0A  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1450, in add_to_platform_finish%0A    await self.async_added_to_hass()%0A  File "/home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/sensor.py", line 39, in async_added_to_hass%0A    self._async_update()
+
+=================================== FAILURES ===================================
+_________________ test_window_sensor_adds_comparison_entities __________________
+tests/behavior/test_entities.py:150: in test_window_sensor_adds_comparison_entities
+    assert ml.attributes["reason"] == "machine learning disabled"
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'reason'
+----------------------------- Captured stderr call -----------------------------
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG:homeassistant.loader:Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up open_window_detection
+DEBUG:homeassistant.loader:Importing platforms for open_window_detection executor=[] loop=['config_flow'] took 0.00s
+DEBUG:homeassistant.loader:Importing platforms for open_window_detection executor=[] loop=['binary_sensor', 'sensor'] took 0.00s
+INFO:homeassistant.loader:Loaded binary_sensor from homeassistant.components.binary_sensor
+DEBUG:homeassistant.loader:Component binary_sensor import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up binary_sensor
+INFO:homeassistant.components.binary_sensor:Setting up open_window_detection.binary_sensor
+INFO:homeassistant.helpers.entity_registry:Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_algorithm
+INFO:homeassistant.helpers.entity_registry:Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_ml
+INFO:homeassistant.loader:Loaded sensor from homeassistant.components.sensor
+DEBUG:homeassistant.loader:Component sensor import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up sensor
+INFO:homeassistant.components.sensor:Setting up open_window_detection.sensor
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_algorithm_probability
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_comfort_temperature
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_running_mean
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_agreement
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_ml_probability
+------------------------------ Captured log call -------------------------------
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG    homeassistant.loader:loader.py:1030 Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up open_window_detection
+DEBUG    homeassistant.loader:loader.py:1219 Importing platforms for open_window_detection executor=[] loop=['config_flow'] took 0.00s
+DEBUG    homeassistant.loader:loader.py:1219 Importing platforms for open_window_detection executor=[] loop=['binary_sensor', 'sensor'] took 0.00s
+INFO     homeassistant.loader:loader.py:801 Loaded binary_sensor from homeassistant.components.binary_sensor
+DEBUG    homeassistant.loader:loader.py:1030 Component binary_sensor import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up binary_sensor
+INFO     homeassistant.components.binary_sensor:entity_platform.py:484 Setting up open_window_detection.binary_sensor
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_algorithm
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_ml
+INFO     homeassistant.loader:loader.py:801 Loaded sensor from homeassistant.components.sensor
+DEBUG    homeassistant.loader:loader.py:1030 Component sensor import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up sensor
+INFO     homeassistant.components.sensor:entity_platform.py:484 Setting up open_window_detection.sensor
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_algorithm_probability
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_comfort_temperature
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_running_mean
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_agreement
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_ml_probability
+--------------------------- Captured stderr teardown ---------------------------
+ERROR:homeassistant.components.binary_sensor:Error while removing entity binary_sensor.living_room_algorithm
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR:homeassistant.components.binary_sensor:Error while removing entity binary_sensor.living_room_ml
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR:homeassistant.components.sensor:Error while removing entity sensor.living_room_algorithm_probability
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR:homeassistant.components.sensor:Error while removing entity sensor.living_room_comfort_temperature
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR:homeassistant.components.sensor:Error while removing entity sensor.living_room_running_mean
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR:homeassistant.components.sensor:Error while removing entity sensor.living_room_agreement
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR:homeassistant.components.sensor:Error while removing entity sensor.living_room_ml_probability
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+---------------------------- Captured log teardown -----------------------------
+ERROR    homeassistant.components.binary_sensor:entity_platform.py:1208 Error while removing entity binary_sensor.living_room_algorithm
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR    homeassistant.components.binary_sensor:entity_platform.py:1208 Error while removing entity binary_sensor.living_room_ml
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR    homeassistant.components.sensor:entity_platform.py:1208 Error while removing entity sensor.living_room_algorithm_probability
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR    homeassistant.components.sensor:entity_platform.py:1208 Error while removing entity sensor.living_room_comfort_temperature
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR    homeassistant.components.sensor:entity_platform.py:1208 Error while removing entity sensor.living_room_running_mean
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR    homeassistant.components.sensor:entity_platform.py:1208 Error while removing entity sensor.living_room_agreement
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+ERROR    homeassistant.components.sensor:entity_platform.py:1208 Error while removing entity sensor.living_room_ml_probability
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 1206, in async_reset
+    await entity.async_remove()
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1471, in async_remove
+    await self.__async_remove_impl(force_remove)
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1484, in __async_remove_impl
+    self._call_on_remove_callbacks()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1434, in _call_on_remove_callbacks
+    self._on_remove.pop()()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+TypeError: 'NoneType' object is not callable
+=============================== warnings summary ===============================
+tests/behavior/test_entities.py::test_setup_creates_entities
+tests/behavior/test_entities.py::test_window_sensor_adds_comparison_entities
+  /home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/binary_sensor.py:41: RuntimeWarning: coroutine 'AlgorithmWindowBinary._async_update' was never awaited
+  Coroutine created at (most recent call last)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 623, in _async_schedule_add_entities_for_entry
+      task = self.config_entry.async_create_task(
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/config_entries.py", line 1490, in async_create_task
+      task = hass.async_create_task_internal(
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/pytest_homeassistant_custom_component/common.py", line 273, in async_create_task_internal
+      return orig_async_create_task_internal(coroutine, name, eager_start)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py", line 827, in async_create_task_internal
+      task = create_eager_task(target, name=name, loop=self.loop)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/util/async_.py", line 42, in create_eager_task
+      return Task(coro, loop=loop, name=name, eager_start=True)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 776, in async_add_entities
+      await self._async_add_entities(entities, timeout, config_subentry_id)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 725, in _async_add_entities
+      await self._async_add_entity(
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 907, in _async_add_entity
+      await entity.add_to_platform_finish()
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1450, in add_to_platform_finish
+      await self.async_added_to_hass()
+    File "/home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/binary_sensor.py", line 41, in async_added_to_hass
+      self._async_update()
+    self._async_update()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/behavior/test_entities.py::test_setup_creates_entities
+tests/behavior/test_entities.py::test_window_sensor_adds_comparison_entities
+  /home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/sensor.py:39: RuntimeWarning: coroutine '_CoordinatorEntity._async_update' was never awaited
+  Coroutine created at (most recent call last)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 623, in _async_schedule_add_entities_for_entry
+      task = self.config_entry.async_create_task(
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/config_entries.py", line 1490, in async_create_task
+      task = hass.async_create_task_internal(
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/pytest_homeassistant_custom_component/common.py", line 273, in async_create_task_internal
+      return orig_async_create_task_internal(coroutine, name, eager_start)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py", line 827, in async_create_task_internal
+      task = create_eager_task(target, name=name, loop=self.loop)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/util/async_.py", line 42, in create_eager_task
+      return Task(coro, loop=loop, name=name, eager_start=True)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 776, in async_add_entities
+      await self._async_add_entities(entities, timeout, config_subentry_id)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 725, in _async_add_entities
+      await self._async_add_entity(
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 907, in _async_add_entity
+      await entity.add_to_platform_finish()
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1450, in add_to_platform_finish
+      await self.async_added_to_hass()
+    File "/home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/sensor.py", line 39, in async_added_to_hass
+      self._async_update()
+    self._async_update()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/behavior/test_entities.py::test_window_sensor_adds_comparison_entities
+  /home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/binary_sensor.py:84: RuntimeWarning: coroutine 'MlWindowBinary._async_update' was never awaited
+  Coroutine created at (most recent call last)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 623, in _async_schedule_add_entities_for_entry
+      task = self.config_entry.async_create_task(
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/config_entries.py", line 1490, in async_create_task
+      task = hass.async_create_task_internal(
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/pytest_homeassistant_custom_component/common.py", line 273, in async_create_task_internal
+      return orig_async_create_task_internal(coroutine, name, eager_start)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py", line 827, in async_create_task_internal
+      task = create_eager_task(target, name=name, loop=self.loop)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/util/async_.py", line 42, in create_eager_task
+      return Task(coro, loop=loop, name=name, eager_start=True)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 776, in async_add_entities
+      await self._async_add_entities(entities, timeout, config_subentry_id)
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 725, in _async_add_entities
+      await self._async_add_entity(
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity_platform.py", line 907, in _async_add_entity
+      await entity.add_to_platform_finish()
+    File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/helpers/entity.py", line 1450, in add_to_platform_finish
+      await self.async_added_to_hass()
+    File "/home/runner/work/window-detection-ha/window-detection-ha/custom_components/open_window_detection/binary_sensor.py", line 84, in async_added_to_hass
+      self._async_update()
+    self._async_update()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/behavior/test_entities.py::test_window_sensor_adds_comparison_entities - KeyError: 'reason'
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
