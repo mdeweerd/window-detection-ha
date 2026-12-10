@@ -1,0 +1,54 @@
+::error file=tests/behavior/test_entities.py,line=117::test_setup_creates_entities%0A%0AAssertionError: entry setup failed; state=ConfigEntryState.NOT_LOADED; recent log:%0A  INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection%0A  WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant%0A  INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection%0A  WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant%0A  DEBUG    homeassistant.helpers.translation:translation.py:211 Cache miss for en: {'open_window_detection'}%0A  DEBUG    homeassistant.loader:loader.py:1030 Component open_window_detection import took 0.000 seconds (loaded_executor=False)%0A  INFO     homeassistant.setup:setup.py:393 Setting up open_window_detection%0A  ERROR    homeassistant.setup:setup.py:276 Setup failed for custom integration 'open_window_detection': Integration 'open_window_detection' did not return boolean if setup was successful. Disabling component.%0A  %0Aassert False
+F
+=================================== FAILURES ===================================
+_________________________ test_setup_creates_entities __________________________
+tests/behavior/test_entities.py:117: in test_setup_creates_entities
+    await _setup(hass, entry, caplog)
+tests/behavior/test_entities.py:91: in _setup
+    assert await hass.config_entries.async_setup(entry.entry_id), (
+E   AssertionError: entry setup failed; state=ConfigEntryState.NOT_LOADED; recent log:
+E     INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+E     WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+E     INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+E     WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+E     DEBUG    homeassistant.helpers.translation:translation.py:211 Cache miss for en: {'open_window_detection'}
+E     DEBUG    homeassistant.loader:loader.py:1030 Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+E     INFO     homeassistant.setup:setup.py:393 Setting up open_window_detection
+E     ERROR    homeassistant.setup:setup.py:276 Setup failed for custom integration 'open_window_detection': Integration 'open_window_detection' did not return boolean if setup was successful. Disabling component.
+E     
+E   assert False
+---------------------------- Captured stderr setup -----------------------------
+INFO:homeassistant.loader:Loaded homeassistant from homeassistant.components.homeassistant
+------------------------------ Captured log setup ------------------------------
+INFO     homeassistant.loader:loader.py:801 Loaded homeassistant from homeassistant.components.homeassistant
+----------------------------- Captured stderr call -----------------------------
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG:homeassistant.helpers.translation:Cache miss for en: {'open_window_detection'}
+DEBUG:homeassistant.loader:Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up open_window_detection
+ERROR:homeassistant.setup:Setup failed for custom integration 'open_window_detection': Integration 'open_window_detection' did not return boolean if setup was successful. Disabling component.
+------------------------------ Captured log call -------------------------------
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG    homeassistant.helpers.translation:translation.py:211 Cache miss for en: {'open_window_detection'}
+DEBUG    homeassistant.loader:loader.py:1030 Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up open_window_detection
+ERROR    homeassistant.setup:setup.py:276 Setup failed for custom integration 'open_window_detection': Integration 'open_window_detection' did not return boolean if setup was successful. Disabling component.
+=========================== short test summary info ============================
+FAILED tests/behavior/test_entities.py::test_setup_creates_entities - AssertionError: entry setup failed; state=ConfigEntryState.NOT_LOADED; recent log:
+  INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+  WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+  INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+  WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+  DEBUG    homeassistant.helpers.translation:translation.py:211 Cache miss for en: {'open_window_detection'}
+  DEBUG    homeassistant.loader:loader.py:1030 Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+  INFO     homeassistant.setup:setup.py:393 Setting up open_window_detection
+  ERROR    homeassistant.setup:setup.py:276 Setup failed for custom integration 'open_window_detection': Integration 'open_window_detection' did not return boolean if setup was successful. Disabling component.
+  
+assert False
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
