@@ -115,8 +115,11 @@ Acceptance criteria:
 - AC3.1 Training is pure-Python (no dependency), deterministic, capped
   (fixed iteration count, L2 regularisation, feature standardisation).
 - AC3.2 Minimum labelled samples (default 200) and both classes present
-  are required; otherwise the ML entities stay unavailable with a
-  reason attribute.
+  are required; otherwise the ML entities stay unavailable and the
+  reason is carried by the coordinator state (the ML binary still
+  computes it for its attributes, but Home Assistant 2026.10 stores
+  no extra state attributes for unavailable entities, so the reason
+  surfaces through the coordinator rather than the state machine).
 - AC3.3 The model is stored in the history database and survives
   restarts; retraining happens on a configurable interval (default 24h)
   and can be forced with a service.
@@ -183,8 +186,12 @@ Acceptance criteria:
   to a minimum interval (default 60 s), plus a periodic refresh
   (default 300 s) so the running mean keeps moving.
 - AC6.4 On startup the last stored sample restores the entity states
-  without waiting for a source change.
-- AC6.5 Removing the entry removes the entities; the database file is
+  without waiting for a source change, and the hysteresis decision
+  continues from the restored sample (an in-band reading keeps the
+  previous decision instead of reporting undecided).
+- AC6.5 Removing the entry takes the entities off duty (on the
+  pinned Home Assistant stack they read unavailable rather than
+  disappear from the state machine); the database file is
   only deleted through the explicit `delete_data` service.
 
 ### FR-7: Entity/service contract
