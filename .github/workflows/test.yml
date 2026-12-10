@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 env:
   PYTEST_VERSION: "8.3.4"
@@ -87,6 +88,20 @@ jobs:
             | while IFS= read -r line; do
                 printf '::error::%s\n' "$line";
               done
+      - name: Report the failure on the pull request
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "HA import smoke failure on commit ${{ github.event.pull_request.head.sha }}:"
+            echo ''
+            echo '```'
+            cat /tmp/ha-smoke.log
+            echo '```'
+          } > /tmp/ha-smoke-failure.md
+          gh pr comment "${{ github.event.pull_request.number }}" \
+            --body-file /tmp/ha-smoke-failure.md
       - name: Keep the log
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
