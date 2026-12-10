@@ -213,3 +213,13 @@ completing without an exception, and suggest_calibration with its
 no-window-sensor and short-history refusals (AC8.4) and a positive
 40-sample suggestion that is never applied to the entry options
 (AC8.1, AC8.3). MANIFEST +1 row; TODO T2 checked.
+
+Done (session 5, T5): tests/test_ml.py gains a zero-variance test -
+a constant outdoor column falls back to std 1.0 (no division by
+zero in the feature scaler) and the logistic training still
+separates the classes on the remaining features (AC3.5).
+
+Done (session 5, T6): the coverage gate. The CI coverage job and
+run-tests.sh stage 8 now pass --cov-fail-under (COVERAGE_FLOOR,
+workflow env, default in the script) so NFR-2 is a gate instead of
+a report; the floor is calibrated just under the measured total.

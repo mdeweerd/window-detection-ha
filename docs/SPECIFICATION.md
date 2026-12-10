@@ -273,9 +273,12 @@ models(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,
   matched `homeassistant` + `pytest-homeassistant-custom-component`
   pair; they are skipped cleanly locally when that stack is absent.
   The CI coverage job measures line coverage of the framework-free
-  core with pytest-cov and reports it in the job log (stage 8 of
+  core with pytest-cov, reports it in the job log and enforces a
+  minimum total (`--cov-fail-under`, `COVERAGE_FLOOR` in the
+  workflow, calibrated just under the measured value) so coverage
+  is a gate, not a report; stage 8 of
   `scripts/run-tests.sh` mirrors it, skipped cleanly without
-  pytest-cov).
+  pytest-cov.
 - NFR-3 `MANIFEST.md` lists every file, updated in the same commit as
   any tree change; the harness manifest coverage check fails the
   pipeline on drift (see `tools/window_detection_ha_check/harness.py`).

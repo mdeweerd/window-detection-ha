@@ -35,7 +35,7 @@ Phase 10 (test strategy review, session 4 - the four gaps found):
 
 Session 5 review pass (test case audit, building on phase 10):
 
-- [ ] T5: ML zero-variance feature: unit test that a constant
+- [x] T5: ML zero-variance feature: unit test that a constant
   feature column (variance 0) falls back to std 1.0 and training
   still converges instead of dividing by zero (ml.py).
 - [ ] T6: Coverage floor is not enforced: the coverage job reports
