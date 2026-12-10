@@ -115,8 +115,11 @@ Acceptance criteria:
 - AC3.1 Training is pure-Python (no dependency), deterministic, capped
   (fixed iteration count, L2 regularisation, feature standardisation).
 - AC3.2 Minimum labelled samples (default 200) and both classes present
-  are required; otherwise the ML entities stay unavailable with a
-  reason attribute.
+  are required; otherwise the ML entities stay unavailable and the
+  reason is carried by the coordinator state (the ML binary still
+  computes it for its attributes, but Home Assistant 2026.10 stores
+  no extra state attributes for unavailable entities, so the reason
+  surfaces through the coordinator rather than the state machine).
 - AC3.3 The model is stored in the history database and survives
   restarts; retraining happens on a configurable interval (default 24h)
   and can be forced with a service.
