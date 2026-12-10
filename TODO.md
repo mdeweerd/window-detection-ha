@@ -24,10 +24,26 @@ Phase 10 (test strategy review, session 4 - the four gaps found):
   keeps the previous state, options applied after a reload).
 - [ ] T2: Behaviour tests for the FR-7 services (lovelace_config
   response, export_csv happy path and path-validation refusal,
-  delete_data requires confirm, retrain_ml).
+  delete_data requires confirm, retrain_ml, and the
+  suggest_calibration response with its refusal reasons).
 - [x] T3: CI coverage job over the framework-free core - the
   acceptance summary already promises coverage but no job measures
   it; report per file in the job log.
 - [x] T4: Algorithm invariant tests: probability in (0, 1),
   monotone in the departure, RunningMean bounded by the observation
   extremes, hysteresis consistency over a seeded random walk.
+
+Session 5 review pass (test case audit, building on phase 10):
+
+- [ ] T5: ML zero-variance feature: unit test that a constant
+  feature column (variance 0) falls back to std 1.0 and training
+  still converges instead of dividing by zero (ml.py).
+- [ ] T6: Coverage floor is not enforced: the coverage job reports
+  but never fails. Add --cov-fail-under to the CI coverage job and
+  to run-tests.sh stage 8, calibrated just under the measured
+  value so NFR-2 becomes a gate, not a report.
+- [x] T7: Review confirmed the existing unit suites still match
+  their ACs (AC1.5, AC2.3, AC3.5, AC5.5, AC8.2): equation tests
+  against independent values, refusal paths, migration, retention,
+  replay; no regression found in the audit, only the runtime-layer
+  gaps above.

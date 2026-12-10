@@ -182,3 +182,10 @@ renumbered; spec NFR-2 and the acceptance summary now name the
 coverage report. The framework-free core files the unit suite
 imports are the measurable base; HA-facing modules are exercised
 by the behaviour job.
+
+Session 5 re-review (test case audit): the four phase-10 gaps were
+re-checked against the current tree; T1 (entity-level behaviour
+tests) and T2 (service behaviour tests) remain the only runtime
+gaps, plus two new items: T5 (ML zero-variance feature guard has
+no test) and T6 (the coverage job reports but enforces no floor).
+Each closes as its own delivery in session 5.

@@ -290,3 +290,23 @@ renumbered). Spec NFR-2 and the acceptance summary updated.
 Measurable base: the framework-free files the unit suite
 imports; the HA-facing modules belong to the behaviour job.
 Security pass: CI and docs only.
+
+Session 5: test review pass (test case audit, per user
+direction). Re-checked the phase-10 findings against the
+current tree and audited every test file against its ACs:
+the unit suites still match AC1.5, AC2.3, AC3.5, AC5.5 and
+AC8.2 (equation values computed independently, refusal
+paths, migration, retention, replay), no regression found.
+Remaining gaps, recorded as TODO items T1-T6: the runtime
+layer has no tests at all - T1 entity-level behaviour tests
+(AC6.2 entities, AC6.3 throttle and periodic, AC6.4 startup
+restore, AC6.5 unload, AC7.3 invalid sources, options applied
+after reload), T2 service behaviour tests (lovelace_config,
+export_csv happy path and NFR-4 path-traversal refusal,
+delete_data confirm, retrain_ml, suggest_calibration with
+its refusal reasons), T5 a zero-variance ML feature column
+falls back to std 1.0 in ml.train but nothing pins it, and
+T6 the coverage job reports but never fails (add
+--cov-fail-under, calibrated from the measured value).
+Delivery plan: one branch/PR per item group, CI green before
+each squash-merge.
