@@ -116,7 +116,7 @@ async def test_source_change_updates_the_entities(
     binary_id = _entity_id(
         hass, "binary_sensor", _uid(entry, UID_ALGORITHM))
     # No sample yet: unavailable before the first event (AC6.4 side).
-    assert hass.states.get(probability_id).state == "unavailable"
+    assert hass.states.get(probability_id).state == "unknown"
 
     await _tick(hass, "25.1")
 

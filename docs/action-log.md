@@ -327,3 +327,20 @@ history.db (AC6.4), the event throttle at the default 60 s
 minimum and with min_event_interval 0 (AC6.3), and unload
 removing the entities from the state machine (AC6.5). MANIFEST
 +1 row; TODO T1 checked.
+
+- Session 5 (continued, PR #12 fix-up): the CI behaviour run
+  surfaced three real runtime bugs, all fixed in the integration
+  rather than the tests. (1) `async_setup` did not return a
+  boolean ("Integration did not return boolean"), so a real HA
+  setup always failed; it now returns True (the smoke job only
+  imports, so it never caught this). (2) Every entity called the
+  async `_async_update()` in `async_added_to_hass` without
+  `await`, so the initial entity state was never written: the
+  startup restore (AC6.4) and the pre-first-event state were
+  broken, with a RuntimeWarning as the only symptom. (3) The
+  entities passed `Coordinator.async_add_listener(...)` (which
+  returned None) to `async_on_remove`, so entity removal broke
+  and the coordinator kept dangling listeners; the listener API
+  now returns a removal callable. One test expectation was
+  corrected to HA semantics: an entity that has not written a
+  state reads "unknown", not "unavailable".
