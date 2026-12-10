@@ -85,13 +85,26 @@ source does not exist), the lovelace_config response service,
 docs/LOVELACE.md with both variants and the CSV export path, all four
 services registered with validation. Tests: tests/test_lovelace.py.
 
+## Phase 6 - Calibration helper (FR-8)
+
+`calibration.py`: replay of the stored history through every
+predictor and a threshold grid, scored against the measured
+sensor; `suggest_calibration` service returning the best
+combination and the per-predictor alternatives. Tests: replay
+correctness, ranking, refusal cases.
+
+Done (session 2): calibration.py (replay over the stored series,
+135-pair threshold grid, FR-2 metric ranking with F1 first then
+accuracy, refusal cases), the suggest_calibration response
+service wired in __init__.py (suggestion returned, never
+applied), strings and translations, README, spec FR-8. Tests:
+tests/test_calibration.py.
+
 ## Later / on demand
 
 - HACS listing publication (default branch requirements, reviews).
 - Deeper Home Assistant behaviour tests with
   pytest-homeassistant-custom-component (config flow and options flow
   interaction tests).
-- Calibration helper: suggest threshold/predictor from measured
-  agreement statistics.
 - Humidity-aware algorithm variant (the paper names humidity as an
   unmodeled factor; kept out of FR-1 on purpose).

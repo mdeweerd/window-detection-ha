@@ -81,6 +81,9 @@ interval, ML minimum samples and retrain interval.
 - `open_window_detection.delete_data`: deletes all samples and models
   of one entry (requires `confirm: true`)
 - `open_window_detection.retrain_ml`: trains the model now
+- `open_window_detection.suggest_calibration`: replays the stored
+  history and returns the best predictor and thresholds (not
+  applied)
 
 ## Development
 

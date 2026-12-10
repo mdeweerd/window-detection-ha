@@ -28,6 +28,7 @@ exclude this file from mdformat and any other Markdown formatter.
 | `custom_components/open_window_detection/__init__.py` | HA wiring: coordinator, setup/unload, domain services. |
 | `custom_components/open_window_detection/algorithm.py` | Rijal et al. (2018) equations (framework-free). |
 | `custom_components/open_window_detection/binary_sensor.py` | algorithm and ML binary sensors. |
+| `custom_components/open_window_detection/calibration.py` | predictor and threshold suggestions from the stored history (framework-free). |
 | `custom_components/open_window_detection/comparison.py` | confusion counts and agreement metrics (framework-free). |
 | `custom_components/open_window_detection/config_flow.py` | config flow and options flow. |
 | `custom_components/open_window_detection/const.py` | domain constants, config keys, defaults, bounds. |
@@ -47,6 +48,7 @@ exclude this file from mdformat and any other Markdown formatter.
 | `scripts/run-tests.sh` | staged local test launcher (mirror of the CI jobs). |
 | `tests/__init__.py` | test package: loads the framework-free core without Home Assistant (owd_core). |
 | `tests/test_algorithm.py` | FR-1 tests (equations, running mean, hysteresis, deadband). |
+| `tests/test_calibration.py` | FR-8 tests (replay, ranking, refusal cases). |
 | `tests/test_comparison.py` | FR-2 tests (confusion, metrics, edge cases). |
 | `tests/test_lovelace.py` | FR-4 tests (chart generator content, escaping). |
 | `tests/test_ml.py` | FR-3 tests (training, refusal cases, persistence round-trip). |

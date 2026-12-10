@@ -160,3 +160,22 @@ change); the manifest coverage check still fails on drift, now on
 table rows.
 
 Next step: continue with the PLAN.md Later/on demand items.
+
+Session 2 (continued): Phase 6 delivered (FR-8 calibration
+helper, moved in from Later/on demand on user direction).
+calibration.py replays the stored history through every
+predictor and a 135-pair threshold grid, scores each
+combination with the FR-2 metrics (F1 first, accuracy as
+tie-break) and returns the best with per-predictor
+alternatives; refusals: no window sensor, fewer than 30
+labelled samples, single-class history. The
+suggest_calibration response service is wired in __init__.py
+(suggestion returned, never applied), strings and translations
+updated, the HA import smoke now also imports calibration.
+Tests: tests/test_calibration.py (13 tests: replay matches
+the paper equations, ranking and determinism, refusal cases);
+the full local suite (67 tests) passes. Spec: FR-8 added,
+NFR-1 and the acceptance summary updated; PLAN phase 6 with
+Done paragraph; README services list. Security pass: read-only
+replay over stored data, no new input beyond the entry id,
+refusal paths tested as failing cases.
