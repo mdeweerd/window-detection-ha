@@ -58,8 +58,10 @@ Detection:
   machine learning)
 
 Options: predictor (comfort departure, indoor, outdoor), open/close
-probability thresholds, storage directory, retention days, scan
-interval, ML minimum samples and retrain interval.
+probability thresholds, humidity sensitivity (house extension, K per
+10 %RH around 50 %RH; 0 keeps the paper equations), storage
+directory, retention days, scan interval, ML minimum samples and
+retrain interval.
 
 ## Entities (per entry)
 

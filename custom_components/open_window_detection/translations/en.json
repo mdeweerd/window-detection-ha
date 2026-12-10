@@ -21,6 +21,7 @@
       "init": {
         "data": {
           "predictor": "Predictor",
+          "humidity_sensitivity": "Humidity sensitivity (K per 10 %RH around 50 %RH; 0: paper equations unchanged)",
           "threshold_open": "Probability threshold to switch to open",
           "threshold_close": "Probability threshold to switch to closed",
           "scan_interval": "Periodic refresh interval (seconds)",

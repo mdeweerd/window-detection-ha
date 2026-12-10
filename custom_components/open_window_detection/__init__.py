@@ -35,6 +35,7 @@ from .comparison import confusion, metrics
 from .const import (
     AGGREGATION_WINDOW_H,
     CONF_HUMIDITY_SENSOR,
+    CONF_HUMIDITY_SENSITIVITY,
     CONF_INDOOR_SENSOR,
     CONF_ML_ENABLED,
     CONF_ML_MIN_SAMPLES,
@@ -46,6 +47,7 @@ from .const import (
     CONF_SCAN_INTERVAL,
     CONF_STORAGE_DIR,
     CONF_WINDOW_SENSOR,
+    DEFAULT_HUMIDITY_SENSITIVITY,
     DEFAULT_MIN_EVENT_INTERVAL,
     DEFAULT_ML_MIN_SAMPLES,
     DEFAULT_ML_RETRAIN_HOURS,
@@ -259,7 +261,11 @@ class Coordinator:
         self.running_mean.update(outdoor, ts)
         result = evaluate(
             indoor, outdoor, self.running_mean,
-            self.cfg(CONF_PREDICTOR, DEFAULT_PREDICTOR))
+            self.cfg(CONF_PREDICTOR, DEFAULT_PREDICTOR),
+            humidity=humidity,
+            humidity_sensitivity=self.cfg(
+                CONF_HUMIDITY_SENSITIVITY,
+                DEFAULT_HUMIDITY_SENSITIVITY))
         algo_open = self.algo_hysteresis.update(result.probability)
         probability_ml = None
         ml_open = None

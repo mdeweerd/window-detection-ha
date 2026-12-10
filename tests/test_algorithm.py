@@ -151,5 +151,105 @@ class TestHysteresis(unittest.TestCase):
         self.assertIs(hysteresis.update(0.60), True)
 
 
+class TestHumidityVariant(unittest.TestCase):
+    """AC9.1-AC9.5: the humidity-aware house extension (FR-9).
+
+    The sensitivity shifts the comfort temperature linearly (K per
+    10 %RH around 50 %RH) for the comfort_departure predictor only;
+    the default 0 and a missing humidity reading keep the paper
+    result bit-identical.
+    """
+
+    def _sample(self):
+        return RunningMean(value=10.0, ts=1000)
+
+    def test_default_sensitivity_is_bit_identical(self):
+        """AC9.1: sensitivity 0 ignores humidity entirely."""
+        base = evaluate(25.0, 12.0, self._sample())
+        with_humidity = evaluate(
+            25.0, 12.0, self._sample(), humidity=70.0,
+            humidity_sensitivity=0.0)
+        self.assertEqual(with_humidity.probability, base.probability)
+        self.assertEqual(with_humidity.tcomf, base.tcomf)
+        self.assertEqual(with_humidity.departure, base.departure)
+        self.assertEqual(with_humidity.within_deadband,
+                         base.within_deadband)
+
+    def test_linear_shift_of_comfort_temperature(self):
+        """AC9.2: Tc' = Tc + s * (RH - 50) / 10, departure follows."""
+        sensitivity = 0.5
+        humidity = 70.0
+        base = evaluate(25.0, 12.0, self._sample())
+        shifted = evaluate(
+            25.0, 12.0, self._sample(), humidity=humidity,
+            humidity_sensitivity=sensitivity)
+        expected_tcomf = base.tcomf + sensitivity * (humidity - 50.0) / 10.0
+        self.assertAlmostEqual(shifted.tcomf, expected_tcomf, places=9)
+        self.assertAlmostEqual(
+            shifted.departure, 25.0 - expected_tcomf, places=9)
+        expected_logit = DEPARTURE_SLOPE * shifted.departure \
+            + DEPARTURE_INTERCEPT
+        self.assertAlmostEqual(
+            shifted.probability, _p_from_logit(expected_logit), places=9)
+
+    def test_negative_humidity_shifts_up(self):
+        """AC9.2 with a negative sensitivity: drier air raises Tc'."""
+        base = evaluate(25.0, 12.0, self._sample())
+        shifted = evaluate(
+            25.0, 12.0, self._sample(), humidity=30.0,
+            humidity_sensitivity=-0.4)
+        self.assertAlmostEqual(
+            shifted.tcomf,
+            base.tcomf + (-0.4) * (30.0 - 50.0) / 10.0, places=9)
+
+    def test_missing_humidity_is_inactive(self):
+        """AC9.3: without a humidity reading nothing changes."""
+        base = evaluate(25.0, 12.0, self._sample())
+        inactive = evaluate(
+            25.0, 12.0, self._sample(), humidity=None,
+            humidity_sensitivity=0.5)
+        self.assertEqual(inactive.probability, base.probability)
+        self.assertEqual(inactive.tcomf, base.tcomf)
+
+    def test_other_predictors_untouched(self):
+        """AC9.5: indoor and outdoor predictors ignore the shift."""
+        base = evaluate(
+            25.0, 12.0, self._sample(), predictor=PREDICTOR_INDOOR)
+        shifted = evaluate(
+            25.0, 12.0, self._sample(), predictor=PREDICTOR_INDOOR,
+            humidity=70.0, humidity_sensitivity=0.5)
+        self.assertEqual(shifted.probability, base.probability)
+        self.assertEqual(shifted.tcomf, base.tcomf)
+        base = evaluate(
+            25.0, 12.0, self._sample(), predictor=PREDICTOR_OUTDOOR)
+        shifted = evaluate(
+            25.0, 12.0, self._sample(), predictor=PREDICTOR_OUTDOOR,
+            humidity=70.0, humidity_sensitivity=0.5)
+        self.assertEqual(shifted.probability, base.probability)
+
+    def test_calibration_path_stays_paper_pure(self):
+        """AC9.4: the calibration replay ignores stored humidity.
+
+        Samples with humidity set replay to the same probabilities
+        as the paper equations without any humidity shift.
+        """
+        from owd_core.calibration import replay
+        from owd_core.models import Sample
+        samples = [
+            Sample(ts=1000, indoor=25.0, outdoor=12.0, humidity=70.0,
+                   trm=12.0, tcomf=19.912, p_algo=0.9),
+            Sample(ts=2000, indoor=22.0, outdoor=10.0, humidity=80.0,
+                   trm=11.6, tcomf=19.8, p_algo=0.2),
+        ]
+        series = replay(samples, PREDICTOR_COMFORT_DEPARTURE)
+        running_mean = RunningMean()
+        for sample, (probability, _) in zip(samples, series):
+            running_mean.update(sample.outdoor, sample.ts)
+            paper = evaluate(
+                sample.indoor, sample.outdoor, running_mean,
+                PREDICTOR_COMFORT_DEPARTURE)
+            self.assertEqual(probability, paper.probability)
+
+
 if __name__ == "__main__":
     unittest.main()

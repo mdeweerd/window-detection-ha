@@ -200,3 +200,26 @@ clean skip when the stack is absent. Spec NFR-2 updated;
 PLAN phase 7 with Done paragraph; MANIFEST +2 rows.
 Security pass: tests and CI only, no runtime change, no
 new input surface.
+
+Session 3 (continued): Phase 8 delivered (humidity-aware
+variant FR-9, moved in from Later/on demand on user
+direction). The comfort temperature gains an optional linear
+shift with relative humidity (kelvin per 10 %RH around a
+50 %RH midpoint), clearly labeled as a house extension and
+NOT a paper equation: algorithm.py evaluate() takes humidity
+and humidity_sensitivity keyword arguments, house constants
+sit next to the paper constants with a non-paper label,
+__init__.py passes the humidity reading and the option, the
+options flow exposes humidity_sensitivity (float, default 0)
+with strings and translations. Default 0 is bit-identical to
+FR-1 (tested), a missing humidity reading is inactive
+(tested), the indoor and outdoor predictors are untouched
+(tested), and the calibration replay (FR-8) never applies the
+shift (tested through replay()). Spec: FR-9 AC9.1-AC9.6,
+NFR-8 amended for house constants, acceptance summary
+updated; docs/ALGORITHM.md scope note rewritten; README
+options; PLAN phase 8 with Done paragraph. Tests: six tests
+in tests/test_algorithm.py (20 total in the file, full local
+suite green). Security pass: no new input surface beyond a
+float option; the humidity reading is already validated
+(0..100 %RH, NFR-4).

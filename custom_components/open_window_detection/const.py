@@ -8,6 +8,7 @@ CONF_OUTDOOR_SENSOR = "outdoor_sensor"
 CONF_HUMIDITY_SENSOR = "humidity_sensor"
 CONF_WINDOW_SENSOR = "window_sensor"
 CONF_PREDICTOR = "predictor"
+CONF_HUMIDITY_SENSITIVITY = "humidity_sensitivity"
 CONF_THRESHOLD_OPEN = "threshold_open"
 CONF_THRESHOLD_CLOSE = "threshold_close"
 CONF_STORAGE_DIR = "storage_dir"
@@ -18,8 +19,9 @@ CONF_ML_ENABLED = "ml_enabled"
 CONF_ML_MIN_SAMPLES = "ml_min_samples"
 CONF_ML_RETRAIN_HOURS = "ml_retrain_hours"
 
-# Defaults (docs/SPECIFICATION.md, FR-1/FR-3/FR-5/FR-6).
+# Defaults (docs/SPECIFICATION.md, FR-1/FR-3/FR-5/FR-6/FR-9).
 DEFAULT_PREDICTOR = "comfort_departure"
+DEFAULT_HUMIDITY_SENSITIVITY = 0.0
 DEFAULT_THRESHOLD_OPEN = 0.55
 DEFAULT_THRESHOLD_CLOSE = 0.45
 DEFAULT_RETENTION_DAYS = 0

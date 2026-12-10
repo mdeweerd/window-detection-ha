@@ -12,3 +12,4 @@ tracker.
 - [x] Phase 5: graph proposal and services (FR-4, FR-7), with tests.
 - [x] Phase 6: calibration helper (FR-8), with tests.
 - [x] Phase 7: Home Assistant behaviour tests (config and options flows).
+- [x] Phase 8: humidity-aware variant (FR-9), with tests.

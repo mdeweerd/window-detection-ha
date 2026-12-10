@@ -61,9 +61,15 @@ state from the thermal environment:
 - The relations hold for the free-running (FR) mode: in the heating
   and cooling modes windows were (almost) never open in the data.
 - The paper models temperature only and names humidity, air
-  quality, noise and social factors as unmodeled influences;
-  humidity-aware variants are deliberately out of scope
-  (docs/SPECIFICATION.md).
+  quality, noise and social factors as unmodeled influences.
+  The optional humidity shift (FR-9) is a house extension, not a
+  paper equation: with `humidity_sensitivity` s (K per 10 %RH
+  around a 50 %RH midpoint) the comfort temperature becomes
+  `Tc' = Tc + s * (RH - 50) / 10`, only for the comfort_departure
+  predictor; the default 0 keeps the paper result bit-identical
+  and the calibration replay (FR-8) never applies it. The
+  extension constants are labeled as house constants in
+  `algorithm.py`.
 - The coefficients come from Japanese dwellings; the ML predictor
   (FR-3) exists precisely to adapt the detection to the actual home
   once a window sensor provides ground truth.

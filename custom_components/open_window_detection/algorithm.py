@@ -48,6 +48,14 @@ OUTDOOR_INTERCEPT = -5.6
 # Fig. 9: exponentially weighted running mean with alpha = 0.80.
 TRM_ALPHA = 0.80
 
+# House extension (NOT from the paper; the paper names humidity as an
+# unmodeled influence, docs/ALGORITHM.md): optional linear shift of
+# the comfort temperature with relative humidity.  The sensitivity
+# is kelvin per 10 %RH around a 50 %RH midpoint; the default 0.0
+# keeps the paper result bit-identical (FR-9 AC9.1).
+HUMIDITY_MIDPOINT_RH = 50.0
+HUMIDITY_SCALE_RH = 10.0
+
 PREDICTOR_COMFORT_DEPARTURE = "comfort_departure"
 PREDICTOR_INDOOR = "indoor"
 PREDICTOR_OUTDOOR = "outdoor"
@@ -131,7 +139,9 @@ class RunningMean:
 
 def evaluate(indoor: float, outdoor: Optional[float],
              running_mean: RunningMean,
-             predictor: str = PREDICTOR_COMFORT_DEPARTURE) -> RijalResult:
+             predictor: str = PREDICTOR_COMFORT_DEPARTURE,
+             humidity: Optional[float] = None,
+             humidity_sensitivity: float = 0.0) -> RijalResult:
     """Evaluate the algorithm for one observation.
 
     ``outdoor`` is required by the comfort_departure predictor (the
@@ -139,6 +149,12 @@ def evaluate(indoor: float, outdoor: Optional[float],
     need their own temperature, but the running mean and comfort
     temperature are always reported for the diagnostic entities
     (FR-1 AC1.4).
+
+    ``humidity_sensitivity`` is a house extension (FR-9), not a paper
+    equation: with a non-zero sensitivity and a humidity reading it
+    shifts the comfort temperature linearly, and only for the
+    comfort_departure predictor; the default 0.0 reproduces the
+    paper equations bit-identically.
     """
     trm = running_mean.value if running_mean.value is not None \
         else outdoor
@@ -146,6 +162,11 @@ def evaluate(indoor: float, outdoor: Optional[float],
         raise ValueError(
             "no running mean yet: the outdoor temperature is required")
     tcomf = comfort_temperature(trm)
+    if (predictor == PREDICTOR_COMFORT_DEPARTURE
+            and humidity_sensitivity
+            and humidity is not None):
+        tcomf = tcomf + humidity_sensitivity \
+            * (humidity - HUMIDITY_MIDPOINT_RH) / HUMIDITY_SCALE_RH
     departure = indoor - tcomf
     if predictor == PREDICTOR_COMFORT_DEPARTURE:
         logit = DEPARTURE_SLOPE * departure + DEPARTURE_INTERCEPT
