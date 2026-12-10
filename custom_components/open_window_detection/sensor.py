@@ -3,6 +3,8 @@ AC1.2/AC1.4, FR-2 AC2.1, FR-3 AC3.4)."""
 
 from __future__ import annotations
 
+from functools import partial
+
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
@@ -33,10 +35,11 @@ class _CoordinatorEntity(SensorEntity):
         self._attr_name = f"{coordinator.entry.title} {name}"
 
     async def async_added_to_hass(self) -> None:
+        self.coordinator.async_add_listener(self._async_update)
         self.async_on_remove(
-            self.coordinator.async_add_listener(
-                self._async_update))
-        self._async_update()
+            partial(self.coordinator.async_remove_listener,
+                    self._async_update))
+        await self._async_update()
 
     async def _async_update(self) -> None:
         self._apply()
