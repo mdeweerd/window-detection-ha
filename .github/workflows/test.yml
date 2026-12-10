@@ -157,7 +157,7 @@ jobs:
       - name: Run the behaviour tests
         run: |
           set -o pipefail
-          PYTHONPATH="${GITHUB_WORKSPACE}" python3 -m pytest -q \
+          PYTHONPATH="${GITHUB_WORKSPACE}" python3 -m pytest -q -x --tb=short \
             -o asyncio_mode=auto tests/behavior 2>&1 | tee /tmp/ha-behaviour.log
       - name: Surface the failure as annotations
         if: failure()
