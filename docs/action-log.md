@@ -244,3 +244,25 @@ PLAN phase 9 closes session 3 (phases 7-9). Facts verified
 against the hacs.json reference on the Home Assistant
 contributors site and the HACS publishing docs. Security
 pass: metadata only, no runtime code touched.
+
+Session 4: test strategy review (software test expert pass,
+before any implementation). Inventory: 73 unit tests across six
+framework-free files (FR-1/2/3/4/5/8/9 acceptance criteria
+covered, one process per file), six flow behaviour tests on the
+pinned HA test stack, the HA import smoke, the harness structure
+check, ruff and pre-commit. Strengths: the numeric core is
+tested against hand-computed paper values and refusal paths;
+behaviour tests pin the flow contract including the modern HA
+schema-level validation; the CI pins a matched
+homeassistant/PHACC pair. Gaps found: (1) the FR-6/FR-7 runtime
+contract is untested - throttled event-driven updates, periodic
+refresh, startup restore from the stored sample, unload, the
+services, and the invalid-source rule (AC7.3) - exactly the
+adapter layer that touches user data (PLAN phase 7 left it
+deliberately); (2) the acceptance summary promises coverage but
+no CI job measures it; (3) the numeric core has no invariant or
+property tests (bounds, monotonicity, running-mean boundedness,
+hysteresis consistency); (4) options-applied-after-reload is
+only covered at the flow level, not at the entity level. The
+four gaps are recorded as TODO items T1-T4; implementation
+follows in this session.

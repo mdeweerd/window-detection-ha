@@ -14,3 +14,20 @@ tracker.
 - [x] Phase 7: Home Assistant behaviour tests (config and options flows).
 - [x] Phase 8: humidity-aware variant (FR-9), with tests.
 - [x] Phase 9: HACS listing preparation (no publication).
+
+Phase 10 (test strategy review, session 4 - the four gaps found):
+
+- [ ] T1: Entity-level behaviour tests for the FR-6/FR-7 runtime
+  contract (AC6.2 entities created, AC6.3 throttled event-driven
+  update and periodic refresh, AC6.4 startup restore from the stored
+  sample, AC6.5 unload removes the entities, AC7.3 invalid source
+  keeps the previous state, options applied after a reload).
+- [ ] T2: Behaviour tests for the FR-7 services (lovelace_config
+  response, export_csv happy path and path-validation refusal,
+  delete_data requires confirm, retrain_ml).
+- [ ] T3: CI coverage job over the framework-free core - the
+  acceptance summary already promises coverage but no job measures
+  it; report per file in the job log.
+- [ ] T4: Algorithm invariant tests: probability in (0, 1),
+  monotone in the departure, RunningMean bounded by the observation
+  extremes, hysteresis consistency over a seeded random walk.
