@@ -223,3 +223,15 @@ Done (session 5, T6): the coverage gate. The CI coverage job and
 run-tests.sh stage 8 now pass --cov-fail-under (COVERAGE_FLOOR,
 workflow env, default in the script) so NFR-2 is a gate instead of
 a report; the floor is calibrated just under the measured total.
+
+Done (session 5, follow-up): the two entity cases the superseded
+dev/behaviour-runtime branch uniquely covered are folded into the
+merged suite (tests/behavior/test_entities.py): the periodic
+refresh publishes a full entity set without any source event
+(AC6.3, async_fire_time_changed over a 2 s scan interval) and
+changed entry options (thresholds) apply after a reload while the
+stored sample restores the entity values (AC6.3, AC6.4). The branch
+itself is reset to main's state: its parallel T1/T2 tests and its
+runtime fixes duplicate what PRs #12 and #13 already merged, and
+its CI failures were the pre-fix async_setup boolean and un-awaited
+initial update bugs.

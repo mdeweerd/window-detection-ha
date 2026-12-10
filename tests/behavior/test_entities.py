@@ -8,6 +8,7 @@ test_flows.py; the service behaviour in test_services.py.
 
 from __future__ import annotations
 
+from datetime import timedelta
 from pathlib import Path
 
 import pytest
@@ -15,15 +16,24 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from homeassistant.util import dt as dt_util
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    async_fire_time_changed,
+)
 
 from custom_components.open_window_detection import algorithm
 from custom_components.open_window_detection.const import (
     CONF_INDOOR_SENSOR,
     CONF_MIN_EVENT_INTERVAL,
     CONF_OUTDOOR_SENSOR,
+    CONF_SCAN_INTERVAL,
     CONF_STORAGE_DIR,
+    CONF_THRESHOLD_CLOSE,
+    CONF_THRESHOLD_OPEN,
     CONF_WINDOW_SENSOR,
+    DEFAULT_THRESHOLD_CLOSE,
+    DEFAULT_THRESHOLD_OPEN,
     DOMAIN,
     UID_ALGORITHM,
     UID_ML,
@@ -232,3 +242,59 @@ async def test_unload_removes_the_entities(
         # Registry-backed entities keep an unavailable placeholder
         # after unload; the live value must be gone either way.
         assert state is None or state.state == STATE_UNAVAILABLE
+
+
+async def test_periodic_refresh_updates_the_entities(
+        hass: HomeAssistant, tmp_path: Path) -> None:
+    """AC6.3: without any source event, the periodic refresh reads
+    the sources and publishes a full entity set."""
+    entry = await _setup(
+        hass, tmp_path, options={CONF_SCAN_INTERVAL: 2})
+    probability_id = _entity_id(hass, "sensor", _uid(entry, UID_PROBABILITY))
+    comfort_id = _entity_id(hass, "sensor", _uid(entry, "comfort"))
+    binary_id = _entity_id(
+        hass, "binary_sensor", _uid(entry, UID_ALGORITHM))
+    assert hass.states.get(probability_id).state == "unavailable"
+
+    async_fire_time_changed(
+        hass, dt_util.utcnow() + timedelta(seconds=3))
+    await hass.async_block_till_done()
+
+    # First running-mean observation on the seeded sources (25.0
+    # indoor, 12.0 outdoor): the paper equations apply.
+    tcomf = algorithm.COMF_SLOPE * 12.0 + algorithm.COMF_OFFSET
+    departure = 25.0 - tcomf
+    expected = algorithm.probability_from_logit(
+        algorithm.DEPARTURE_SLOPE * departure
+        + algorithm.DEPARTURE_INTERCEPT)
+    assert float(hass.states.get(probability_id).state) == pytest.approx(
+        round(expected * 100.0, 2))
+    assert hass.states.get(comfort_id).state == str(round(tcomf, 2))
+    assert hass.states.get(binary_id).state in ("on", "off")
+
+
+async def test_options_applied_after_reload(
+        hass: HomeAssistant, tmp_path: Path) -> None:
+    """AC6.3: changed entry options take effect after a reload."""
+    entry = await _setup(hass, tmp_path)
+    binary_id = _entity_id(
+        hass, "binary_sensor", _uid(entry, UID_ALGORITHM))
+    await _tick(hass, "25.1")
+    attributes = hass.states.get(binary_id).attributes
+    assert attributes["threshold_open"] == DEFAULT_THRESHOLD_OPEN
+    assert attributes["threshold_close"] == DEFAULT_THRESHOLD_CLOSE
+
+    hass.config_entries.async_update_entry(entry, options={
+        CONF_STORAGE_DIR: str(tmp_path),
+        CONF_THRESHOLD_OPEN: 0.85,
+        CONF_THRESHOLD_CLOSE: 0.25,
+    })
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+
+    # The entities come back with the stored sample (AC6.4) and the
+    # new thresholds (AC6.3).
+    attributes = hass.states.get(binary_id).attributes
+    assert attributes["threshold_open"] == 0.85
+    assert attributes["threshold_close"] == 0.25
+    assert hass.states.get(binary_id).state in ("on", "off")

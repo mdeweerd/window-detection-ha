@@ -50,7 +50,7 @@ exclude this file from mdformat and any other Markdown formatter.
 | `scripts/run-tests.sh` | staged local test launcher (mirror of the CI jobs). |
 | `tests/__init__.py` | test package: loads the framework-free core without Home Assistant (owd_core). |
 | `tests/behavior/__init__.py` | behaviour test package: needs the real Home Assistant test stack (NFR-2). |
-| `tests/behavior/test_entities.py` | FR-6 runtime behaviour tests (entities, restore, throttle, unload, invalid sources). |
+| `tests/behavior/test_entities.py` | FR-6 runtime behaviour tests (entities, restore, throttle, periodic refresh, options reload, unload, invalid sources). |
 | `tests/behavior/test_flows.py` | FR-6 flow behaviour tests (entry creation, window-sensor rule, options validation). |
 | `tests/behavior/test_services.py` | FR-7/FR-8 service behaviour tests (Lovelace config, CSV export confinement, delete confirmation, retrain, calibration refusals and suggestion). |
 | `tests/test_algorithm.py` | FR-1 tests (equations, running mean, hysteresis, deadband). |

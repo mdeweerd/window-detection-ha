@@ -379,3 +379,14 @@ wiring), service behaviour tests (T2), the ML zero-variance unit
 test (T5) and the enforced coverage gate at 46% (T6); T7 was the
 review confirmation itself. Suite: 78 unit tests plus 21 behaviour
 tests (6 flow, 6 entity, 9 service).
+
+- Session 5 (follow-up, PR #10 reconciliation): the open PR #10
+  (branch dev/behaviour-runtime) was a parallel attempt at T1/T2
+  created before the PR #12/#13 deliveries; its failing behaviour
+  job ran against the pre-fix integration (non-boolean async_setup,
+  un-awaited initial entity update) and its test files duplicate
+  the merged ones. Its two unique cases, the periodic refresh and
+  the options-applied-after-reload tests, were added to the merged
+  tests/behavior/test_entities.py; the branch is pushed back to
+  main's state plus those tests so the PR merges cleanly and
+  nothing of value is lost.
