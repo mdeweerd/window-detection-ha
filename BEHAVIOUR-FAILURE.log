@@ -1,0 +1,77 @@
+..............::error file=tests/behavior/test_services.py,line=92::test_lovelace_config_lists_entities%0A%0AAttributeError: 'NoneType' object has no attribute 'replace'
+F
+=================================== FAILURES ===================================
+_____________________ test_lovelace_config_lists_entities ______________________
+tests/behavior/test_services.py:92: in test_lovelace_config_lists_entities
+    response = await _call(hass, "lovelace_config", {})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/behavior/test_services.py:81: in _call
+    return await hass.services.async_call(
+/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py:2963: in async_call
+    response_data = await coro
+                    ^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/homeassistant/core.py:3006: in _execute_service
+    return await target(service_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+custom_components/open_window_detection/__init__.py:443: in handle_lovelace
+    return {"yaml": coordinator(call).lovelace_yaml()}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+custom_components/open_window_detection/__init__.py:418: in lovelace_yaml
+    return dashboard_yaml(
+custom_components/open_window_detection/lovelace.py:113: in dashboard_yaml
+    fallback = history_card(name, measured, algorithm, ml)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+custom_components/open_window_detection/lovelace.py:94: in history_card
+    entities = [_q(measured), _q(algorithm)]
+                ^^^^^^^^^^^^
+custom_components/open_window_detection/lovelace.py:16: in _q
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+                 ^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'replace'
+----------------------------- Captured stderr call -----------------------------
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO:homeassistant.loader:Loaded open_window_detection from custom_components.open_window_detection
+WARNING:homeassistant.loader:We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG:homeassistant.helpers.translation:Cache miss for en: {'open_window_detection'}
+DEBUG:homeassistant.loader:Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up open_window_detection
+DEBUG:homeassistant.loader:Importing platforms for open_window_detection executor=[] loop=['config_flow'] took 0.00s
+DEBUG:homeassistant.loader:Importing platforms for open_window_detection executor=[] loop=['binary_sensor', 'sensor'] took 0.00s
+INFO:homeassistant.loader:Loaded binary_sensor from homeassistant.components.binary_sensor
+DEBUG:homeassistant.loader:Component binary_sensor import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up binary_sensor
+INFO:homeassistant.components.binary_sensor:Setting up open_window_detection.binary_sensor
+INFO:homeassistant.helpers.entity_registry:Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_algorithm
+INFO:homeassistant.loader:Loaded sensor from homeassistant.components.sensor
+DEBUG:homeassistant.loader:Component sensor import took 0.000 seconds (loaded_executor=False)
+INFO:homeassistant.setup:Setting up sensor
+INFO:homeassistant.components.sensor:Setting up open_window_detection.sensor
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_algorithm_probability
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_comfort_temperature
+INFO:homeassistant.helpers.entity_registry:Registered new sensor.open_window_detection entity: sensor.living_room_running_mean
+------------------------------ Captured log call -------------------------------
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+INFO     homeassistant.loader:loader.py:801 Loaded open_window_detection from custom_components.open_window_detection
+WARNING  homeassistant.loader:loader.py:716 We found a custom integration open_window_detection which has not been tested by Home Assistant. This component might cause stability problems, be sure to disable it if you experience issues with Home Assistant
+DEBUG    homeassistant.helpers.translation:translation.py:211 Cache miss for en: {'open_window_detection'}
+DEBUG    homeassistant.loader:loader.py:1030 Component open_window_detection import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up open_window_detection
+DEBUG    homeassistant.loader:loader.py:1219 Importing platforms for open_window_detection executor=[] loop=['config_flow'] took 0.00s
+DEBUG    homeassistant.loader:loader.py:1219 Importing platforms for open_window_detection executor=[] loop=['binary_sensor', 'sensor'] took 0.00s
+INFO     homeassistant.loader:loader.py:801 Loaded binary_sensor from homeassistant.components.binary_sensor
+DEBUG    homeassistant.loader:loader.py:1030 Component binary_sensor import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up binary_sensor
+INFO     homeassistant.components.binary_sensor:entity_platform.py:484 Setting up open_window_detection.binary_sensor
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new binary_sensor.open_window_detection entity: binary_sensor.living_room_algorithm
+INFO     homeassistant.loader:loader.py:801 Loaded sensor from homeassistant.components.sensor
+DEBUG    homeassistant.loader:loader.py:1030 Component sensor import took 0.000 seconds (loaded_executor=False)
+INFO     homeassistant.setup:setup.py:393 Setting up sensor
+INFO     homeassistant.components.sensor:entity_platform.py:484 Setting up open_window_detection.sensor
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_algorithm_probability
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_comfort_temperature
+INFO     homeassistant.helpers.entity_registry:entity_registry.py:1715 Registered new sensor.open_window_detection entity: sensor.living_room_running_mean
+=========================== short test summary info ============================
+FAILED tests/behavior/test_services.py::test_lovelace_config_lists_entities - AttributeError: 'NoneType' object has no attribute 'replace'
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
