@@ -11,7 +11,7 @@
 #                                CI always has it)
 #   6/8 Home Assistant import smoke (skipped cleanly when
 #      homeassistant is not installed; CI runs it pinned)
-#   7/8 HA behaviour tests      (config and options flows; skipped
+#   7/8 HA behaviour tests      (flows, entities, services; skipped
 #      cleanly when the HA test stack is absent; CI pins a matched
 #      homeassistant + pytest-homeassistant-custom-component pair)
 #   8/8 unit test coverage      (pytest-cov over the framework-free
@@ -106,7 +106,7 @@ else
     log "  homeassistant not installed; the CI platform job runs it"
 fi
 
-log "stage 7/8: HA behaviour tests (config and options flows)"
+log "stage 7/8: HA behaviour tests (flows, entities, services)"
 if python3 -c "import homeassistant, pytest_homeassistant_custom_component" \
     >/dev/null 2>&1; then
     PYTHONPATH="${REPO_ROOT}" python3 -m pytest -q \
