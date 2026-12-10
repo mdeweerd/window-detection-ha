@@ -253,6 +253,7 @@ async def test_options_applied_after_reload(hass: HomeAssistant, caplog) -> None
     await hass.async_block_till_done()
     assert hass.states.get(PROBABILITY).state == "99.99"
 
+    before = hass.states.get(PROBABILITY).state
     hass.config_entries.async_update_entry(
         entry,
         options={**entry.options, CONF_PREDICTOR: PREDICTOR_INDOOR})
@@ -262,31 +263,40 @@ async def test_options_applied_after_reload(hass: HomeAssistant, caplog) -> None
     hass.states.async_set(INDOOR, "26.0")
     await hass.async_block_till_done()
 
-    diagnostics: dict = {
-        "reloaded": reloaded, "entry_state": str(entry.state)}
     coordinators = hass.data[DOMAIN].get("coordinators", {})
-    diagnostics["coordinator_keys"] = list(coordinators)
     coordinator = coordinators.get(entry.entry_id)
-    if coordinator is not None:
-        store = coordinator.store
-        if store is not None:
-            diagnostics["count"] = await hass.async_add_executor_job(
-                store.sample_count)
-            diagnostics["last"] = repr(await hass.async_add_executor_job(
-                store.last_sample))
-        diagnostics["coord_state"] = repr(coordinator.state)
-        diagnostics["cfg_predictor"] = coordinator.cfg(
-            CONF_PREDICTOR, "unset")
-        diagnostics["listeners"] = len(coordinator.listeners)
-        diagnostics["unsubs"] = len(coordinator.unsubs)
     binary = hass.states.get(BINARY)
-    diagnostics["binary"] = (
-        binary.state, dict(binary.attributes)) if binary else None
     prob = hass.states.get(PROBABILITY)
-    diagnostics["prob"] = prob.state if prob else None
-    indoor = hass.states.get(INDOOR)
-    diagnostics["indoor"] = indoor.state if indoor else None
-    assert False, diagnostics
+    count = last = None
+    sample = cs = None
+    cfg = listeners = unsubs = store_open = "no-coordinator"
+    if coordinator is not None:
+        store_open = coordinator.store is not None
+        if coordinator.store is not None:
+            count = await hass.async_add_executor_job(
+                coordinator.store.sample_count)
+            last = await hass.async_add_executor_job(
+                coordinator.store.last_sample)
+        if coordinator.state is not None:
+            sample = coordinator.state.sample
+            cs = "None" if sample is None else (
+                f"ts={sample.ts} open={sample.algo_open} p={sample.p_algo}")
+        cfg = coordinator.cfg(CONF_PREDICTOR, "unset")
+        listeners = len(coordinator.listeners)
+        unsubs = len(coordinator.unsubs)
+    lastrepr = "None" if last is None else (
+        f"ts={last.ts} open={last.algo_open} p={last.p_algo}")
+    assert False, (
+        f"BIN={binary.state if binary else None} "
+        f"BINATTR={sorted(binary.attributes) if binary else None} "
+        f"PROB={prob.state if prob else None} "
+        f"BEFORE={before} RELOADED={reloaded} "
+        f"ENTRY={entry.state} KEYS={len(coordinators)} "
+        f"COUNT={count} LAST={lastrepr} COORD={cs} CFG={cfg} "
+        f"LST={listeners} UNSUBS={unsubs} STORE={store_open}")
+
+    await _unload(hass, entry)
+
 
     await _unload(hass, entry)
 
