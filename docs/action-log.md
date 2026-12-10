@@ -377,5 +377,5 @@ fixed three real runtime bugs: the non-boolean async_setup, the
 un-awaited initial entity update, the broken on-remove listener
 wiring), service behaviour tests (T2), the ML zero-variance unit
 test (T5) and the enforced coverage gate at 46% (T6); T7 was the
-review confirmation itself. Suite: 80 unit tests plus 14 behaviour
-tests.
+review confirmation itself. Suite: 78 unit tests plus 21 behaviour
+tests (6 flow, 6 entity, 9 service).
