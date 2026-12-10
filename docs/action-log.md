@@ -354,3 +354,17 @@ removing the entities from the state machine (AC6.5). MANIFEST
   retrain_ml short-history refusal, and suggest_calibration
   refusals plus a positive suggestion that stays unapplied.
   MANIFEST +1 row; TODO T2 checked.
+
+- Session 5 (continued, T5/T6): T5 adds the ML zero-variance unit
+  test (constant column, std fallback 1.0, training still
+  converges). T6 turns the coverage report into a gate:
+  --cov-fail-under on the CI coverage job and run-tests.sh stage 8,
+  COVERAGE_FLOOR shared between the workflow env and the script
+  default, spec NFR-2 amended to name the gate. The floor is
+  calibrated against the measured total reported by the coverage
+  job.
+
+  T6 calibration: the coverage job measured 47% total (the
+  HA-facing adapter modules are 0% by design in the unit-coverage
+  job; they are exercised by the behaviour job), so the floor is
+  set to 46, just under the measured value. TODO T6 checked.

@@ -13,6 +13,9 @@ permissions:
 env:
   PYTEST_VERSION: "8.3.4"
   PYTEST_COV_VERSION: "7.1.0"
+  # Minimum total line coverage the coverage job enforces
+  # (NFR-2 gate, calibrated just under the measured 47%).
+  COVERAGE_FLOOR: "46"
   HA_VERSION: "2026.12.0"
   # The behaviour job pairs pytest-homeassistant-custom-component
   # with the homeassistant release it was generated from, so both
@@ -213,6 +216,7 @@ jobs:
           python3 -m pytest -q --no-header \
             --cov=custom_components/open_window_detection \
             --cov-report=term-missing \
+            --cov-fail-under=${COVERAGE_FLOOR} \
             tests/test_*.py 2>&1 | tee /tmp/coverage.log
       - name: Surface the failure as annotations
         if: failure()

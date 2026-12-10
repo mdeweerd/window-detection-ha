@@ -60,6 +60,34 @@ class TestTrain(unittest.TestCase):
                 correct += 1
         self.assertGreaterEqual(correct / len(samples), 0.95)
 
+    def test_zero_variance_feature_falls_back_to_std_one(self):
+        # T5: a constant feature column (variance 0) must not
+        # divide by zero: the scaler falls back to std 1.0 and
+        # training still separates the classes on the other
+        # features.
+        samples = []
+        for i in range(40):
+            warm = i % 2 == 0
+            samples.append(Sample(
+                ts=1_000_000 + i * 3600,
+                indoor=26.0 if warm else 18.0,
+                outdoor=12.0,
+                trm=12.0,
+                tcomf=0.481 * 12.0 + 14.3,
+                p_algo=0.5,
+                algo_open=warm,
+                ref_open=warm,
+            ))
+        model = ml.train(samples, min_samples=10)
+        outdoor_index = ml.FEATURES.index("outdoor")
+        self.assertEqual(model.stds[outdoor_index], 1.0)
+        correct = 0
+        for sample in samples:
+            probability = ml.predict_proba(model, sample)
+            if (probability >= 0.5) == bool(sample.ref_open):
+                correct += 1
+        self.assertGreaterEqual(correct / len(samples), 0.95)
+
     def test_probability_is_bounded(self):
         model = ml.train(_fixture(), min_samples=10)
         for sample in _fixture():
