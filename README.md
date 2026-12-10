@@ -18,8 +18,9 @@ comparison and learning features requested there.
 ## Features
 
 - Algorithm detection (FR-1): window-open probability from the
-  adaptive-comfort equations of the paper (docs/ALGORITHM.md), with
-  threshold hysteresis and three selectable predictors.
+  adaptive-comfort equations of the paper
+  ([docs/ALGORITHM.md](docs/ALGORITHM.md)), with threshold
+  hysteresis and three selectable predictors.
 - Comparison with reality (FR-2): when a window contact sensor is
   configured, accuracy/precision/recall/F1 metrics compare the
   prediction against the measurement.
@@ -27,15 +28,17 @@ comparison and learning features requested there.
   trains on the stored history against the measured sensor and adds a
   second, home-specific predictor.
 - Comparison graph (FR-4): a ready-to-paste Lovelace chart proposes
-  the three sources side by side (docs/LOVELACE.md, and the
-  `lovelace_config` service).
+  the three sources side by side
+  ([docs/LOVELACE.md](docs/LOVELACE.md), and the `lovelace_config`
+  service).
 - Durable history (FR-5): all samples live in the integration's own
   SQLite database at a user-selectable location, separate from the
   Home Assistant recorder. Nothing is deleted by default
   (retention 0 = keep forever); restart, reload and upgrade never
   lose data.
 
-The specification is docs/SPECIFICATION.md.
+The specification is
+[docs/SPECIFICATION.md](docs/SPECIFICATION.md).
 
 ## Installation
 
@@ -84,7 +87,9 @@ retrain interval.
 ## Services
 
 - `open_window_detection.lovelace_config`: returns the comparison
-  graph YAML for the entry
+  graph YAML for the entry; the
+  [docs/LOVELACE.md](docs/LOVELACE.md) walkthrough explains how to
+  paste it onto a dashboard
 - `open_window_detection.export_csv`: writes the full stored history
   to a CSV file under the config directory
 - `open_window_detection.delete_data`: deletes all samples and models

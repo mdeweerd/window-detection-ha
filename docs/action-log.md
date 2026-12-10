@@ -434,3 +434,12 @@ tests (6 flow, 6 entity, 9 service).
   described set cannot drift from the registered set. MANIFEST +1
   row; the PR body references the issue with a closing keyword so
   the merge closes it.
+- Session 8 (README documentation links): the README mentioned
+  docs/ALGORITHM.md, docs/LOVELACE.md and docs/SPECIFICATION.md as
+  plain text (docs/HACS.md was the only linked doc), so a reader
+  scanning the README could not reach them. The three references are
+  now hyperlinks, and the lovelace_config service bullet points to
+  the docs/LOVELACE.md walkthrough, which also explains that the
+  comparison graph is YAML to paste onto a dashboard, not a screen
+  the integration opens. Docs-only change: no tree change, MANIFEST
+  untouched, no test surface.
