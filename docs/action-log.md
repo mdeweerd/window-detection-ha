@@ -96,3 +96,12 @@ install. Second, HA 2026.12 no longer exposes a __version__
 attribute on the homeassistant package; the printed version now
 comes from importlib.metadata, which reads the installed
 distribution metadata and is immune to core refactors.
+
+Repository bootstrap correction (5): the integration used
+cv.config_entry_domain_config_schema, which does not exist in the
+pinned homeassistant 2026.12.0 (the helper was never in that
+release; the contributors documentation defines
+config_entry_only_config_schema as the pattern for integrations
+without YAML support). The CONFIG_SCHEMA in __init__.py now uses
+cv.config_entry_only_config_schema(DOMAIN), matching the
+documented pattern.

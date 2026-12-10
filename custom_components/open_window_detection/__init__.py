@@ -65,7 +65,7 @@ from .storage import HistoryStore
 
 PLATFORMS = ("binary_sensor", "sensor")
 
-CONFIG_SCHEMA = cv.config_entry_domain_config_schema(DOMAIN)
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 SERVICE_LOVELACE_CONFIG = "lovelace_config"
 SERVICE_EXPORT_CSV = "export_csv"
